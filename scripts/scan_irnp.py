@@ -283,7 +283,7 @@ def cmd_build():
            "weights": {"T": 0.30, "C": 0.25, "I": 0.20, "E": 0.15, "M": 0.10},
            "queries": {"base": BASE, "risk": RISK, "cred": CRED, "inv": INV, "mkt": MKT, "opp": OPP, "frames": FKW},
            "bounds": bounds, "quarters": quarters, "weeks": weeks, "narrative": narrative,
-           "articles": arts("art_30d", 120), "articles_investors": arts("art_inv", 30)}
+           "articles": arts("art_30d", 250), "articles_investors": arts("art_inv", 30)}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(f"OK : {len(quarters)} trimestres, {len(weeks)} semaines, {len(out['articles'])} articles.")
