@@ -107,6 +107,10 @@
   .entry p{font-size:16px;margin-top:8px;max-width:680px}
   .entry .more{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-top:8px;font-size:15.5px;font-weight:600;flex-wrap:wrap}
   .entry .more .readmore{font-size:11px;color:var(--muted)}
+  .new{display:inline-block;background:#F2C94C;color:var(--green-900);font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.5;padding:1px 9px;border-radius:4px;margin-right:9px;vertical-align:.18em;white-space:nowrap}
+  .annonce{background:var(--green-900);color:#fff}.annonce[hidden]{display:none}
+  .annonce a{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;color:#fff;min-height:48px;padding-top:9px;padding-bottom:9px;font-size:15.5px;font-weight:600}
+  .annonce .new{margin-right:0;vertical-align:0}.annonce u{text-underline-offset:3px;font-weight:400}
   .empty{color:var(--muted);padding:20px 0}
   .note-ex{font-size:12px;color:var(--muted);background:var(--green-50);border:1px dashed var(--green-400);padding:8px 12px;margin-bottom:18px}
 
@@ -219,6 +223,8 @@
   <ul id="menu"></ul>
 </div></nav>
 
+<div class="annonce" id="annonce" hidden></div>
+
 <div class="wrap layout">
   <main>
     <div class="banner">
@@ -267,9 +273,14 @@
 /* =====================================================================
    VOS CONTENUS — modifiez uniquement cette liste
    rubrique : "economie" | "impact" | "planification" | "notes"
+   publie   : "AAAA-MM-JJ" (facultatif) : affiche « Nouveau » et l'annonce pendant 30 jours
    type     : "Article", "Document de travail", "Note de politique", "Billet"…
    ===================================================================== */
 const ENTREES = [
+  { rubrique:"economie", type:"Note d'analyse", date:"2026-12-18", publie:"2026-12-18",
+    titre:"Le coût économique du risque narratif au Sénégal",
+    resume:"Combien coûte au Sénégal le récit de risque qui l'entoure ? Environ 0,2 % du PIB en 2026 dans le scénario central, entre intérêts supplémentaires et investissements perdus. La note relie dette, récit et notation souveraine, et propose huit recommandations.",
+    lien:"cout-risque-narratif/", lienTexte:"Lire la note", motsCles:["Dette","Notation souveraine","Risque pays"] },
   { rubrique:"planification", type:"Produit · Outil de suivi", date:"2026-12",
     titre:"Baromètre du risque narratif — Sénégal",
     resume:"Un produit Impact ON × Cabinet GAC. L'indice IRNP mesure chaque trimestre comment le récit médiatique international pèse sur la crédibilité financière du Sénégal ; le baromètre en tire des prévisions, des fiches de risque par secteur et l'impact estimé sur leur croissance.",
@@ -297,11 +308,14 @@ const RUBRIQUES = {
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MOIS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
 const fmtDate = d => { const [y,m] = d.split("-"); return (m ? MOIS[+m-1]+" " : "") + y; };
+const JOURS_NOUVEAU = 30;
+const estNouveau = e => { if (!e.publie) return false; const j = (Date.now() - Date.parse(e.publie)) / 864e5; return j < JOURS_NOUVEAU; };
+const badge = e => estNouveau(e) ? '<span class="new">Nouveau</span>' : "";
 const sorted = () => [...ENTREES].sort((a,b) => b.date.localeCompare(a.date));
 
 function entryHTML(e){
   return `<article class="entry">
-    <div class="entry-head"><h3>${esc(e.titre)}</h3><div class="entry-meta">${esc(e.type)}<br>${fmtDate(e.date)}</div></div>
+    <div class="entry-head"><h3>${badge(e)}${esc(e.titre)}</h3><div class="entry-meta">${esc(e.type)}<br>${fmtDate(e.date)}</div></div>
     <div class="entry-tags"><span class="tag">${esc(RUBRIQUES[e.rubrique]?.menu || e.rubrique)}</span>${(e.motsCles||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}</div>
     <p>${esc(e.resume)}</p>
     <div class="more"><a href="${esc(e.lien)}">${esc(e.lienTexte || "Consulter")} →</a></div>
@@ -329,7 +343,7 @@ function render(){
       <h2 class="section-title">Outils phares</h2>
       <div class="feat">
         <div class="prod main">
-          <span class="kick">Nouveau · Un produit Impact ON × Cabinet GAC</span>
+          <span class="kick">Un produit Impact ON × Cabinet GAC</span>
           <h3>Baromètre du risque narratif — Sénégal</h3>
           <p>Comment l'image du pays dans la presse financière internationale pèse sur sa crédibilité et sur ses secteurs économiques.</p>
           <ul><li>Indice trimestriel et prévisions 2027</li><li>Fiches de risque pour 14 secteurs</li><li>Impact estimé sur la croissance</li></ul>
@@ -373,6 +387,12 @@ function render(){
   }
   window.scrollTo(0,0);
   document.querySelector(".mainnav ul").classList.remove("open");
+}
+
+// Annonce de la dernière nouveauté (disparaît après JOURS_NOUVEAU jours)
+{
+  const n = sorted().find(estNouveau), a = document.getElementById("annonce");
+  if (n){ a.innerHTML = `<a class="wrap" href="${esc(n.lien)}">${badge(n)}<span>${esc(n.titre)}</span><u>${esc(n.lienTexte || "Consulter")}</u></a>`; a.hidden = false; }
 }
 
 // Menu, barre latérale
