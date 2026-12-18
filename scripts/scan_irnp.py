@@ -13,27 +13,27 @@ from collections import defaultdict
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 START = "20220101000000"
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "irnp_scan.json")
-PAUSE = 6  # GDELT demande au plus une requête toutes les 5 secondes
+PAUSE = 12  # GDELT demande au plus une requête toutes les 5 secondes ; marge pour les IP partagées
 
-SN = '(senegal OR sénégal OR senegalese OR sénégalais OR dakar)'
-ECO = '(economy OR économie OR economic OR debt OR dette OR budget OR "International Monetary Fund" OR FMI OR investment OR investissement OR growth OR croissance OR eurobond OR inflation OR finances)'
-RISK = '(debt OR dette OR default OR défaut OR restructuring OR restructuration OR "hidden debt" OR "dette cachée" OR downgrade OR dégradation OR crisis OR crise OR arrears OR arriérés)'
-CRED = '("hidden debt" OR "dette cachée" OR misreporting OR audit OR "Cour des comptes" OR "court of auditors" OR transparency OR transparence OR corruption OR "political crisis" OR "crise politique" OR dissolution)'
-INV = '(domain:reuters.com OR domain:bloomberg.com OR domain:ft.com OR domain:economist.com OR domain:wsj.com OR domain:cnbc.com OR domain:barrons.com)'
-MKT = '(eurobond OR eurobonds OR bonds OR obligations OR yields OR rendements OR spread OR "credit rating" OR Moody OR Fitch OR "Standard & Poor")'
-OPP = '(gas OR gaz OR LNG OR GNL OR Sangomar OR investment OR investissement OR growth OR croissance OR reform OR réforme OR startup OR export OR exportations) tone>2'
+SN = '(senegal OR sénégal OR senegalese)'
+ECO = '(economy OR économie OR debt OR dette OR budget OR IMF OR FMI OR investment OR growth OR croissance)'
+RISK = '(debt OR dette OR default OR restructuring OR restructuration OR downgrade OR arrears)'
+CRED = '("hidden debt" OR "dette cachée" OR misreporting OR audit OR transparency OR corruption)'
+INV = '(domain:reuters.com OR domain:bloomberg.com OR domain:ft.com OR domain:economist.com OR domain:wsj.com)'
+MKT = '(eurobond OR bonds OR obligations OR yields OR Moody OR Fitch OR rating)'
+OPP = '(gas OR gaz OR investment OR investissement OR growth OR croissance OR reform) tone>2'
 
 FRAMES = {
-    "Dette et restructuration": '(debt OR dette OR restructuring OR restructuration OR default OR défaut OR "hidden debt" OR "dette cachée")',
-    "FMI et bailleurs": '("International Monetary Fund" OR FMI OR "World Bank" OR "Banque mondiale" OR "Common Framework" OR "cadre commun")',
-    "Notation et marchés": '(Moody OR Fitch OR "Standard & Poor" OR rating OR notation OR eurobond OR yields OR rendements OR obligations)',
-    "Politique et institutions": '(Sonko OR Faye OR "Assemblée nationale" OR "National Assembly" OR dissolution OR opposition OR legislative OR législatives)',
-    "Budget et fiscalité": '(budget OR tax OR impôt OR fiscal OR "loi de finances" OR subsidy OR subvention OR austerity OR austérité)',
-    "Hydrocarbures et énergie": '(gas OR gaz OR oil OR pétrole OR Sangomar OR Tortue OR LNG OR GNL OR electricity OR électricité)',
-    "Investissement et croissance": '(investment OR investissement OR growth OR croissance OR startup OR infrastructure OR exports OR exportations)',
-    "Social et emploi": '(jobs OR emploi OR unemployment OR chômage OR youth OR jeunesse OR migration OR "cost of living" OR "coût de la vie")',
+    "Dette et restructuration": '(debt OR dette OR restructuring OR restructuration OR default)',
+    "FMI et bailleurs": '(IMF OR FMI OR "World Bank" OR "Banque mondiale")',
+    "Notation et marchés": '(Moody OR Fitch OR rating OR notation OR eurobond OR yields)',
+    "Politique et institutions": '(Sonko OR "Assemblée nationale" OR "National Assembly" OR dissolution OR opposition)',
+    "Budget et fiscalité": '(budget OR tax OR impôt OR fiscal OR subsidy OR subvention)',
+    "Hydrocarbures et énergie": '(gas OR gaz OR oil OR pétrole OR Sangomar OR electricity)',
+    "Investissement et croissance": '(investment OR investissement OR growth OR croissance OR infrastructure)',
+    "Social et emploi": '(jobs OR emploi OR unemployment OR chômage OR youth OR migration)',
 }
-POLITICAL = {"Politique et institutions", "Social et emploi"}
+POLITICAL = set()
 log = []
 
 
@@ -41,7 +41,7 @@ def call(query, mode, **extra):
     params = {"query": query, "mode": mode, "format": "json"}
     params.update(extra)
     url = API + "?" + urllib.parse.urlencode(params)
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "ImpactON-IRNP/1.0 (+https://impact-on.github.io)"})
             with urllib.request.urlopen(req, timeout=90) as r:
@@ -54,7 +54,7 @@ def call(query, mode, **extra):
                 return None
         except Exception as e:  # réseau, 429, délai
             log.append(f"{mode} tentative {attempt + 1} : {e}")
-            time.sleep(PAUSE * (attempt + 2))
+            time.sleep(30 * (attempt + 1))
     return None
 
 
@@ -126,7 +126,7 @@ def scaler(vals):
 
 
 def main():
-    now = dt.datetime.utcnow()
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
     end = now.strftime("%Y%m%d%H%M%S")
     long = {"startdatetime": START, "enddatetime": end}
     base = f"{SN} {ECO}"
@@ -188,7 +188,7 @@ def main():
     for name, q in FRAMES.items():
         qq = f"{SN} {q}" + (f" {ECO}" if name in POLITICAL else "")
         s = series(call(qq, "timelinevolraw", timespan="60d"))
-        t = tone_series(call(qq, "timelinetone", timespan="30d"))
+        t = tone_series(call(qq, "timelinetone", timespan="30d")) if name in ("Dette et restructuration", "Politique et institutions", "Hydrocarbures et énergie", "Investissement et croissance") else {}
         days = sorted(s)
         last = sum(s[d][0] for d in days[-30:])
         prev = sum(s[d][0] for d in days[-60:-30])
@@ -202,11 +202,9 @@ def main():
         f["share_prev"] = round(100 * f["prev30"] / totp, 1)
 
     eco60 = series(call(base, "timelinevolraw", timespan="60d"))
-    ton30 = tone_series(call(base, "timelinetone", timespan="30d"))
-    ton60 = tone_series(call(base, "timelinetone", timespan="60d"))
-    d60 = sorted(ton60)
-    tone_last = sum(ton30.values()) / len(ton30) if ton30 else None
-    tone_prev = (sum(ton60[d] for d in d60[:-30]) / len(d60[:-30])) if len(d60) > 30 else None
+    d_all = sorted(tone)
+    tone_last = sum(tone[d] for d in d_all[-30:]) / len(d_all[-30:]) if d_all else None
+    tone_prev = sum(tone[d] for d in d_all[-60:-30]) / len(d_all[-60:-30]) if len(d_all) > 30 else None
 
     arts = call(base, "artlist", timespan="7d", maxrecords="75", sort="datedesc") or {}
     articles = [{"title": a.get("title", "")[:220], "url": a.get("url"), "domain": a.get("domain"),
