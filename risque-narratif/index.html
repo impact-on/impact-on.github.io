@@ -130,7 +130,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    <div class="card">
     <h2 style="font-size:28px">IRNP observé, estimé et prévu, 2022–2027</h2>
     <p class="m sm">Trait plein : indice calculé sur la presse jusqu'au dernier trimestre clos. Point creux : trimestre en cours, à date. Pointillés : prévision selon le scénario choisi, avec ses intervalles d'erreur à 80 % et 95 %. Les numéros renvoient aux événements listés dessous.</p>
-    <div class="leg"><span><i style="background:var(--s1)"></i>IRNP</span><span><i style="background:var(--s2)"></i>Récit d'opportunité</span><span><u style="background:var(--s1);opacity:.32"></u>Intervalle 80 %</span><span><u style="background:var(--s1);opacity:.14"></u>Intervalle 95 %</span><label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:32px"><input type="checkbox" id="cb-exp"> Comparer à l'indice à dire d'expert</label></div>
+    <div class="leg"><span><i style="background:var(--s1)"></i>IRNP</span><span><i style="background:var(--s2)"></i>Récit d'opportunité</span><span><u style="background:var(--s1);opacity:.32"></u>Intervalle 80 %</span><span><u style="background:var(--s1);opacity:.14"></u>Intervalle 95 %</span></div>
     <div class="chart" id="c-line"><svg id="sv-line" height="380" role="img" aria-label="Évolution et prévision de l'IRNP"></svg><div class="tip" id="tip-line"></div></div>
     <div class="artstat" id="artstat"></div>
     <ol class="ev" id="evlist"></ol>
@@ -395,8 +395,6 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <p>Chaque jour, une tâche automatique interroge l'API DOC 2.0 de <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT</a>, qui recense en continu les articles de presse en ligne du monde entier. Elle retient les articles qui mentionnent le Sénégal et son économie depuis janvier 2022, puis mesure pour chaque trimestre et chaque semaine :</p>
     <ul class="lev"><li><b>Tonalité</b> : tonalité moyenne des articles calculée par GDELT, inversée (plus le ton est négatif, plus le score est élevé).</li><li><b>Concentration sur le risque</b> : part des articles qui parlent de dette, de défaut, de restructuration, de dégradation ou d'arriérés.</li><li><b>Crédibilité institutionnelle</b> : part des articles qui évoquent la dette cachée, les audits, la transparence ou la corruption.</li><li><b>Exposition aux médias des investisseurs</b> : volume d'articles sur le Sénégal dans Reuters, Bloomberg, Financial Times, The Economist et Wall Street Journal, rapporté au volume total de GDELT.</li><li><b>Réaction de marché</b> : part des articles qui traitent d'eurobonds, de rendements ou de notation. C'est un indicateur d'attention des marchés, pas une mesure des rendements eux-mêmes.</li><li><b>Récit d'opportunité</b> : part des articles au ton positif sur le gaz, l'investissement, la croissance ou les réformes.</li></ul>
     <p>Chaque mesure est ensuite ramenée sur 100 par rapport à l'historique du Sénégal depuis 2022 : <b>50 correspond à la moyenne des trimestres clos</b>, et chaque écart-type ajoute ou retire 15 points. Un score de 80 (« critique ») signale donc un trimestre situé deux écarts-types au-dessus de la normale. La nature du récit classe les titres des articles des 30 derniers jours entre huit grands thèmes, à l'aide de mots-clés en français et en anglais, et compare avec les 30 jours précédents.</p>
-    <h3>Écart avec l'indice à dire d'expert</h3>
-    <p>La première version du baromètre reposait sur des scores fixés à dire d'expert (prototype du Cabinet GAC). Mesuré sur la presse, l'indice évolue plus par à-coups : il culmine début 2023 (tensions politiques), puis de fin 2025 à mi-2026 (dette cachée, restructuration). Il reste en dessous de la version d'expert sur 2024–2025, car la couverture ne se resserre pas aussi nettement sur le seul risque financier. La case « Comparer à l'indice à dire d'expert », sous le graphique, superpose les deux séries.</p>
     <h3>Comment la projection est faite</h3>
     <p><b>1. Une trajectoire par scénario.</b> Pour chaque trimestre de 2027, l'écart par rapport au niveau actuel est fixé par jugement d'expert à partir du calendrier connu : examen du programme par le conseil du FMI, négociation avec les créanciers bilatéraux et les porteurs d'eurobonds, échéance de mars 2027, crise entre la présidence et la majorité parlementaire et éventuelles législatives anticipées.</p>
     <p><b>2. Des bandes d'erreur statistiques.</b> L'incertitude est estimée sur l'IRNP lui-même : un modèle autorégressif d'ordre 1, ajusté sur les trimestres clos depuis 2022, donne l'écart-type de l'erreur trimestrielle σ et la persistance φ de l'indice (σ ≈ <span id="sig"></span>). À l'horizon h, l'écart-type de l'erreur vaut √(σ²·(1 − φ<sup>2h</sup>)/(1 − φ²) + σ₀²), où σ₀ = 3 points couvre l'incertitude sur le trimestre en cours, encore incomplet. Les intervalles à 80 % et 95 % valent ± 1,28 et ± 1,96 fois cet écart-type, bornés à [0 ; 100].</p>
@@ -466,9 +464,7 @@ const LEV=['Ouvrir un canal d\'information dédié aux investisseurs (données t
 const EX=[['Hydrocarbures & gaz',5,[5,1,1,3,5,2]],['Mines',4,[5,1,1,2,4,2]],['Banques & assurances',4,[3,3,5,2,2,2]],['BTP & infrastructures',3,[3,5,2,1,4,4]],['Énergie & électricité',3,[4,4,3,1,5,3]],['Tourisme & hôtellerie',3,[3,1,1,5,3,4]],['Transport & port',3,[4,3,1,3,4,2]],['Télécoms & numérique',2,[3,1,1,1,3,1]],['Agro-industrie & export',2,[3,1,1,4,2,3]],['Pêche',2,[2,1,0,4,1,5]],['Immobilier',2,[3,2,2,2,4,3]],['Industrie manufacturière',1,[2,2,1,2,3,3]],['Commerce & distribution',1,[1,2,1,1,1,3]],['Agriculture vivrière',0,[0,3,0,0,1,5]]].map(([n,m,c])=>({n,m,c}));
 const CW=[.25,.20,.20,.15,.10,.10],KAPPA=0.35,S0=3;
 let S,DATA,Q,NQ,QF,D,NOW,IR,L,IRN,SIG,PHI,EVT,IR22,LIVE=[];
-/* Indice à dire d'expert (prototype Cabinet GAC, 2022T1–2026T2, et estimation documentée 2026T3), pour comparaison */
-const EXPQ=['2022T1','2022T2','2022T3','2022T4','2023T1','2023T2','2023T3','2023T4','2024T1','2024T2','2024T3','2024T4','2025T1','2025T2','2025T3','2025T4','2026T1','2026T2','2026T3'];
-const EXPV=(()=>{const T=[28,30,34,32,38,48,45,42,58,45,50,70,72,78,82,86,88,92,91],C=[20,22,25,24,30,40,36,34,48,34,44,65,68,75,80,85,86,90,94],I=[20,22,24,24,28,35,34,32,42,32,45,62,66,72,78,82,84,88,85],E=[15,16,18,18,20,25,24,22,34,24,32,48,50,58,62,68,72,78,86],M=[12,14,16,15,20,28,26,24,35,25,38,55,58,65,70,74,78,82,90];return T.map((_,i)=>.3*T[i]+.25*C[i]+.2*I[i]+.15*E[i]+.1*M[i])})();
+
 const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const fdate=s=>{if(!s)return'';const y=s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8);return `${d} ${MOIS[m-1]} ${y}`};
 const nextQ=q=>{let y=+q.slice(0,4),t=+q.slice(5)+1;if(t>4){t=1;y++}return `${y}T${t}`};
@@ -515,7 +511,6 @@ function drawLine(){
  all.forEach((q,i)=>{if(q.endsWith('T1'))s+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${q.slice(0,4)}</text>`});
  const band=(z,lk,uk,op)=>{const up=[[iN,clamp(IRN+z*S0)],...F.map((f,h)=>[iF+h,f[uk]])],dn=[[iN,clamp(IRN-z*S0)],...F.map((f,h)=>[iF+h,f[lk]])];return `<path d="${pth([[L,IR[L]],...up])}L${[...dn].reverse().map(([i,v])=>xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join('L')}L${xs(L)} ${ys(IR[L])}Z" fill="var(--s1)" opacity="${op}"/>`};
  s+=band(1.96,'l95','u95',.13)+band(1.28,'l80','u80',.26);
- if(S.exp){const ep=Q.map((q,i)=>[i,EXPV[EXPQ.indexOf(q)]]).filter(p=>p[1]!=null);s+=`<path d="${pth(ep)}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>`}
  s+=`<path d="${pth(o.map((v,i)=>[i,v]))}" fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"/>`;
  s+=`<path d="${pth([[L,o[L]],[iN,NOW.O],...F.map((f,h)=>[iF+h,f.o])])}" fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
  s+=`<path d="${pth(IR.map((v,i)=>[i,v]))}" fill="none" stroke="var(--s1)" stroke-width="3" stroke-linejoin="round"/>`;
@@ -529,7 +524,7 @@ function drawLine(){
  const tip=$('tip-line'),xh=$('xh');
  const mv=ev=>{const b=sv.getBoundingClientRect(),x=ev.clientX-b.left,i=Math.max(0,Math.min(n-1,Math.round((x-ml)/((W_-ml-mr)/(n-1)))));
   let h;const e2=EVT.findIndex(e=>e[0]===i);
-  if(i<=L){const ei=EXPQ.indexOf(all[i]);h=`<b>${all[i]}</b><br>IRNP ${f1(IR[i])} · ${lev(IR[i])[1]}<br>Opportunité ${f1(o[i])}<br>${(DATA.quarters.find(x=>x.q===all[i])||{}).articles??'—'} articles analysés`+(S.exp&&ei>=0?`<br>Indice à dire d'expert : ${f1(EXPV[ei])}`:'')}
+  if(i<=L){h=`<b>${all[i]}</b><br>IRNP ${f1(IR[i])} · ${lev(IR[i])[1]}<br>Opportunité ${f1(o[i])}<br>${(DATA.quarters.find(x=>x.q===all[i])||{}).articles??'—'} articles analysés`}
   else if(i===iN)h=`<b>${NQ} (en cours)</b><br>IRNP ${f1(IRN)} · ${lev(IRN)[1]}<br>Opportunité ${f1(NOW.O)}`;
   else{const f=F[i-iF];h=`<b>${f.q} · scénario ${SC[S.sc].n.toLowerCase()}</b><br>IRNP ${f1(f.v)} · ${lev(f.v)[1]}<br>80 % : ${f1(f.l80)} – ${f1(f.u80)}<br>95 % : ${f1(f.l95)} – ${f1(f.u95)}<br>Opportunité ${f1(f.o)}`}
   if(e2>=0)h+=`<br><span style="white-space:normal;display:block;max-width:230px">${e2+1}. ${esc(EVT[e2][1])}</span>`;
@@ -706,15 +701,13 @@ $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
 $('b-copy').addEventListener('click',e=>copy(csv(),e.currentTarget));
 $('b-dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='irnp_senegal.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
-$('cb-exp').addEventListener('change',e=>{S.exp=e.target.checked;save();drawLine()});
 const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden)drawLine()});roLine.observe($('c-line'));
 const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()});roWk.observe($('c-wk'));
 
 function start(d){
  let st=d&&d.sc?d:null;if(!st){try{st=JSON.parse(localStorage.getItem('irnp-sn-v4'))}catch(e){}}
  S={sc:'central',q:L,sel:'Banques & assurances',fk:'Tous'};
- if(st&&SC[st.sc])Object.assign(S,{sc:st.sc,q:Math.min(st.q??L,L),sel:st.sel||S.sel,fk:st.fk||'Tous',exp:!!st.exp,pd:st.pd||'30',df:st.df,dt:st.dt});
- $('cb-exp').checked=!!S.exp;
+ if(st&&SC[st.sc])Object.assign(S,{sc:st.sc,q:Math.min(st.q??L,L),sel:st.sel||S.sel,fk:st.fk||'Tous',pd:st.pd||'30',df:st.df,dt:st.dt});
  $('selq').innerHTML=Q.map((q,i)=>`<option value="${i}">${q}</option>`).join('');$('selq').value=S.q;
  renderAll();
  const h=location.hash.slice(1);if(TABS.includes(h))tab(h);
