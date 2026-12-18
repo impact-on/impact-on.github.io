@@ -86,6 +86,12 @@ nav.tabs{position:sticky;top:0;z-index:5;background:var(--pg);border-bottom:1px 
 nav.tabs .w{display:flex;gap:4px;overflow-x:auto}
 nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;min-height:52px;padding:0 14px;color:var(--mut);flex:none;cursor:pointer;font-weight:600;font-size:15px}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
+.ddm{position:fixed;z-index:20;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:6px;min-width:280px;display:flex;flex-direction:column}
+.ddm[hidden]{display:none}
+.ddm button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font-size:15.5px;font-weight:600;cursor:pointer;min-height:48px}
+.ddm button span{font-size:12.5px;font-weight:400;color:var(--mut)}
+.ddm button:hover,.ddm button.on{background:var(--pg)}
+.ddm button.on{color:var(--g6)}
 </style>
 <div class="w">
  <div class="aud" aria-label="Accès par profil">
@@ -101,10 +107,16 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
  <button role="tab" data-t="secteurs">Secteurs</button>
  <button role="tab" data-t="impact">Impact sur la croissance</button>
  <button role="tab" data-t="medias">Chiffres clés</button>
- <button role="tab" data-t="publications">Publications</button>
+ <button role="tab" data-t="publications" data-dd aria-haspopup="menu" aria-expanded="false" id="b-pubs">Publications ▾</button>
  <button role="tab" data-t="offre">Offre</button>
  <button role="tab" data-t="apropos">À propos</button>
 </div></nav>
+<div class="ddm" id="ddm" role="menu" hidden>
+ <button role="menuitem" data-rub="rub-notes">Analyse du risque narratif<span>Notes trimestrielles</span></button>
+ <button role="menuitem" data-rub="rub-approfondies">Analyses approfondies<span>Études et notes longues</span></button>
+ <button role="menuitem" data-rub="rub-articles">Articles scientifiques<span>À venir</span></button>
+ <button role="menuitem" data-rub="rub-autres">Autres publications<span>À venir</span></button>
+</div>
 
 <style>
 section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
@@ -308,6 +320,8 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 <style>
 .pubs{display:flex;flex-direction:column;gap:14px}
 .rub{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.pubs.one .rub{display:none}.pubs.one .rub.cur{display:block}
+.pubs.one .rub>summary{cursor:default;pointer-events:none}.pubs.one .rub>summary::after{display:none}
 .rub>summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
 .rub>summary::-webkit-details-marker{display:none}
 .rub>summary h3{margin:0;font-size:22px}.rub>summary .n{font-size:13px;color:var(--mut);font-weight:600}
@@ -341,8 +355,8 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 <section class="tab" id="tab-publications" hidden>
  <div class="w">
   <h2>Publications</h2>
-  <p class="m">Notes trimestrielles, analyses et travaux de recherche tirés du baromètre. Cliquez sur une rubrique pour l'ouvrir.</p>
-  <div class="pubs">
+  <p class="m">Notes trimestrielles, analyses et travaux de recherche tirés du baromètre. Choisissez une rubrique dans le menu « Publications ».</p>
+  <div class="pubs one" id="pubs">
 
    <details class="rub" open id="rub-notes">
     <summary><div><h3>Analyse du risque narratif</h3><span class="n">Notes trimestrielles · 3 notes</span></div></summary>
@@ -823,16 +837,27 @@ async function copy(txt,btn){const o=btn.textContent;try{await navigator.clipboa
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
 const TABS=['indice','veille','secteurs','impact','medias','publications','offre','apropos'];
-function openNote(id){const n=$(id);if(!n)return;tab('publications');$('rub-notes').open=true;n.open=true;setTimeout(()=>n.scrollIntoView({behavior:'smooth',block:'start'}),80)}
+function openNote(id){const n=$(id);if(!n)return;showRub('rub-notes');n.open=true;setTimeout(()=>n.scrollIntoView({behavior:'smooth',block:'start'}),80)}
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',e=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;copy(u,e.currentTarget)}));
 document.querySelectorAll('.note').forEach(n=>n.addEventListener('toggle',()=>{if(n.open){try{history.replaceState(null,'','#'+n.id)}catch(e){}}}));
 function tab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice')drawLine();if(t==='veille')drawWeeks()}}
 function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
-document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.t)));
+document.querySelectorAll('nav.tabs button:not([data-dd])').forEach(b=>b.addEventListener('click',()=>{closeDD();go(b.dataset.t)}));
+const RUBS=['rub-notes','rub-approfondies','rub-articles','rub-autres'];
+function closeDD(){$('ddm').hidden=true;$('b-pubs').setAttribute('aria-expanded','false')}
+function openDD(){const m=$('ddm');m.hidden=false;placeDD();$('b-pubs').setAttribute('aria-expanded','true');m.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.rub===(S&&S.rub||'rub-notes')));m.querySelector('button').focus()}
+function showRub(id){if(!RUBS.includes(id))id='rub-notes';if(S)S.rub=id;RUBS.forEach(r=>{const el=$(r);el.classList.toggle('cur',r===id);el.open=true});tab('publications');try{history.replaceState(null,'','#'+id)}catch(e){}}
+$('b-pubs').addEventListener('click',e=>{e.stopPropagation();$('ddm').hidden?openDD():closeDD()});
+document.querySelectorAll('[data-rub]').forEach(b=>b.addEventListener('click',()=>{closeDD();showRub(b.dataset.rub);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
+document.addEventListener('click',e=>{if(!$('ddm').hidden&&!e.target.closest('#ddm'))closeDD()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ddm').hidden){closeDD();$('b-pubs').focus()}});
+function placeDD(){const r=$('b-pubs').getBoundingClientRect(),m=$('ddm'),w=m.offsetWidth;m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'}
+addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});addEventListener('resize',()=>{if(!$('ddm').hidden)placeDD()});
+document.querySelector('nav.tabs .w').addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
 document.querySelectorAll('[data-go-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.goLink);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='publications')showRub(S.rub);else if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h);else if(RUBS.includes(h))showRub(h)});
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{S.sc=b.dataset.sc;save();renderIndex();renderImpact()}));
 $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors()});
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
@@ -844,10 +869,12 @@ const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()}
 function start(d){
  let st=d&&d.sc?d:null;if(!st){try{st=JSON.parse(localStorage.getItem('irnp-sn-v4'))}catch(e){}}
  S={sc:'central',q:L,sel:'Banques & assurances',fk:'Tous'};
- if(st&&SC[st.sc])Object.assign(S,{sc:st.sc,q:Math.min(st.q??L,L),sel:st.sel||S.sel,fk:st.fk||'Tous',pd:st.pd||'30',df:st.df,dt:st.dt});
+ if(st&&SC[st.sc])Object.assign(S,{sc:st.sc,q:Math.min(st.q??L,L),sel:st.sel||S.sel,fk:st.fk||'Tous',pd:st.pd||'30',df:st.df,dt:st.dt,rub:st.rub});
  $('selq').innerHTML=Q.map((q,i)=>`<option value="${i}">${q}</option>`).join('');$('selq').value=S.q;
  renderAll();
- const h=location.hash.slice(1);if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h);
+ const h=location.hash.slice(1);
+ RUBS.forEach(r=>{const el=$(r);el.classList.toggle('cur',r===(S.rub||'rub-notes'));el.open=true});
+ if(h==='publications')showRub(S.rub);else if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h);else if(RUBS.includes(h))showRub(h);
  window.claude?.hot?.snapshot?.(()=>S);
 }
 async function boot(d){
