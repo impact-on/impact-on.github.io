@@ -1,0 +1,678 @@
+{
+ "generated": "2026-12-18T20:21Z",
+ "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
+ "weights": {
+  "T": 0.3,
+  "C": 0.25,
+  "I": 0.2,
+  "E": 0.15,
+  "M": 0.1
+ },
+ "queries": {
+  "base": "(senegal OR sénégal OR senegalese) (economy OR économie OR debt OR dette OR budget OR IMF OR FMI OR investment OR growth OR croissance)",
+  "risk": "(debt OR dette OR default OR restructuring OR restructuration OR downgrade OR arrears)",
+  "cred": "(\"hidden debt\" OR \"dette cachée\" OR misreporting OR audit OR transparency OR corruption)",
+  "inv": "(domain:reuters.com OR domain:bloomberg.com OR domain:ft.com OR domain:economist.com OR domain:wsj.com)",
+  "mkt": "(eurobond OR bonds OR obligations OR yields OR Moody OR Fitch OR rating)",
+  "opp": "(gas OR gaz OR investment OR investissement OR growth OR croissance OR reform) tone>2",
+  "frames": {
+   "Dette et restructuration": "(debt OR dette OR restructuring OR restructuration OR default)",
+   "FMI et bailleurs": "(IMF OR FMI OR \"World Bank\" OR \"Banque mondiale\")",
+   "Notation et marchés": "(Moody OR Fitch OR rating OR notation OR eurobond OR yields)",
+   "Politique et institutions": "(Sonko OR \"Assemblée nationale\" OR \"National Assembly\" OR dissolution OR opposition)",
+   "Budget et fiscalité": "(budget OR tax OR impôt OR fiscal OR subsidy OR subvention)",
+   "Hydrocarbures et énergie": "(gas OR gaz OR oil OR pétrole OR Sangomar OR electricity)",
+   "Investissement et croissance": "(investment OR investissement OR growth OR croissance OR infrastructure)",
+   "Social et emploi": "(jobs OR emploi OR unemployment OR chômage OR youth OR migration)"
+  }
+ },
+ "bounds": {
+  "C": {
+   "p10": 0.22502059547963793,
+   "p90": 0.34357632700990737
+  },
+  "I": {
+   "p10": 0.1849386642111385,
+   "p90": 0.3489920183611948
+  },
+  "E": {
+   "p10": 0.12464335446427705,
+   "p90": 2.4850723415877045
+  },
+  "M": {
+   "p10": 0.13987089176110687,
+   "p90": 0.21139077205972676
+  },
+  "O": {
+   "p10": 0.1923354475851931,
+   "p90": 0.2936856189298673
+  },
+  "T": {
+   "p10": -0.5144968060536371,
+   "p90": 0.2829798376364164
+  }
+ },
+ "quarters": [
+  {
+   "q": "2022T1",
+   "partial": false,
+   "articles": 7942,
+   "tone": -0.13,
+   "C": 3.6,
+   "I": 17.7,
+   "E": 32.5,
+   "M": 69.2,
+   "O": 12.8,
+   "T": 75.0,
+   "IRNP": 38.7
+  },
+  {
+   "q": "2022T2",
+   "partial": false,
+   "articles": 11225,
+   "tone": -0.54,
+   "C": 25.6,
+   "I": 0.0,
+   "E": 31.0,
+   "M": 11.9,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 42.2
+  },
+  {
+   "q": "2022T3",
+   "partial": false,
+   "articles": 6352,
+   "tone": -0.0,
+   "C": 15.3,
+   "I": 13.9,
+   "E": 23.5,
+   "M": 14.7,
+   "O": 32.3,
+   "T": 61.9,
+   "IRNP": 30.2
+  },
+  {
+   "q": "2022T4",
+   "partial": false,
+   "articles": 9730,
+   "tone": 0.5,
+   "C": 31.9,
+   "I": 3.5,
+   "E": 49.2,
+   "M": 21.8,
+   "O": 70.6,
+   "T": 11.8,
+   "IRNP": 21.8
+  },
+  {
+   "q": "2023T1",
+   "partial": false,
+   "articles": 11726,
+   "tone": -0.89,
+   "C": 100.0,
+   "I": 50.5,
+   "E": 39.9,
+   "M": 100.0,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 81.1
+  },
+  {
+   "q": "2023T2",
+   "partial": false,
+   "articles": 5079,
+   "tone": -0.02,
+   "C": 52.1,
+   "I": 40.8,
+   "E": 100.0,
+   "M": 54.2,
+   "O": 24.9,
+   "T": 63.1,
+   "IRNP": 60.5
+  },
+  {
+   "q": "2023T3",
+   "partial": false,
+   "articles": 5187,
+   "tone": 0.33,
+   "C": 30.1,
+   "I": 28.2,
+   "E": 100.0,
+   "M": 34.7,
+   "O": 90.9,
+   "T": 28.5,
+   "IRNP": 40.2
+  },
+  {
+   "q": "2023T4",
+   "partial": false,
+   "articles": 4342,
+   "tone": 0.59,
+   "C": 26.3,
+   "I": 23.6,
+   "E": 85.6,
+   "M": 2.4,
+   "O": 89.8,
+   "T": 2.8,
+   "IRNP": 25.2
+  },
+  {
+   "q": "2024T1",
+   "partial": false,
+   "articles": 3924,
+   "tone": -0.05,
+   "C": 4.2,
+   "I": 100.0,
+   "E": 63.7,
+   "M": 34.8,
+   "O": 22.1,
+   "T": 66.6,
+   "IRNP": 54.1
+  },
+  {
+   "q": "2024T2",
+   "partial": false,
+   "articles": 3649,
+   "tone": 0.29,
+   "C": 11.5,
+   "I": 88.7,
+   "E": 14.7,
+   "M": 21.5,
+   "O": 62.0,
+   "T": 32.4,
+   "IRNP": 34.7
+  },
+  {
+   "q": "2024T3",
+   "partial": false,
+   "articles": 4902,
+   "tone": 1.11,
+   "C": 41.4,
+   "I": 11.6,
+   "E": 5.8,
+   "M": 0.0,
+   "O": 100.0,
+   "T": 0.0,
+   "IRNP": 13.5
+  },
+  {
+   "q": "2024T4",
+   "partial": false,
+   "articles": 3966,
+   "tone": 0.02,
+   "C": 52.1,
+   "I": 54.3,
+   "E": 17.2,
+   "M": 41.9,
+   "O": 47.9,
+   "T": 59.9,
+   "IRNP": 48.6
+  },
+  {
+   "q": "2025T1",
+   "partial": false,
+   "articles": 3198,
+   "tone": 0.33,
+   "C": 62.0,
+   "I": 66.0,
+   "E": 13.2,
+   "M": 65.9,
+   "O": 73.7,
+   "T": 28.8,
+   "IRNP": 45.9
+  },
+  {
+   "q": "2025T2",
+   "partial": false,
+   "articles": 2989,
+   "tone": 0.47,
+   "C": 23.0,
+   "I": 62.9,
+   "E": 14.2,
+   "M": 50.4,
+   "O": 73.4,
+   "T": 14.4,
+   "IRNP": 29.8
+  },
+  {
+   "q": "2025T3",
+   "partial": false,
+   "articles": 4601,
+   "tone": -0.07,
+   "C": 21.2,
+   "I": 41.6,
+   "E": 17.0,
+   "M": 22.8,
+   "O": 71.3,
+   "T": 68.2,
+   "IRNP": 38.9
+  },
+  {
+   "q": "2025T4",
+   "partial": false,
+   "articles": 4736,
+   "tone": 0.12,
+   "C": 52.8,
+   "I": 95.1,
+   "E": 19.2,
+   "M": 63.5,
+   "O": 82.2,
+   "T": 49.2,
+   "IRNP": 56.2
+  },
+  {
+   "q": "2026T1",
+   "partial": false,
+   "articles": 3378,
+   "tone": 0.06,
+   "C": 100.0,
+   "I": 87.6,
+   "E": 11.1,
+   "M": 100.0,
+   "O": 42.5,
+   "T": 55.5,
+   "IRNP": 70.8
+  },
+  {
+   "q": "2026T2",
+   "partial": false,
+   "articles": 4804,
+   "tone": -0.22,
+   "C": 86.8,
+   "I": 51.3,
+   "E": 16.0,
+   "M": 83.1,
+   "O": 25.0,
+   "T": 83.6,
+   "IRNP": 67.8
+  },
+  {
+   "q": "2026T3",
+   "partial": false,
+   "articles": 3739,
+   "tone": -0.03,
+   "C": 65.3,
+   "I": 50.0,
+   "E": 5.8,
+   "M": 73.7,
+   "O": 17.1,
+   "T": 64.9,
+   "IRNP": 54.0
+  },
+  {
+   "q": "2026T4",
+   "partial": true,
+   "articles": 887,
+   "tone": -0.33,
+   "C": 100.0,
+   "I": 25.9,
+   "E": 5.8,
+   "M": 74.2,
+   "O": 0.0,
+   "T": 95.1,
+   "IRNP": 67.0
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-06-01",
+   "articles": 400,
+   "C": 100.0,
+   "I": 12.5,
+   "E": 37.3,
+   "M": 40.9,
+   "O": 29.9,
+   "T": 9.5,
+   "IRNP": 40.0
+  },
+  {
+   "week": "2026-06-08",
+   "articles": 482,
+   "C": 100.0,
+   "I": 73.6,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 0.0,
+   "T": 57.1,
+   "IRNP": 67.7
+  },
+  {
+   "week": "2026-06-15",
+   "articles": 437,
+   "C": 100.0,
+   "I": 44.8,
+   "E": 5.8,
+   "M": 81.4,
+   "O": 22.6,
+   "T": 69.5,
+   "IRNP": 63.8
+  },
+  {
+   "week": "2026-06-22",
+   "articles": 346,
+   "C": 100.0,
+   "I": 39.6,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 97.7,
+   "T": 13.4,
+   "IRNP": 47.8
+  },
+  {
+   "week": "2026-06-29",
+   "articles": 126,
+   "C": 72.4,
+   "I": 0.0,
+   "E": 5.8,
+   "M": 66.6,
+   "O": 71.2,
+   "T": 32.5,
+   "IRNP": 35.4
+  },
+  {
+   "week": "2026-07-06",
+   "articles": 425,
+   "C": 0.0,
+   "I": 15.0,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 0.0,
+   "T": 52.9,
+   "IRNP": 29.7
+  },
+  {
+   "week": "2026-07-13",
+   "articles": 411,
+   "C": 68.3,
+   "I": 56.3,
+   "E": 5.8,
+   "M": 27.7,
+   "O": 29.1,
+   "T": 29.1,
+   "IRNP": 40.7
+  },
+  {
+   "week": "2026-07-20",
+   "articles": 334,
+   "C": 52.1,
+   "I": 76.0,
+   "E": 5.8,
+   "M": 0.0,
+   "O": 16.5,
+   "T": 23.8,
+   "IRNP": 36.2
+  },
+  {
+   "week": "2026-07-27",
+   "articles": 399,
+   "C": 67.9,
+   "I": 89.7,
+   "E": 5.8,
+   "M": 35.8,
+   "O": 32.3,
+   "T": 73.6,
+   "IRNP": 61.4
+  },
+  {
+   "week": "2026-08-03",
+   "articles": 296,
+   "C": 26.9,
+   "I": 51.6,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 74.2,
+   "T": 5.5,
+   "IRNP": 29.6
+  },
+  {
+   "week": "2026-08-10",
+   "articles": 258,
+   "C": 36.0,
+   "I": 65.4,
+   "E": 5.8,
+   "M": 66.0,
+   "O": 100.0,
+   "T": 5.0,
+   "IRNP": 31.1
+  },
+  {
+   "week": "2026-08-17",
+   "articles": 328,
+   "C": 88.6,
+   "I": 100.0,
+   "E": 5.8,
+   "M": 37.7,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 76.8
+  },
+  {
+   "week": "2026-08-24",
+   "articles": 231,
+   "C": 27.6,
+   "I": 42.3,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 56.2
+  },
+  {
+   "week": "2026-08-31",
+   "articles": 358,
+   "C": 100.0,
+   "I": 9.7,
+   "E": 5.8,
+   "M": 56.6,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 63.5
+  },
+  {
+   "week": "2026-09-07",
+   "articles": 268,
+   "C": 100.0,
+   "I": 3.5,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 40.8,
+   "T": 76.6,
+   "IRNP": 59.5
+  },
+  {
+   "week": "2026-09-14",
+   "articles": 40,
+   "C": 77.5,
+   "I": 66.1,
+   "E": 5.8,
+   "M": 0.0,
+   "O": 0.0,
+   "T": 75.0,
+   "IRNP": 56.0
+  },
+  {
+   "week": "2026-09-21",
+   "articles": 257,
+   "C": 52.5,
+   "I": 0.0,
+   "E": 5.8,
+   "M": 1.5,
+   "O": 45.5,
+   "T": 22.3,
+   "IRNP": 20.8
+  },
+  {
+   "week": "2026-09-28",
+   "articles": 153,
+   "C": 0.0,
+   "I": 37.7,
+   "E": 5.8,
+   "M": 0.0,
+   "O": 85.2,
+   "T": 0.0,
+   "IRNP": 8.4
+  },
+  {
+   "week": "2026-10-12",
+   "articles": 135,
+   "C": 100.0,
+   "I": 60.7,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 0.0,
+   "T": 75.5,
+   "IRNP": 70.7
+  },
+  {
+   "week": "2026-10-19",
+   "articles": 384,
+   "C": 100.0,
+   "I": 23.9,
+   "E": 5.8,
+   "M": 98.2,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 70.5
+  },
+  {
+   "week": "2026-11-02",
+   "articles": 45,
+   "C": 100.0,
+   "I": 49.9,
+   "E": 5.8,
+   "M": 52.4,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 71.1
+  },
+  {
+   "week": "2026-11-09",
+   "articles": 22,
+   "C": 72.9,
+   "I": 0.0,
+   "E": 5.8,
+   "M": 0.0,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 49.1
+  },
+  {
+   "week": "2026-11-16",
+   "articles": 26,
+   "C": 100.0,
+   "I": 0.0,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 0.0,
+   "T": 21.5,
+   "IRNP": 42.3
+  },
+  {
+   "week": "2026-11-23",
+   "articles": 151,
+   "C": 81.6,
+   "I": 16.7,
+   "E": 5.8,
+   "M": 0.0,
+   "O": 0.0,
+   "T": 100.0,
+   "IRNP": 54.6
+  },
+  {
+   "week": "2026-11-30",
+   "articles": 41,
+   "C": 100.0,
+   "I": 3.1,
+   "E": 5.8,
+   "M": 100.0,
+   "O": 50.7,
+   "T": 100.0,
+   "IRNP": 66.5
+  },
+  {
+   "week": "2026-12-07",
+   "articles": 12,
+   "C": 0.0,
+   "I": 1.1,
+   "E": 5.8,
+   "M": 40.0,
+   "O": 55.5,
+   "T": 0.0,
+   "IRNP": 5.1
+  }
+ ],
+ "narrative": {
+  "frames": [
+   {
+    "name": "Dette et restructuration",
+    "last30": 74,
+    "prev30": 114,
+    "tone": null,
+    "share": 100.0,
+    "share_prev": 100.0
+   },
+   {
+    "name": "FMI et bailleurs",
+    "last30": 0,
+    "prev30": 0,
+    "tone": null,
+    "share": 0.0,
+    "share_prev": 0.0
+   },
+   {
+    "name": "Notation et marchés",
+    "last30": 0,
+    "prev30": 0,
+    "tone": null,
+    "share": 0.0,
+    "share_prev": 0.0
+   },
+   {
+    "name": "Politique et institutions",
+    "last30": 0,
+    "prev30": 0,
+    "tone": null,
+    "share": 0.0,
+    "share_prev": 0.0
+   },
+   {
+    "name": "Budget et fiscalité",
+    "last30": 0,
+    "prev30": 0,
+    "tone": null,
+    "share": 0.0,
+    "share_prev": 0.0
+   },
+   {
+    "name": "Hydrocarbures et énergie",
+    "last30": 0,
+    "prev30": 0,
+    "tone": null,
+    "share": 0.0,
+    "share_prev": 0.0
+   },
+   {
+    "name": "Investissement et croissance",
+    "last30": 0,
+    "prev30": 0,
+    "tone": null,
+    "share": 0.0,
+    "share_prev": 0.0
+   },
+   {
+    "name": "Social et emploi",
+    "last30": 0,
+    "prev30": 0,
+    "tone": null,
+    "share": 0.0,
+    "share_prev": 0.0
+   }
+  ],
+  "tone_last30": 0.21,
+  "tone_prev30": -0.1,
+  "volume_last30": 239
+ },
+ "articles": [],
+ "articles_investors": []
+}
