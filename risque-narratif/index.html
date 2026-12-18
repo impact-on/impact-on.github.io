@@ -36,6 +36,17 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script data-goatcounter="https://impact-on.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.howto{margin:14px 0 4px;border:1px solid var(--ln);border-left:4px solid var(--g6);border-radius:10px;background:var(--bg,#f6f8f7);font-size:14.5px}
+.howto>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:600;color:var(--g6);display:flex;align-items:center;gap:8px;min-height:44px}
+.howto>summary::-webkit-details-marker{display:none}
+.howto>summary::before{content:"?";flex:none;width:20px;height:20px;border-radius:50%;background:var(--g6);color:#fff;font-size:13px;display:grid;place-items:center}
+.howto>summary::after{content:"+";margin-left:auto;font-size:20px}
+.howto[open]>summary::after{content:"−"}
+.howto ul{margin:0;padding:0 16px 12px 34px}.howto li{margin:0 0 6px;line-height:1.45}
+.hero .howto{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);border-left-color:var(--g3);color:#fff}
+.hero .howto>summary{color:#fff}.hero .howto>summary::before{background:var(--g3);color:var(--g9)}
+</style>
 </head>
 <body>
 
@@ -72,6 +83,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
     <div><b id="k2">—</b><span id="k2l">dernier trimestre clos</span></div>
     <div><b id="k3">—</b><span id="k3l">prévision</span></div>
    </div>
+   <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>L'aiguille indique l'IRNP du dernier trimestre estimé, sur 100 : vert = faible, jaune = modéré, orange = élevé, rouge à brun = très élevé à critique.</li><li>Les trois chiffres donnent la variation sur un an, la valeur du dernier trimestre clos et la prévision pour le prochain trimestre.</li></ul></details>
   </div>
  </div>
 </header>
@@ -145,10 +157,12 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <p class="m sm">Trait plein : indice calculé sur la presse jusqu'au dernier trimestre clos. Point creux : trimestre en cours, à date. Pointillés : prévision selon le scénario choisi, avec ses intervalles d'erreur à 80 % et 95 %. Les numéros renvoient aux événements listés dessous.</p>
     <div class="leg"><span><i style="background:var(--s1)"></i>IRNP</span><span><i style="background:var(--s2)"></i>Récit d'opportunité</span><span><u style="background:var(--s1);opacity:.32"></u>Intervalle 80 %</span><span><u style="background:var(--s1);opacity:.14"></u>Intervalle 95 %</span></div>
     <div class="chart" id="c-line"><svg id="sv-line" height="380" role="img" aria-label="Évolution et prévision de l'IRNP"></svg><div class="tip" id="tip-line"></div></div>
+    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>L'IRNP est une note de 0 à 100. <b>50 correspond à un trimestre moyen</b> depuis 2022 ; plus l'indice monte, plus le récit médiatique sur le Sénégal est tendu pour les investisseurs.</li><li>Les bandes de couleur en fond donnent le niveau : faible (moins de 20), modéré, élevé, très élevé, critique (80 et plus).</li><li><b>Trait orange</b> : le risque. <b>Trait vert</b> : le récit d'opportunité (gaz, investissement, croissance). Le bon signal, c'est l'orange qui baisse pendant que le vert monte.</li><li>À droite, les <b>pointillés</b> montrent la prévision du scénario choisi. Les zones ombrées indiquent où l'indice a 80 % puis 95 % de chances de se trouver : plus elles s'élargissent, plus l'incertitude est grande.</li><li>Survolez un point pour lire la valeur ; les numéros renvoient aux événements listés sous le graphique.</li></ul></details>
     <div class="artstat" id="artstat"></div>
     <ol class="ev" id="evlist"></ol>
     <h3 style="margin-top:28px" id="dbh">Diagnostic par composante</h3>
     <div class="db" id="dumb"></div>
+    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque ligne est une composante de l'indice, notée de 0 à 100.</li><li>Le <b>point gris</b> donne la valeur du premier trimestre de la série, le <b>point coloré</b> celle du dernier trimestre clos. La barre entre les deux montre le chemin parcouru.</li><li>Pour les composantes de risque, un point coloré à droite de 50 signifie que cette dimension pousse l'indice vers le haut. Pour le récit d'opportunité, c'est l'inverse : plus il est à droite, mieux c'est.</li></ul></details>
    </div>
    <div>
     <div class="card scen">
@@ -157,6 +171,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
      <div class="row" id="sc-btns"><button class="btn" data-sc="central">Central</button><button class="btn" data-sc="fav">Favorable</button><button class="btn" data-sc="defav">Défavorable</button></div>
      <div id="sc-desc"></div>
      <div class="scroll" style="margin-top:12px"><table class="ft" id="ftab"></table></div>
+     <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque ligne donne l'IRNP prévu pour un trimestre de 2027 selon le scénario sélectionné.</li><li>La <b>valeur centrale</b> est la trajectoire la plus probable ; l'intervalle donne la fourchette dans laquelle l'indice devrait se trouver 8 fois sur 10 (80 %) ou 19 fois sur 20 (95 %).</li><li>Comparez les scénarios : l'écart entre favorable et défavorable mesure ce que l'issue des négociations avec le FMI et les créanciers change pour le récit.</li></ul></details>
      <p class="m sm">Méthode détaillée dans l'onglet <a href="#apropos" data-go-link="apropos">À propos</a>.</p>
     </div>
    </div>
@@ -227,11 +242,13 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <h3>Les thèmes du récit, 30 derniers jours</h3>
     <p class="m sm">Part de chaque thème dans les titres d'articles. Barre : 30 derniers jours (orange : risque financier, vert : opportunité, gris : contexte). Trait noir : 30 jours précédents.</p>
     <div class="fr" id="frames"></div>
+    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque barre indique quelle part des titres d'articles parle de ce thème sur les 30 derniers jours.</li><li><b>Orange</b> : thèmes de risque financier (dette, défaut, notation…). <b>Vert</b> : thèmes d'opportunité. <b>Gris</b> : contexte (politique, social…).</li><li>Le <b>trait noir</b> donne la part du même thème le mois précédent : si la barre dépasse le trait, le thème gagne du terrain dans la presse.</li><li>Un article peut toucher plusieurs thèmes : les parts ne totalisent donc pas 100 %.</li></ul></details>
    </div>
    <div class="card">
     <h3>IRNP semaine par semaine</h3>
     <p class="m sm">26 dernières semaines, sur la même échelle que l'indice trimestriel. Une semaine compte peu d'articles : lisez plutôt la moyenne sur 4 semaines (trait épais).</p>
     <div class="chart" id="c-wk"><svg id="sv-wk" height="230" role="img" aria-label="IRNP hebdomadaire"></svg><div class="tip" id="tip-wk"></div></div>
+    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Même échelle que l'indice trimestriel : 50 = niveau moyen depuis 2022.</li><li>Le <b>trait fin</b> donne la valeur de chaque semaine ; il bouge beaucoup car une semaine compte peu d'articles.</li><li>Le <b>trait épais</b> (moyenne sur 4 semaines) donne la vraie tendance : c'est lui qu'il faut suivre.</li><li>Un pic isolé signale en général un événement précis (décision d'agence de notation, annonce du FMI…). Survolez la courbe pour voir la date.</li></ul></details>
    </div>
   </div>
   <div class="g2" style="margin-top:20px">
@@ -264,10 +281,12 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <h3>Matrice menace × vulnérabilité</h3>
     <div class="mx" id="mx"></div>
     <div class="leg" style="margin-top:12px"><span><span class="dot" style="background:var(--ok)"></span>1 Faible</span><span><span class="dot" style="background:var(--wa)"></span>2 Intermédiaire</span><span><span class="dot" style="background:var(--se)"></span>3 Fort</span><span><span class="dot" style="background:var(--cr)"></span>4 Critique</span></div>
+    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque case croise la <b>menace</b> (lignes : à quel point le récit actuel vise le secteur) et la <b>vulnérabilité</b> (colonnes : à quel point le secteur y est sensible).</li><li>Plus on va <b>vers le haut et vers la droite</b>, plus le risque est élevé : la case en haut à droite (menace forte, vulnérabilité haute) est la zone critique.</li><li>Un secteur peut changer de ligne d'un trimestre à l'autre quand le récit évolue ; sa colonne, elle, est structurelle et bouge peu.</li><li>Changez le trimestre analysé avec le menu ci-dessus, et cliquez sur un secteur pour ouvrir sa fiche.</li></ul></details>
    </div>
    <div class="card">
     <h3>Vulnérabilité structurelle (0–100)</h3>
     <div class="rk" id="vbars"></div>
+    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>La vulnérabilité mesure, sur 100, à quel point un secteur est sensible au récit de risque, indépendamment de l'actualité.</li><li>Elle combine six canaux : dépendance aux financements extérieurs, à l'investissement étranger, aux banques, à la dépense publique, aux exportations et à l'image du pays.</li><li>Plus la barre est longue, plus un récit négatif se transmet vite au secteur. L'étiquette de couleur rappelle son niveau de risque dans la matrice.</li><li>Cliquez sur un secteur pour ouvrir sa fiche détaillée.</li></ul></details>
    </div>
   </div>
   <div class="card fiche" id="fiche" style="margin-top:20px"></div>
@@ -275,6 +294,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    <h3>Trajectoire du niveau de risque, 2022–2026</h3>
    <p class="m sm">1 Faible · 2 Intermédiaire · 3 Fort · 4 Critique. Survolez une case pour le détail.</p>
    <div class="scroll"><table class="hm" id="hm"></table></div>
+   <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Une ligne par secteur, une colonne par trimestre. La couleur et le chiffre donnent le niveau de risque : 1 faible (vert) à 4 critique (rouge).</li><li>Lisez une ligne de gauche à droite pour voir quand un secteur est entré ou sorti de la zone critique.</li><li>Lisez une colonne de haut en bas pour voir combien de secteurs étaient exposés au même moment : une colonne très rouge signale un trimestre de tension générale.</li></ul></details>
    <p id="sec-read" style="margin-top:16px"></p>
   </div>
  </div>
@@ -304,6 +324,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <h3>Impact estimé sur la croissance annuelle (points de %)</h3>
     <p class="m sm">Barre : manque à gagner au dernier trimestre clos par rapport à un récit apaisé. Trait noir : impact attendu en 2027T4 dans le scénario <span id="ib-sc">central</span>.</p>
     <div class="ib" id="ibars"></div>
+    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque barre, qui part de la droite, donne en points de croissance annuelle ce que le récit de risque fait perdre au secteur par rapport à un récit apaisé.</li><li>Exemple : −0,30 signifie qu'un secteur qui aurait crû de 5 % ne croîtrait que d'environ 4,7 %.</li><li>Le <b>trait noir</b> montre l'impact attendu fin 2027 dans le scénario choisi : s'il est plus à droite que le bout de la barre, la perte se réduit ; plus à gauche, elle s'aggrave. Les chiffres à droite donnent les deux valeurs (aujourd'hui → fin 2027).</li><li>Ce sont des ordres de grandeur issus d'un modèle : ils servent à classer les secteurs, pas à prévoir leur croissance exacte.</li></ul></details>
    </div>
    <div class="card">
     <h3>Comment lire ces chiffres</h3>
@@ -314,6 +335,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   </div>
   <h3 style="margin-top:28px">Secteurs à surveiller</h3>
   <div class="wl" id="watch"></div>
+  <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Les secteurs sont classés en trois groupes selon leur niveau de risque et l'ampleur de l'impact estimé.</li><li><b>Surveillance prioritaire</b> (rouge) : secteurs où une dégradation du récit se traduirait le plus vite en pertes. <b>Vigilance</b> (orange) : à suivre de près. <b>Suivi courant</b> (vert) : exposition plus limitée.</li></ul></details>
  </div>
 </section>
 
@@ -455,6 +477,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   <h2>Chiffres clés et chronologie</h2>
   <div class="quote"><div class="lab" style="color:var(--g3);margin-bottom:10px">Message clé à citer</div><p id="quote"></p><div class="row" style="margin:0"><button class="btn" id="b-quote">Copier avec la source</button></div></div>
   <div class="facts" id="facts"></div>
+  <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque carte donne un chiffre clé prêt à citer ; la légende sous le chiffre précise le trimestre concerné.</li><li>Les variations sont exprimées en points d'indice (sur 100), pas en pourcentage.</li><li>Pour toute reprise, utilisez le bouton « Copier avec la source » ou la mention de citation en bas de page.</li></ul></details>
   <div class="g2">
    <div class="card"><h3>Comment le récit a basculé</h3><ol class="tl" id="tl"></ol></div>
    <div class="card"><h3>Précautions de lecture</h3>
