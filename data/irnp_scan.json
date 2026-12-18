@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T20:21Z",
+ "generated": "2026-12-18T20:40Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -16,14 +16,91 @@
   "mkt": "(eurobond OR bonds OR obligations OR yields OR Moody OR Fitch OR rating)",
   "opp": "(gas OR gaz OR investment OR investissement OR growth OR croissance OR reform) tone>2",
   "frames": {
-   "Dette et restructuration": "(debt OR dette OR restructuring OR restructuration OR default)",
-   "FMI et bailleurs": "(IMF OR FMI OR \"World Bank\" OR \"Banque mondiale\")",
-   "Notation et marchés": "(Moody OR Fitch OR rating OR notation OR eurobond OR yields)",
-   "Politique et institutions": "(Sonko OR \"Assemblée nationale\" OR \"National Assembly\" OR dissolution OR opposition)",
-   "Budget et fiscalité": "(budget OR tax OR impôt OR fiscal OR subsidy OR subvention)",
-   "Hydrocarbures et énergie": "(gas OR gaz OR oil OR pétrole OR Sangomar OR electricity)",
-   "Investissement et croissance": "(investment OR investissement OR growth OR croissance OR infrastructure)",
-   "Social et emploi": "(jobs OR emploi OR unemployment OR chômage OR youth OR migration)"
+   "Dette et restructuration": [
+    "debt",
+    "dette",
+    "restructur",
+    "default",
+    "défaut",
+    "arriér",
+    "arrear"
+   ],
+   "FMI et bailleurs": [
+    "imf",
+    "fmi",
+    "world bank",
+    "banque mondiale",
+    "monetary fund",
+    "monétaire"
+   ],
+   "Notation et marchés": [
+    "moody",
+    "fitch",
+    "s&p",
+    "rating",
+    "notation",
+    "eurobond",
+    "bond",
+    "obligat",
+    "yield",
+    "rendement"
+   ],
+   "Politique et institutions": [
+    "sonko",
+    "faye",
+    "assemblée",
+    "assembly",
+    "dissolution",
+    "opposition",
+    "élection",
+    "election",
+    "législativ",
+    "pastef"
+   ],
+   "Budget et fiscalité": [
+    "budget",
+    "tax",
+    "impôt",
+    "fiscal",
+    "subvention",
+    "subsid",
+    "loi de finances"
+   ],
+   "Hydrocarbures et énergie": [
+    "gas",
+    "gaz",
+    "oil",
+    "pétrole",
+    "sangomar",
+    "énergie",
+    "energy",
+    "électricit",
+    "electricit",
+    "senelec"
+   ],
+   "Investissement et croissance": [
+    "invest",
+    "growth",
+    "croissance",
+    "infrastructure",
+    "startup",
+    "export",
+    "pib",
+    "gdp"
+   ],
+   "Social et emploi": [
+    "job",
+    "emploi",
+    "chômage",
+    "unemploy",
+    "youth",
+    "jeune",
+    "migra",
+    "prix",
+    "price",
+    "grève",
+    "strike"
+   ]
   }
  },
  "bounds": {
@@ -606,73 +683,916 @@
   "frames": [
    {
     "name": "Dette et restructuration",
-    "last30": 74,
-    "prev30": 114,
+    "last30": 4,
+    "prev30": 6,
     "tone": null,
-    "share": 100.0,
-    "share_prev": 100.0
+    "share": 4.3,
+    "share_prev": 5.9
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 0,
-    "prev30": 0,
+    "last30": 2,
+    "prev30": 1,
     "tone": null,
-    "share": 0.0,
-    "share_prev": 0.0
+    "share": 2.2,
+    "share_prev": 1.0
    },
    {
     "name": "Notation et marchés",
-    "last30": 0,
-    "prev30": 0,
+    "last30": 1,
+    "prev30": 4,
     "tone": null,
-    "share": 0.0,
-    "share_prev": 0.0
+    "share": 1.1,
+    "share_prev": 4.0
    },
    {
     "name": "Politique et institutions",
-    "last30": 0,
-    "prev30": 0,
+    "last30": 42,
+    "prev30": 37,
     "tone": null,
-    "share": 0.0,
-    "share_prev": 0.0
+    "share": 45.7,
+    "share_prev": 36.6
    },
    {
     "name": "Budget et fiscalité",
-    "last30": 0,
-    "prev30": 0,
+    "last30": 8,
+    "prev30": 12,
     "tone": null,
-    "share": 0.0,
-    "share_prev": 0.0
+    "share": 8.7,
+    "share_prev": 11.9
    },
    {
     "name": "Hydrocarbures et énergie",
-    "last30": 0,
-    "prev30": 0,
+    "last30": 3,
+    "prev30": 5,
     "tone": null,
-    "share": 0.0,
-    "share_prev": 0.0
+    "share": 3.3,
+    "share_prev": 5.0
    },
    {
     "name": "Investissement et croissance",
-    "last30": 0,
-    "prev30": 0,
+    "last30": 7,
+    "prev30": 22,
     "tone": null,
-    "share": 0.0,
-    "share_prev": 0.0
+    "share": 7.6,
+    "share_prev": 21.8
    },
    {
     "name": "Social et emploi",
-    "last30": 0,
-    "prev30": 0,
+    "last30": 25,
+    "prev30": 14,
     "tone": null,
-    "share": 0.0,
-    "share_prev": 0.0
+    "share": 27.2,
+    "share_prev": 13.9
    }
   ],
   "tone_last30": 0.21,
   "tone_prev30": -0.1,
-  "volume_last30": 239
+  "volume_last30": 239,
+  "titles_last30": 237,
+  "titles_prev30": 250
  },
- "articles": [],
+ "articles": [
+  {
+   "title": "Code minier : les députés réagissent positivement au nouvel avant - projet présenté à Saly",
+   "url": "https://www.leral.net/Code-minier-les-deputes-reagissent-positivement-au-nouvel-avant-projet-presente-a-Saly_a413470.html",
+   "domain": "leral.net",
+   "date": "20261216T211500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Diourbel : l  État annonce 1 , 7 milliard de FCfa pour achever la réhabilitation de lhôtel Baobab",
+   "url": "https://www.leral.net/Diourbel-l-Etat-annonce-17-milliard-de-FCfa-pour-achever-la-rehabilitation-de-l-hotel-Baobab_a413453.html",
+   "domain": "leral.net",
+   "date": "20261216T211500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Polska w G20 . Prestiż zamiast realnego wpływu",
+   "url": "https://krytykapolityczna.pl/kraj/polskie-g20-w-polu/",
+   "domain": "krytykapolityczna.pl",
+   "date": "20261216T073000Z",
+   "lang": "Polish"
+  },
+  {
+   "title": "Create seats in Parliament for diaspora Ghanaians – DREC – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2026/12/16/create-seats-in-parliament-for-diaspora-ghanaians-drec-41/",
+   "domain": "ghanamma.com",
+   "date": "20261216T073000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Create seats in Parliament for diaspora Ghanaians – DREC – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2026/12/16/create-seats-in-parliament-for-diaspora-ghanaians-drec-33/",
+   "domain": "ghanamma.com",
+   "date": "20261216T053000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Autoridades cabo - verdianas e angolanas confiantes no sucesso da retoma dos voos da TAAG entre Luanda e Praia – A Nao – Jornal Independente",
+   "url": "https://www.anacao.cv/noticia/2026/12/16/autoridades-cabo-verdianas-e-angolanas-confiantes-no-sucesso-da-retoma-dos-voos-da-taag-entre-luanda-e-praia/",
+   "domain": "anacao.cv",
+   "date": "20261216T053000Z",
+   "lang": "Portuguese"
+  },
+  {
+   "title": "Cazaquistão aprova estratégia nacional para armazenar e economizar 10 bilhões de metros cúbicos de água até 2030",
+   "url": "https://www.brasil247.com/tv-brics/cazaquistao-aprova-estrategia-nacional-para-armazenar-e-economizar-10-bilhoes-de-metros-cubicos-de-agua-ate-2030/",
+   "domain": "brasil247.com",
+   "date": "20261215T043000Z",
+   "lang": "Portuguese"
+  },
+  {
+   "title": "Sénégal : Nouveau Code général des impôts - Elargir subtilement lassiette",
+   "url": "https://fr.allafrica.com/stories/202612140641.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261214T174500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Marocco , imprese sarde alla ricerca di opportunità tra infrastrutture e industria",
+   "url": "https://www.ilsole24ore.com/art/marocco-imprese-sarde-ricerca-opportunita-infrastrutture-e-industria-AJgGcVlC",
+   "domain": "ilsole24ore.com",
+   "date": "20261214T174500Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "同舟共济 破浪前行 _ 今日关注 _ 天津政务网",
+   "url": "https://www.tj.gov.cn/sy/jrgz/202612/t20261212_7686480.html",
+   "domain": "tj.gov.cn",
+   "date": "20261212T013000Z",
+   "lang": "Chinese"
+  },
+  {
+   "title": "Sénégal : Le FMI conditionne son prêt de 2 , 2 milliards de dollars à ladoption du budget 2027",
+   "url": "https://www.financialafrik.com/2026/12/11/senegal-le-fmi-conditionne-son-pret-de-22-milliards-de-dollars-a-ladoption-du-budget-2027/",
+   "domain": "financialafrik.com",
+   "date": "20261212T013000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Traité sur la haute mer : Le Sénégal ratifie laccord et obtient une voix à la COP1",
+   "url": "https://www.seneweb.com/fr/news/Politique/traite-sur-la-haute-mer-le-senegal-ratifie-laccord-et-obtient-une-voix-a-la-cop1_n_999006054.html",
+   "domain": "seneweb.com",
+   "date": "20261210T150000Z",
+   "lang": "French"
+  },
+  {
+   "title": "SANTÉ MENTALE DES FEMMES : Absa Faye interpelle les décideurs sur la dépression , la maternité et les violences",
+   "url": "https://www.seneweb.com/fr/news/Sante/sante-mentale-des-femmes-absa-faye-interpelle-les-decideurs-sur-la-depression-la-maternite-et-les-violences_n_999006052.html",
+   "domain": "seneweb.com",
+   "date": "20261210T150000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Somalia : Khaled Bin Mohamed Bin Zayed Opens 2026 United Nations Water Conference in Abu Dhabi",
+   "url": "https://allafrica.com/stories/202612090113.html",
+   "domain": "allafrica.com",
+   "date": "20261209T063000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Un quart de la planète privée deau potable : à Abou Dabi , lONU appelle à laction",
+   "url": "https://www.lenouvelliste.com/article/274705/un-quart-de-la-planete-privee-deau-potable-a-abou-dabi-lonu-appelle-a-laction",
+   "domain": "lenouvelliste.com",
+   "date": "20261209T063000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Senegal meter maker eyes West African growth - Shafaqna English | International Shia News & Fatwas",
+   "url": "https://en.shafaqna.com/498208/senegal-meter-maker-eyes-west-african-growth/",
+   "domain": "en.shafaqna.com",
+   "date": "20261209T063000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Télécommunications : Sonatel renforce sa présence en Gambie",
+   "url": "https://xalimasn.com/2026/12/08/telecommunications-sonatel-renforce-sa-presence-en-gambie/",
+   "domain": "xalimasn.com",
+   "date": "20261208T171500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Merck Foundation marks decade of impact , brings together 11 First Ladies",
+   "url": "https://ghanaiantimes.com.gh/merck-foundation-marks-decade-of-impact-brings-together-11-first-ladies/",
+   "domain": "ghanaiantimes.com.gh",
+   "date": "20261208T171500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Lutte sénégalaise : la fédération suspend les face - à - face après les incidents entre Siteu et Sa Thiès",
+   "url": "https://xalimasn.com/2026/12/08/lutte-senegalaise-la-federation-suspend-les-face-a-face-apres-les-incidents-entre-siteu-et-sa-thies/",
+   "domain": "xalimasn.com",
+   "date": "20261208T171500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Quei fondi Pnrr finiti agli islamici . Schlein e compagni cercano voti",
+   "url": "https://www.ilgiornale.it/news/politica-internazionale/quei-fondi-pnrr-finiti-agli-islamici-schlein-e-compagni-cercano-voti/",
+   "domain": "ilgiornale.it",
+   "date": "20261207T114500Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "Water security emerges as Africa next economic challenge",
+   "url": "https://weekendpost.co.bw/water-security-emerges-as-africas-next-economic-challenge/",
+   "domain": "weekendpost.co.bw",
+   "date": "20261207T114500Z",
+   "lang": "English"
+  },
+  {
+   "title": "AXIAN targets triple mobile money capacity with Huawei",
+   "url": "https://www.nyasatimes.com/axian-targets-triple-mobile-money-capacity-with-huawei/",
+   "domain": "nyasatimes.com",
+   "date": "20261206T160000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Banaras - Made Locomotives Reach 11 Countries - TeluguPeople . com News",
+   "url": "https://www.telugupeople.com/news/news.asp?newsId=109761",
+   "domain": "telugupeople.com",
+   "date": "20261204T110000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Why African Rice Struggles to Compete with Imports : A Value Chain Perspective",
+   "url": "https://www.downtoearth.org.in/africa/is-africas-homegrown-rice-less-competitive-than-whats-imported",
+   "domain": "downtoearth.org.in",
+   "date": "20261204T110000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Bruised hearts and resignation as residents of Senegalese town await survivors of deadly shipwreck – Winnipeg Free Press",
+   "url": "https://www.winnipegfreepress.com/world/2026/12/04/bruised-hearts-and-resignation-as-residents-of-senegalese-town-await-survivors-of-deadly-shipwreck",
+   "domain": "winnipegfreepress.com",
+   "date": "20261204T063000Z",
+   "lang": "English"
+  },
+  {
+   "title": "المغرب يتصدر دول إفريقيا في الشعور بالأمان عند كشف ممارسات الفساد",
+   "url": "https://www.hespress.com/%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%8A%D8%AA%D8%B5%D8%AF%D8%B1-%D8%AF%D9%88%D9%84-%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B9%D9%88%D8%B1-%D8%A8%D8%A7%D9%84-1849995.html",
+   "domain": "hespress.com",
+   "date": "20261204T043000Z",
+   "lang": "Arabic"
+  },
+  {
+   "title": "24hod . sk - Zo zahraničia",
+   "url": "https://www.24hod.sk/2026-12-04/3/zo-zahranicia/",
+   "domain": "24hod.sk",
+   "date": "20261204T033000Z",
+   "lang": "Slovak"
+  },
+  {
+   "title": "Hydrocarbures : le groupe Energean affiche ses ambitions dinvestissement au Sénégal",
+   "url": "https://www.leral.net/Hydrocarbures-le-groupe-Energean-affiche-ses-ambitions-d-investissement-au-Senegal_a412505.html",
+   "domain": "leral.net",
+   "date": "20261204T013000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Handicap au Sénégal : 7 , 3 % de la population concernés , de nouvelles mesures annoncées à Thiès",
+   "url": "https://www.leral.net/Handicap-au-Senegal-73-de-la-population-concernes-de-nouvelles-mesures-annoncees-a-Thies_a412506.html",
+   "domain": "leral.net",
+   "date": "20261204T013000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Des Mamelles à la Grande Côte : le Sénégal face au défi de sa souveraineté hydrique",
+   "url": "https://xalimasn.com/2026/12/03/des-mamelles-a-la-grande-cote-le-senegal-face-au-defi-de-sa-souverainete-hydrique/",
+   "domain": "xalimasn.com",
+   "date": "20261203T233000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Émigration Irrégulière : Le PDS Demande Une Loi Sanctionnant Lincitation Au Départ Et Les Réseaux De Passeurs",
+   "url": "https://www.rewmi.com/emigration-irreguliere-le-pds-demande-une-loi-sanctionnant-lincitation-au-depart-et-les-reseaux-de-passeurs/",
+   "domain": "rewmi.com",
+   "date": "20261203T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Traitement de la dette sénégalaise : La Chine et la France prennent les choses en main",
+   "url": "https://www.senenews.com/actualites/economie/traitement-de-la-dette-senegalaise-la-chine-et-la-france-prennent-les-choses-en-main_608450.html",
+   "domain": "senenews.com",
+   "date": "20261203T023000Z",
+   "lang": "French"
+  },
+  {
+   "title": "ABDULLA BALALAA | Fostering water resilience for Africa next generation",
+   "url": "https://www.businessday.co.za/opinion/2026-12-02-abdulla-balalaa-fostering-water-resilience-for-africas-next-generation/",
+   "domain": "businessday.co.za",
+   "date": "20261202T053000Z",
+   "lang": "English"
+  },
+  {
+   "title": "MESSAGE H . E . Salem Mohamed Al Zaabi The Ambassador of the United Arab Emirates Islamabad - Pakistan",
+   "url": "https://pakobserver.net/message-h-e-salem-mohamed-al-zaabi-the-ambassador-of-the-united-arab-emirates-islamabad-pakistan/",
+   "domain": "pakobserver.net",
+   "date": "20261202T043000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Dialogue , inclusion et cohésion sociale : de nouvelles infrastructures aménagées et équipées pour l  épanouissement des jeunes à Niamey",
+   "url": "https://www.actuniger.com/societe/dialogue-inclusion-et-cohesion-sociale-de-nouvelles-infrastructures-amenagees-et-equipees-pour-lepanouissement-des-jeunes-a-niamey.html",
+   "domain": "actuniger.com",
+   "date": "20261202T033000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Mermoz / Sacré - Cœur : TECNO pose la première pierre dun troisième terrain de mini - foot dans le cadre de son engagement social",
+   "url": "https://www.dakaractu.com/Mermoz-Sacre-Coeur-TECNO-pose-la-premiere-pierre-d-un-troisieme-terrain-de-mini-foot-dans-le-cadre-de-son-engagement_a278765.html",
+   "domain": "dakaractu.com",
+   "date": "20261202T030000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Après lhécatombe , Bargny gronde : Des manifestants pour réclamer le retour des rescapés qui est attendu ce mercredi",
+   "url": "https://www.dakaractu.com/Apres-l-hecatombe-Bargny-gronde-Des-manifestants-pour-reclamer-le-retour-des-rescapes-qui-est-attendu-ce-mercredi_a278767.html",
+   "domain": "dakaractu.com",
+   "date": "20261202T030000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Oxfam plaide pour des financements concessionnels au dialogue énergétique de Dakar , les 1er et 2 décembre 2026",
+   "url": "https://senego.com/oxfam-plaide-pour-des-financements-concessionnels-au-dialogue-energetique-de-dakar-les-1er-et-2-decembre-2026_2030479.html",
+   "domain": "senego.com",
+   "date": "20261202T023000Z",
+   "lang": "French"
+  },
+  {
+   "title": "السفارة الإماراتية في عمان تحتفل بعيد الاتحاد الـ55",
+   "url": "https://alanbatnews.net/article/487290",
+   "domain": "alanbatnews.net",
+   "date": "20261202T023000Z",
+   "lang": "Arabic"
+  },
+  {
+   "title": "السفارة الإماراتية في عمان تحتفل بعيد الاتحاد الـ55",
+   "url": "https://maqar.com/archives/779082",
+   "domain": "maqar.com",
+   "date": "20261202T003000Z",
+   "lang": "Arabic"
+  },
+  {
+   "title": "Diomaye Faye nexclut pas de dissoudre lAssemblée , malgré sa rupture avec Sonko",
+   "url": "https://senego.com/diomaye-faye-nexclut-pas-de-dissoudre-lassemblee-malgre-sa-rupture-avec-sonko_2030412.html",
+   "domain": "senego.com",
+   "date": "20261201T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Traitement de la dette : Révélations sur les rendez - vous manqués du Sénégal en novembre",
+   "url": "https://www.senenews.com/actualites/economie/traitement-de-la-dette-revelations-sur-les-rendez-vous-manques-du-senegal-en-novembre_608302.html",
+   "domain": "senenews.com",
+   "date": "20261201T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": " « Nous navons aucune intimité » : le combat pour des toilettes dignes à Bargny et Rufisque",
+   "url": "https://www.senenews.com/actualites/nous-navons-aucune-intimite-quand-aller-aux-toilettes-devient-un-defi-a-bargny-et-rufisque_608254.html",
+   "domain": "senenews.com",
+   "date": "20261201T113000Z",
+   "lang": "French"
+  },
+  {
+   "title": "وفد من وزارة الطاقة يشارك في مؤتمر الحوض الساحلي لدول غرب إفريقيا",
+   "url": "https://www.alakhbar.info/6b0ea67d43e3f40001c902b8/",
+   "domain": "alakhbar.info",
+   "date": "20261201T113000Z",
+   "lang": "Arabic"
+  },
+  {
+   "title": "Décret sur la LFR 2026 : pourquoi Amadou Ba donne raison à Diomaye Faye",
+   "url": "http://seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-pourquoi-amadou-ba-donne-raison-a-diomaye-faye_n_999005155.html",
+   "domain": "seneweb.com",
+   "date": "20261201T033000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sonko réclame des législatives anticipées pour viser plus de 60 % et préparer 2029",
+   "url": "https://senego.com/sonko-reclame-des-legislatives-anticipees-pour-viser-plus-de-60-et-preparer-2029_2029994.html",
+   "domain": "senego.com",
+   "date": "20261201T023000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Esqueça as tendências : a nova inspirao para casamentos está na história de cada casal",
+   "url": "https://www.estadao.com.br/emais/comportamento/esqueca-as-tendencias-a-nova-inspiracao-para-casamentos-esta-na-historia-de-cada-casal/",
+   "domain": "estadao.com.br",
+   "date": "20261130T223000Z",
+   "lang": "Portuguese"
+  },
+  {
+   "title": "They migrated to New York for work . Now theyre fighting to climate - proof it",
+   "url": "https://enewscourier.com/syndicated/they-migrated-to-new-york-for-work-now-theyre-fighting-to-climate-proof-it",
+   "domain": "enewscourier.com",
+   "date": "20261130T214500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Senegal President threatens to dissolve parliament amid budget deadlock and IMF talks",
+   "url": "https://kenya-today.com/report-senegal-president-threatens-to-dissolve-parliament-amid-budget-deadlock-and-imf-talks-35722/",
+   "domain": "kenya-today.com",
+   "date": "20261130T214500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Beta enerji kampüsünde iş ortaklarıyla küresel hedeflere odaklandı",
+   "url": "http://www.haberport.com/haber/beta-enerji-kampusunde-is-ortaklariyla-kuresel-hedeflere-odaklandi/79732",
+   "domain": "haberport.com",
+   "date": "20261130T113000Z",
+   "lang": "Turkish"
+  },
+  {
+   "title": "Senegal parliament adopts resolution opposing president decision to implement budget",
+   "url": "http://www.businessghana.com/site/news/politics/360601/Senegal-parliament-adopts-resolution-opposing-president",
+   "domain": "businessghana.com",
+   "date": "20261130T051500Z",
+   "lang": "English"
+  },
+  {
+   "title": " « Le Président est demeuré imperturbable » : Les soutiens de Diomaye passent à loffensive et chargent les détracteurs",
+   "url": "https://www.seneweb.com/fr/news/Politique/le-president-est-demeure-imperturbable-les-soutiens-de-diomaye-passent-a-loffensive-et-chargent-les-detracteurs_n_999005051.html",
+   "domain": "seneweb.com",
+   "date": "20261130T024500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Dissolution : Bassirou Diomaye Faye entretient le suspense",
+   "url": "http://seneweb.com/fr/news/Politique/dissolution-bassirou-diomaye-faye-entretient-le-suspense_n_999005041.html",
+   "domain": "seneweb.com",
+   "date": "20261130T024500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Every drop counts : Why the world is gathering in Abu Dhabi to talk about water",
+   "url": "https://www.manilatimes.net/2026/11/30/world/un-news/every-drop-counts-why-the-world-is-gathering-in-abu-dhabi-to-talk-about-water/2479718",
+   "domain": "manilatimes.net",
+   "date": "20261130T023000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Juan Carlos Viloria : Kunta Kinte , el tornaviaje",
+   "url": "https://www.hoy.es/opinion/juan-carlos-viloria-kunta-kinte-tornaviaje-20261130000302-ntrc.html",
+   "domain": "hoy.es",
+   "date": "20261130T014500Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": " « Nous navons pas besoin de bavarder » : Diomaye Faye assume le décret sur la LFR",
+   "url": "https://www.ndarinfo.com/Nous-n-avons-pas-besoin-de-bavarder-Diomaye-Faye-assume-le-decret-sur-la-LFR_a47375.html",
+   "domain": "ndarinfo.com",
+   "date": "20261130T011500Z",
+   "lang": "French"
+  },
+  {
+   "title": "LFR 2026 : Bassirou Diomaye Faye invite les députés à attaquer son décret en justice",
+   "url": "https://www.pressafrik.com/LFR-2026-Bassirou-Diomaye-Faye-invite-les-deputes-a-attaquer-son-decret-en-justice_a315290.html",
+   "domain": "pressafrik.com",
+   "date": "20261130T011500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Prix de la viande , carburant : ce que le président Faye répond aux ménages",
+   "url": "https://www.ndarinfo.com/Prix-de-la-viande-carburant-ce-que-le-president-Faye-repond-aux-menages_a47374.html",
+   "domain": "ndarinfo.com",
+   "date": "20261130T011500Z",
+   "lang": "French"
+  },
+  {
+   "title": "  No future here : Why Senegal young people risk their lives to reach Europe",
+   "url": "https://www.ksl.com:443/article/51648343/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe",
+   "domain": "ksl.com",
+   "date": "20261130T011500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Bassirou Diomaye Faye : « aucun des blocages quils ont essayé de faire na abouti » ",
+   "url": "https://www.pressafrik.com/Bassirou-Diomaye-Faye-aucun-des-blocages-qu-ils-ont-essaye-de-faire-n-a-abouti_a315286.html",
+   "domain": "pressafrik.com",
+   "date": "20261130T004500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Juan Carlos Viloria : Kunta Kinte , el tornaviaje",
+   "url": "https://www.diariosur.es/opinion/juan-carlos-viloria-kunta-kinte-tornaviaje-20261130000302-ntrc.html",
+   "domain": "diariosur.es",
+   "date": "20261130T004500Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "Dissolution : Bassirou Diomaye Faye entretient le suspense",
+   "url": "http://www.seneweb.com/fr/news/Politique/dissolution-bassirou-diomaye-faye-entretient-le-suspense_n_999005041.html",
+   "domain": "seneweb.com",
+   "date": "20261130T003000Z",
+   "lang": "French"
+  },
+  {
+   "title": "À Bakel , Diomaye Faye défend le décret au nom des hôpitaux et des inondations",
+   "url": "https://senego.com/a-bakel-diomaye-faye-defend-le-decret-au-nom-des-hopitaux-et-des-inondations_2029457.html",
+   "domain": "senego.com",
+   "date": "20261129T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Diomaye Faye face aux Sénégalais : une interview très attendue dans un contexte politique sensible",
+   "url": "https://xalimasn.com/2026/11/29/diomaye-faye-face-aux-senegalais-une-interview-tres-attendue-dans-un-contexte-politique-sensible/",
+   "domain": "xalimasn.com",
+   "date": "20261129T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": "News – IslamicFinance . de",
+   "url": "https://islamicfinance.de/news/",
+   "domain": "islamicfinance.de",
+   "date": "20261129T213000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Rui Borges sur le banc ou pas , le mercato dhiver de Rennes sannonce dingue",
+   "url": "https://www.topmercato.com/2159514-rui-borges-sur-le-banc-ou-pas-le-mercato-dhiver-de-rennes-sannonce-dingue/",
+   "domain": "topmercato.com",
+   "date": "20261129T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": "​ Blocage Parlementaire : La FNCL Appelle Diomaye Faye à Dissoudre LAssemblée",
+   "url": "https://www.rewmi.com/blocage-parlementaire-la-fncl-appelle-diomaye-faye-a-dissoudre-lassemblee/",
+   "domain": "rewmi.com",
+   "date": "20261129T193000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Route Fatick - Kaolack : Macky réceptionne enfin le tronçon – Lequotidien – Journal dinformation Générale",
+   "url": "https://lequotidien.sn/route-fatick-kaolack-macky-receptionne-enfin-le-troncon/",
+   "domain": "lequotidien.sn",
+   "date": "20261129T193000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Excision : quand linterdit légal reste un devoir social ( Par Sobel Aziz Ngom ) ",
+   "url": "https://www.seneweb.com/fr/news/Contribution/excision-quand-linterdit-legal-reste-un-devoir-social-par-sobel-aziz-ngom_n_999005009.html",
+   "domain": "seneweb.com",
+   "date": "20261129T191500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Boroffice wins legendary Space Innovator award at ASEICC 2026",
+   "url": "https://promptnewsonline.com/boroffice-wins-legendary-space-innovators-award-at-aseicc-2026/",
+   "domain": "promptnewsonline.com",
+   "date": "20261129T184500Z",
+   "lang": "English"
+  },
+  {
+   "title": "​ Blocage parlementaire : la FNCL appelle Diomaye Faye à dissoudre lAssemblée",
+   "url": "https://www.pressafrik.com/%E2%80%8B-Blocage-parlementaire-la-FNCL-appelle-Diomaye-Faye-a-dissoudre-l-Assemblee_a315261.html",
+   "domain": "pressafrik.com",
+   "date": "20261129T174500Z",
+   "lang": "French"
+  },
+  {
+   "title": "O Ruanda como sintoma da transformao europeia",
+   "url": "https://www.esquerda.net/artigo/o-ruanda-como-sintoma-da-transformacao-europeia/99577",
+   "domain": "esquerda.net",
+   "date": "20261129T163000Z",
+   "lang": "Portuguese"
+  },
+  {
+   "title": "Milan , Cardinale sarà allUnipol Domus : Mendy è losservato speciale , Camarda può entrare nellaffare",
+   "url": "https://www.calciomercato.com/notizie/milan-cardinale-sara-all-unipol-domus-mendy-e-l-osservato-speciale-camarda-puo-entrare-nell-affare/blt04b8f119fad2e189",
+   "domain": "calciomercato.com",
+   "date": "20261129T161500Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "México golea 4 - 2 a Haití y avanza a Mundial femenino por 1ra vez desde 2015",
+   "url": "https://elnacional.com.do/deportes/mexico-golea-4-2-haiti-avanza-mundial-femenino-1ra-vez-2015_587471.html",
+   "domain": "elnacional.com.do",
+   "date": "20261129T131500Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "Штаты вводят войска в Африку , чтобы начать войну против Эбола » Информационное агентство МАНГАЗЕЯ",
+   "url": "https://www.mngz.ru/medicine/718622-shtaty-vvodyat-voyska-v-afriku-chtoby-nachat-voynu-protiv-ebola.html",
+   "domain": "mngz.ru",
+   "date": "20261129T124500Z",
+   "lang": "Russian"
+  },
+  {
+   "title": "塞内加尔总统 ： 塞中合作助力改善农村供水条件",
+   "url": "https://world.qianlong.com/2026/1129/8756936.shtml",
+   "domain": "world.qianlong.com",
+   "date": "20261129T123000Z",
+   "lang": "Chinese"
+  },
+  {
+   "title": "Kallar sig miljövän – men storsatsar fossilt",
+   "url": "https://nyheter24.se/nyheter/ekonomi/naringsliv/1534830-kallar-sig-miljovan-men-storsatsar-fossilt",
+   "domain": "nyheter24.se",
+   "date": "20261129T123000Z",
+   "lang": "Swedish"
+  },
+  {
+   "title": "the slosh in the cesspool of history .... ",
+   "url": "https://www.yourdemocracy.net.au/drupal/node/62026",
+   "domain": "yourdemocracy.net.au",
+   "date": "20261129T103000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Kallar sig miljövän – men storsatsar fossilt",
+   "url": "https://www.svd.se/a/KLyyzG/kallar-sig-miljovan-men-storsatsar-fossilt",
+   "domain": "svd.se",
+   "date": "20261129T103000Z",
+   "lang": "Swedish"
+  },
+  {
+   "title": "España dirime su futuro : Sánchez y su plan  neoconstituyente  o un viraje a la derecha constitucional",
+   "url": "https://www.vozpopuli.com/espana/politica/espana-dirime-su-futuro-sanchez-y-su-plan-neoconstituyente-o-un-viraje-a-la-derecha-constitucional.html",
+   "domain": "vozpopuli.com",
+   "date": "20261129T101500Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "the slosh in the cesspool of history .... ",
+   "url": "https://yourdemocracy.net/drupal/node/62026",
+   "domain": "yourdemocracy.net",
+   "date": "20261129T094500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Quatre enquêtes parlementaires pour examiner la gestion de l  ère Macky Sall",
+   "url": "https://senego.com/quatre-enquetes-parlementaires-pour-examiner-la-gestion-de-lere-macky-sall_2029254.html",
+   "domain": "senego.com",
+   "date": "20261129T071500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Crisi i cayucos des del Senegal",
+   "url": "https://www.elperiodico.cat/internacional/20261129/crisi-cayucos-des-senegal-136968875",
+   "domain": "elperiodico.cat",
+   "date": "20261129T054500Z",
+   "lang": "Catalan"
+  },
+  {
+   "title": "Tax hikes on mobile money risk slowing Africa digital finance push , study finds",
+   "url": "https://kenya-today.com/report-tax-hikes-on-mobile-money-risk-slowing-africas-digital-finance-push-study-finds-35018/",
+   "domain": "kenya-today.com",
+   "date": "20261129T054500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Espanha pode levar extrema direita ao governo pela 1ª vez desde Franco",
+   "url": "https://g1.globo.com/mundo/noticia/2026/11/29/espanha-temor-com-imigracao-pode-levar-extrema-direita-ao-governo-pela-1a-vez-desde-a-ditadura-de-franco.ghtml",
+   "domain": "g1.globo.com",
+   "date": "20261129T041500Z",
+   "lang": "Portuguese"
+  },
+  {
+   "title": "Curiosa forma de viajar",
+   "url": "https://diariodeavisos.elespanol.com/2026/11/curiosa-forma-de-viajar/",
+   "domain": "diariodeavisos.elespanol.com",
+   "date": "20261129T023000Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "Qui sommes - nous",
+   "url": "https://www.ndarinfo.com/Qui-sommes-nous_a47362.html",
+   "domain": "ndarinfo.com",
+   "date": "20261129T011500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Senegal Starts Long - Stalled Falémé Iron Mine",
+   "url": "https://www.riotimesonline.com/senegal-faleme-iron-project-planet-one-launch-2026/",
+   "domain": "riotimesonline.com",
+   "date": "20261128T211500Z",
+   "lang": "English"
+  },
+  {
+   "title": "World News : Fourteen found dead on migrant boat off Spain Canary Islands",
+   "url": "https://www.gdnonline.com:443/Details/1414242",
+   "domain": "gdnonline.com",
+   "date": "20261128T203000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Fondazione Industriali porta il  lavoro buono nella Pubblica Amministrazione  allANCI nazionale con il Ministero   - Targatocn . it",
+   "url": "https://www.targatocn.it/2026/11/28/leggi-notizia/argomenti/attualita/articolo/fondazione-industriali-porta-il-lavoro-buono-nella-pubblica-amministrazione-allanci-naziona.html",
+   "domain": "targatocn.it",
+   "date": "20261128T194500Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "Côte dIvoire : Lancement de lUFSAO à Abidjan , 500 femmes scientifiques et 7 000 filles au cœur dune ambitieuse vision pour 2030",
+   "url": "https://www.koaci.com/article/2026/11/28/cote-divoire/societe/cote-divoire-lancement-de-lufsao-a-abidjan-500-femmes-scientifiques-et-7-000-filles-au-coeur-dune-ambitieuse-vision-pour-2030_203145.html",
+   "domain": "koaci.com",
+   "date": "20261128T194500Z",
+   "lang": "French"
+  },
+  {
+   "title": "البرلمان السنغالي يمهّد للتحقيق في إدارة الدين العام والصناديق الخاصة",
+   "url": "https://www.aqlame.com/node/44605",
+   "domain": "aqlame.com",
+   "date": "20261128T193000Z",
+   "lang": "Arabic"
+  },
+  {
+   "title": "La foto que no vam fer a la costa de Saint - Louis",
+   "url": "https://www.ara.cat/internacional/africa/foto-no-vam-costa-saint-louis_129_5925441.html",
+   "domain": "ara.cat",
+   "date": "20261128T193000Z",
+   "lang": "Catalan"
+  },
+  {
+   "title": " ¿ Por qué salen ahora tantos jóvenes de Senegal hacia España ? ",
+   "url": "https://www.hoy.es/internacional/africa/salen-tantos-jovenes-senegal-espana-20261118182610-ntrc.html",
+   "domain": "hoy.es",
+   "date": "20261128T191500Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "Sénégal : Pr François Joseph Cabral , Recteur de lUniversité oriental - « Sur le plan pédagogique , nous sommes fin prêts » ",
+   "url": "https://fr.allafrica.com/stories/202611280099.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261128T191500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Marocco , Saint Vincent , Saint Lucia e Senegal confermano il sostegno sul Sahara",
+   "url": "https://www.notiziegeopolitiche.net/marocco-saint-vincent-saint-lucia-e-senegal-confermano-il-sostegno-sul-sahara/",
+   "domain": "notiziegeopolitiche.net",
+   "date": "20261128T190000Z",
+   "lang": "Italian"
+  },
+  {
+   "title": " ¿ Por qué salen ahora tantos jóvenes de Senegal hacia España ? ",
+   "url": "https://www.laverdad.es/internacional/africa/salen-tantos-jovenes-senegal-espana-20261118182610-ntrc.html",
+   "domain": "laverdad.es",
+   "date": "20261128T190000Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "If every day is a sale , Black Friday means nothing",
+   "url": "https://thebftonline.com/article/if",
+   "domain": "thebftonline.com",
+   "date": "20261128T183000Z",
+   "lang": "English"
+  },
+  {
+   "title": "A life in politics , a role in development : Kwasi Amankwaa",
+   "url": "https://thebftonline.com/article/a-life-in-politics-a-role-in-development-kwasi-amankwaa",
+   "domain": "thebftonline.com",
+   "date": "20261128T183000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Frontex situará un avión sobre las costas de Senegal para frenar las salidas",
+   "url": "https://www.abc.es/espana/canarias/frontex-situara-avion-sobre-costas-senegal-frenar-20261128174526-nt.html",
+   "domain": "abc.es",
+   "date": "20261128T173000Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "Emigration irrégulière  : OÙ SONT NOS FILS DISPARUS EN MER ? Boubacar SEYE",
+   "url": "https://senego.com/emigration-irreguliere-ou-sont-nos-fils-disparus-en-mer-boubacar-seye_2029062.html",
+   "domain": "senego.com",
+   "date": "20261128T164500Z",
+   "lang": "French"
+  },
+  {
+   "title": "FAWE Executive Director Calls for Investment in TVET to Boost Liberia Culinary , Tourism Industries | Arts",
+   "url": "https://www.liberianobserver.com/life/arts/fawe-executive-director-calls-for-investment-in-tvet-to-boost-liberia-s-culinary-tourism-industries/article_3165a229-64be-4430-b5e4-a2c46a431dbc.html",
+   "domain": "liberianobserver.com",
+   "date": "20261128T153000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Ny båttragedie ved Kanariøyene to dager før det spanske valget",
+   "url": "https://www.nrk.no/artikkel/ny-battragedie-ved-kanarioyene-to-dager-for-det-spanske-valget-1534248",
+   "domain": "nrk.no",
+   "date": "20261128T153000Z",
+   "lang": "Norwegian"
+  },
+  {
+   "title": "مصر ضمن 11 دولة أفريقية تنفذ إلى أسواق رأس المال",
+   "url": "https://elmawkefalarabi.com/news/masr-aswaq-ras-almal-afriqia",
+   "domain": "elmawkefalarabi.com",
+   "date": "20261128T153000Z",
+   "lang": "Arabic"
+  },
+  {
+   "title": "Koumpentoum : Diomaye Faye met en service un nouveau forage pour améliorer laccès à leau potable",
+   "url": "https://www.pressafrik.com/Koumpentoum-Diomaye-Faye-met-en-service-un-nouveau-forage-pour-ameliorer-l-acces-a-l-eau-potable_a315224.html",
+   "domain": "pressafrik.com",
+   "date": "20261128T151500Z",
+   "lang": "French"
+  },
+  {
+   "title": "المغرب يدشن ثالث أكبر منجم ذهب في السنغال بـ464 مليون دولار ! ",
+   "url": "https://www.akhbarona.com/economy/436562.html",
+   "domain": "akhbarona.com",
+   "date": "20261128T151500Z",
+   "lang": "Arabic"
+  },
+  {
+   "title": "Sahara : Saint - Vincent , Sainte - Lucia e Senegal confermano sostegno a Marocco",
+   "url": "https://www.metropolisweb.it/2026/11/28/sahara-saint-vincent-sainte-lucia-e-senegal-confermano-sostegno-a-marocco/",
+   "domain": "metropolisweb.it",
+   "date": "20261128T144500Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "Sénégal : Saraya - Bassirou Diomaye Faye lance les travaux du projet aurifère de Douta",
+   "url": "https://fr.allafrica.com/stories/202611280034.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261128T143000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Koumpentoum : Bassirou Diomaye Faye met en service un nouveau forage",
+   "url": "https://lesoleil.sn/actualites/economie/koumpentoum-bassirou-diomaye-faye-met-en-service-un-nouveau-forage/",
+   "domain": "lesoleil.sn",
+   "date": "20261128T141500Z",
+   "lang": "French"
+  },
+  {
+   "title": "AIpha Dialogue collaborating and training African media personalities",
+   "url": "https://thebftonline.com/article/aipha-dialogue-collaborating-and-training-african-media-personalities",
+   "domain": "thebftonline.com",
+   "date": "20261128T134500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Le PUMA construit six nouvelles salles de classe à Pata ( Kolda ) pour renforcer les infrastructures scolaires",
+   "url": "https://www.seneweb.com/fr/news/Infrastructures/le-puma-construit-six-nouvelles-salles-de-classe-a-pata-kolda-pour-renforcer-les-infrastructures-scolaires_n_999004921.html",
+   "domain": "seneweb.com",
+   "date": "20261128T133000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Dette , fonds spéciaux , inondations et prêts de Santander , les quatre dossiers que le Bureau de lAssemblée veut ouvrir",
+   "url": "https://www.dakaractu.com/Dette-fonds-speciaux-inondations-et-prets-de-Santander-les-quatre-dossiers-que-le-Bureau-de-l-Assemblee-veut-ouvrir_a278671.html",
+   "domain": "dakaractu.com",
+   "date": "20261128T133000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Everton on backfoot in Paul Mendy chase , January deal unlikely",
+   "url": "https://thehardtackle.com/transfer-news/2026/11/28/everton-on-backfoot-in-paul-mendy-chase-january-deal-unlikely/",
+   "domain": "thehardtackle.com",
+   "date": "20261128T104500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Fourteen found dead on migrant boat off Spain Canary Islands",
+   "url": "https://cyprus-mail.com/2026/11/28/fourteen-found-dead-on-migrant-boat-off-spains-canary-islands",
+   "domain": "cyprus-mail.com",
+   "date": "20261128T104500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Sénégal : Ousmane Sonko appelle à dissoudre lAssemblée",
+   "url": "https://libnanews.com/senegal-ousmane-sonko-appelle-a-dissoudre-lassemblee/",
+   "domain": "libnanews.com",
+   "date": "20261128T104500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Pr François Joseph Cabral , Recteur de lUniversité du Sénégal oriental : « Sur le plan pédagogique , nous sommes fin prêts » ",
+   "url": "https://lesoleil.sn/actualites/education/pr-francois-joseph-cabral-recteur-de-luniversite-du-senegal-oriental-sur-le-plan-pedagogique-nous-sommes-fin-prets/",
+   "domain": "lesoleil.sn",
+   "date": "20261128T103000Z",
+   "lang": "French"
+  },
+  {
+   "title": "14 found dead on migrant boat off Spain Canary Islands",
+   "url": "https://tribune.com.pk/story/2642792/14-found-dead-on-migrant-boat-off-spains-canary-islands",
+   "domain": "tribune.com.pk",
+   "date": "20261128T094500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Kanarya Adaları  nda Gmen Teknesinde 14 Öl Bulundu",
+   "url": "https://www.haberaktuel.com/kanarya-adalarinda-gocmen-teknesinde-14-olu-bulundu-3535373",
+   "domain": "haberaktuel.com",
+   "date": "20261128T081500Z",
+   "lang": "Turkish"
+  },
+  {
+   "title": "  Si no fuera por la inmigración , el campo habría muerto : la paradoja que Vox no puede resolver en Murcia",
+   "url": "https://www.eldiario.es/murcia/politica/si-no-fuera-inmigracion-campo-habria-muerto-paradoja-vox-no-resolver-murcia_1_13698588.html",
+   "domain": "eldiario.es",
+   "date": "20261128T071500Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "Fourteen found dead on migrant boat off Spain Canary Islands",
+   "url": "https://dunyanews.tv/en/World/985287-fourteen-found-dead-on-migrant-boat-off-spains-canary-islands",
+   "domain": "dunyanews.tv",
+   "date": "20261128T051500Z",
+   "lang": "English"
+  }
+ ],
  "articles_investors": []
 }
