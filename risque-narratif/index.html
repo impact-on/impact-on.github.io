@@ -101,6 +101,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
  <button role="tab" data-t="secteurs">Secteurs</button>
  <button role="tab" data-t="impact">Impact sur la croissance</button>
  <button role="tab" data-t="medias">Chiffres clés</button>
+ <button role="tab" data-t="publications">Publications</button>
  <button role="tab" data-t="offre">Offre</button>
  <button role="tab" data-t="apropos">À propos</button>
 </div></nav>
@@ -301,6 +302,138 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   </div>
   <h3 style="margin-top:28px">Secteurs à surveiller</h3>
   <div class="wl" id="watch"></div>
+ </div>
+</section>
+
+<style>
+.pubs{display:flex;flex-direction:column;gap:14px}
+.rub{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.rub>summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px}
+.rub>summary::-webkit-details-marker{display:none}
+.rub>summary h3{margin:0;font-size:22px}.rub>summary .n{font-size:13px;color:var(--mut);font-weight:600}
+.rub>summary::after{content:"+";font-family:var(--cond);font-size:28px;color:var(--g6);flex:none}
+.rub[open]>summary::after{content:"−"}
+.rub[open]>summary{border-bottom:1px solid var(--ln)}
+.rub .in{padding:6px 20px 20px}
+.note{border-bottom:1px solid var(--ln2)}.note:last-child{border-bottom:0}
+.note>summary{list-style:none;cursor:pointer;padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.note>summary::-webkit-details-marker{display:none}
+.note .k{font-size:12.5px;font-weight:600;color:var(--g6)}
+.note h4{font-size:21px;margin:4px 0 6px;line-height:1.2}
+.note .ab{font-size:15px;color:var(--mut);margin:0;max-width:75ch}
+.note .sc{font-family:var(--cond);font-size:30px;line-height:1;text-align:right}.note .sc small{display:block;font-family:var(--sans);font-size:12px;color:var(--mut)}
+.note .rd{grid-column:1/-1;font-size:14px;font-weight:600;color:var(--g6)}
+.note[open] .rd{display:none}
+.body{padding:4px 0 22px;max-width:78ch}
+.body h5{font-family:var(--cond);font-weight:500;font-size:19px;margin:20px 0 6px}
+.body p,.body li{font-size:16px;line-height:1.65}
+.body ul{padding-left:1.15em;margin:6px 0 10px}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px;margin:8px 0 6px}
+.kf div{background:var(--pg);border-radius:10px;padding:10px 12px}.kf b{display:block;font-family:var(--cond);font-size:24px;font-weight:500}.kf span{font-size:12.5px;color:var(--mut)}
+.tbl{width:100%;font-size:14.5px;margin:6px 0}.tbl td,.tbl th{padding:6px 8px}
+.srcl{font-size:13.5px;padding-left:1.3em}.srcl li{font-size:13.5px;margin-bottom:4px}.srcl a{overflow-wrap:anywhere}
+.nbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.soon{color:var(--mut);font-size:15px;margin:10px 0 0}
+.lk{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln2);text-decoration:none;color:var(--ink)}
+.lk:last-child{border-bottom:0}.lk b{font-family:var(--cond);font-weight:500;font-size:20px;display:block}.lk span{font-size:14.5px;color:var(--mut)}.lk i{font-style:normal;color:var(--g6);font-weight:600;flex:none}
+@media print{.top,.hero,.aud,nav.tabs,footer,.nbtn,.rub>summary::after{display:none!important}.rub{border:0}}
+</style>
+<section class="tab" id="tab-publications" hidden>
+ <div class="w">
+  <h2>Publications</h2>
+  <p class="m">Notes trimestrielles, analyses et travaux de recherche tirés du baromètre. Cliquez sur une rubrique pour l'ouvrir.</p>
+  <div class="pubs">
+
+   <details class="rub" open id="rub-notes">
+    <summary><div><h3>Analyse du risque narratif</h3><span class="n">Notes trimestrielles · 3 notes</span></div></summary>
+    <div class="in">
+
+     <details class="note" id="note-2026t3">
+      <summary><div><span class="k">Note trimestrielle · 2026T3 · juillet–septembre</span><h4>Accord avec le FMI et restructuration annoncée : un récit plus technique, toujours tendu</h4><p class="ab">L'indice recule à 52,5, mais le récit reste centré sur la dette. Le marché a intégré la restructuration, le récit d'opportunité ne se redresse pas.</p></div><div class="sc">52,5<small>IRNP</small></div><span class="rd">Lire la note →</span></summary>
+      <div class="body">
+       <div class="kf"><div><b>52,5</b><span>IRNP 2026T3 (élevé)</span></div><div><b>−5,4</b><span>points sur le trimestre</span></div><div><b>3 739</b><span>articles analysés</span></div><div><b>37,5</b><span>récit d'opportunité, en baisse depuis janvier</span></div></div>
+       <h5>En bref</h5>
+       <ul><li>L'IRNP baisse pour le deuxième trimestre consécutif (52,5 après 57,9), sans revenir au niveau d'un récit apaisé (environ 40).</li><li>Le trimestre se joue entre mi-août et début septembre : l'indice hebdomadaire dépasse 69 à deux reprises, la seconde fois la semaine de l'annonce de la restructuration, avant de retomber vers 34 fin septembre.</li><li>Le récit d'opportunité continue de reculer (37,5) : l'accord avec le FMI n'a pas encore changé la manière dont la presse parle de l'économie sénégalaise.</li></ul>
+       <h5>1. Ce qui a porté le récit</h5>
+       <p>Le ministère des Finances publie le 14 juillet un bulletin consolidé de la dette [1]. Le 28 août, Moody's abaisse la note souveraine de Caa1 à Caa2, avec une perspective négative [2]. Le 1er septembre, le gouvernement présente son plan de traitement de la dette en même temps qu'un accord technique avec le FMI sur un programme de 2,2 milliards de dollars sur 36 mois [3]. La restructuration doit passer par une version renforcée du Cadre commun du G20 [4] et pourrait concerner près de 5 milliards de dollars d'eurobonds [2]. Les titres reculent le jour de l'annonce [5], puis se négocient autour de 50 à 52 % de leur valeur nominale à partir de septembre [6]. Le 15 septembre, le président Faye et la directrice générale du FMI saluent les progrès vers un nouveau programme [7].</p>
+       <h5>2. Lecture par composante</h5>
+       <table class="tbl"><thead><tr><th>Composante</th><th>2026T2</th><th>2026T3</th></tr></thead><tbody><tr><td>Tonalité médiatique</td><td>61,0</td><td>54,6</td></tr><tr><td>Concentration sur le risque</td><td>67,7</td><td>58,6</td></tr><tr><td>Crédibilité institutionnelle</td><td>50,5</td><td>50,0</td></tr><tr><td>Exposition médias investisseurs</td><td>41,0</td><td>36,3</td></tr><tr><td>Réaction de marché</td><td>63,9</td><td>60,2</td></tr><tr><td>Récit d'opportunité</td><td>40,4</td><td>37,5</td></tr></tbody></table>
+       <p>Le recul vient surtout de la concentration sur le risque et de la tonalité : une fois la restructuration annoncée, la couverture devient plus technique (calendrier, créanciers, conditions du FMI) et moins alarmiste. L'attention des marchés reste au-dessus de la moyenne (60,2). La crédibilité institutionnelle ne s'améliore pas : l'accord du FMI reste suspendu à l'avis de son conseil d'administration et à des assurances de financement.</p>
+       <h5>3. Secteurs exposés</h5>
+       <p>Cinq secteurs restent en risque critique : hydrocarbures et gaz, banques et assurances, énergie et électricité, BTP et infrastructures, transport et port. Leur manque à gagner estimé se réduit à environ 0,2 point de croissance annuelle (contre 0,3 à 0,35 au trimestre précédent). Pour les banques, l'enjeu est désormais le traitement des titres publics qu'elles détiennent ; pour le BTP, le rythme de paiement des arriérés dans un budget sous programme.</p>
+       <h5>4. Points de vigilance pour 2026T4</h5>
+       <ul><li>La réunion avec les créanciers extérieurs et l'avis du conseil du FMI.</li><li>Une nouvelle action des agences de notation, que la restructuration rend probable.</li><li>La crise entre la présidence et la majorité parlementaire, qui peut faire repasser le récit du technique au politique.</li></ul>
+       <p class="m sm">À date, l'IRNP de 2026T4 s'établit à 58,3 : le récit s'est de nouveau tendu après la dégradation de la note à Ca et l'aggravation de la crise politique.</p>
+       <h5>Sources</h5>
+       <ol class="srcl"><li><a href="https://www.riotimesonline.com/senegal-debt-crisis-imf-talks-explained-2026/" target="_blank" rel="noopener">Rio Times, « Senegal Debt Crisis and IMF Talks Explained »</a></li><li><a href="https://westafricaweekly.com/senegal-starts-countdown-to-first-african-default-since-2023-as-5-billion-bond-restructuring-looms/" target="_blank" rel="noopener">West Africa Weekly, restructuration de près de 5 Md$ d'eurobonds</a></li><li><a href="https://imf-fmi.africa-newsroom.com/press/international-monetary-fund-imf-reaches-stafflevel-agreement-on-an-extended-credit-facility-arrangement-with-senegal?lang=en" target="_blank" rel="noopener">FMI, accord au niveau des services (communiqué)</a></li><li><a href="https://credendo.com/en/knowledge-hub/senegal-debt-restructuring-announced-after-hidden-debt-crisis" target="_blank" rel="noopener">Credendo, « Senegal: Debt restructuring announced after hidden debt crisis »</a></li><li><a href="https://www.bloomberg.com/news/articles/2026-09-01/senegal-imf-reach-staff-agreement-on-2-2-billion-loan-program" target="_blank" rel="noopener">Bloomberg, 1er septembre 2026</a></li><li><a href="https://dabanextfrontier.substack.com/p/deeper-into-junk" target="_blank" rel="noopener">Daba Finance, « Deeper into junk », 10 novembre 2026</a></li><li><a href="https://www.cnbcafrica.com/2026/senegals-faye-imf-chief-welcome-progress-in-talks-aim-for-new-support-programme" target="_blank" rel="noopener">Reuters via CNBC Africa, 16 septembre 2026</a></li></ol>
+       <div class="nbtn"><button class="btn" data-print>Imprimer ou enregistrer en PDF</button><button class="btn" data-link="note-2026t3">Copier le lien de la note</button></div>
+      </div>
+     </details>
+
+     <details class="note" id="note-2026t2">
+      <summary><div><span class="k">Note trimestrielle · 2026T2 · avril–juin</span><h4>Rupture au sommet de l'exécutif : le récit glisse vers le risque de défaut</h4><p class="ab">Le limogeage du Premier ministre fait du politique un facteur de risque financier. La tonalité est la plus négative de l'année, la couverture la plus abondante.</p></div><div class="sc">57,9<small>IRNP</small></div><span class="rd">Lire la note →</span></summary>
+      <div class="body">
+       <div class="kf"><div><b>57,9</b><span>IRNP 2026T2 (élevé)</span></div><div><b>−3,0</b><span>points sur le trimestre</span></div><div><b>4 804</b><span>articles analysés, le plus haut de 2026</span></div><div><b>61,0</b><span>tonalité, la plus négative de l'année</span></div></div>
+       <h5>En bref</h5>
+       <ul><li>L'indice recule légèrement (57,9 après 60,9), mais sa composition change : moins centré sur les marchés, plus négatif dans le ton.</li><li>La crise politique devient un facteur de risque financier aux yeux des investisseurs : la fin de l'équipe Sonko est lue comme un pas vers la restructuration.</li><li>Le récit d'opportunité continue de s'éroder (40,4).</li></ul>
+       <h5>1. Ce qui a porté le récit</h5>
+       <p>Début mai, le président reconnaît publiquement les divergences avec son Premier ministre [1]. Le 22 mai, le décret n° 2026-1128 met fin aux fonctions d'Ousmane Sonko et du gouvernement [2]. Ousmane Sonko prend la présidence de l'Assemblée nationale le 26 mai [3]. Le même jour, les analystes de JPMorgan estiment que les investisseurs anticipent désormais une décote de 15 % et un report d'au moins cinq ans des remboursements, après la nomination d'un Premier ministre technocrate [4]. Début juin, l'eurobond 2031 se négocie autour de 54 % de sa valeur nominale, contre 68 % à la mi-février [5]. Sur le marché régional, une émission à 3 ans sort à 8,07 % en mai, au-dessus du taux à 5 ans (7,73 %), signe d'une inquiétude sur le mur de remboursements [6].</p>
+       <h5>2. Lecture par composante</h5>
+       <table class="tbl"><thead><tr><th>Composante</th><th>2026T1</th><th>2026T2</th></tr></thead><tbody><tr><td>Tonalité médiatique</td><td>51,3</td><td>61,0</td></tr><tr><td>Concentration sur le risque</td><td>74,3</td><td>67,7</td></tr><tr><td>Crédibilité institutionnelle</td><td>63,1</td><td>50,5</td></tr><tr><td>Exposition médias investisseurs</td><td>38,8</td><td>41,0</td></tr><tr><td>Réaction de marché</td><td>85,2</td><td>63,9</td></tr><tr><td>Récit d'opportunité</td><td>46,7</td><td>40,4</td></tr></tbody></table>
+       <p>La tonalité se dégrade nettement (+9,7 points) : la couverture du limogeage et de ses suites est plus négative que celle, plus technique, du premier trimestre. À l'inverse, la part des articles consacrés aux marchés et à la dette recule, parce que le politique occupe davantage d'espace. Les thèmes de crédibilité (dette cachée, audit) reculent aussi : le récit ne porte plus sur le passé des comptes, mais sur la capacité du nouvel exécutif à gouverner.</p>
+       <h5>3. Secteurs exposés</h5>
+       <p>Hydrocarbures et gaz, banques et assurances, énergie et électricité, BTP et infrastructures, transport et port restent en risque critique. Leur manque à gagner estimé est d'environ 0,3 à 0,35 point de croissance annuelle. Pour les banques, la presse rapporte un abaissement par Fitch de la note du système bancaire sénégalais à CCC+ [7].</p>
+       <h5>4. Points de vigilance pour 2026T3</h5>
+       <ul><li>La reprise des discussions avec le FMI et le choix, ou non, d'une restructuration.</li><li>L'action des agences de notation après la rupture politique.</li><li>La cohabitation entre l'exécutif et une Assemblée présidée par l'ancien Premier ministre.</li></ul>
+       <h5>Sources</h5>
+       <ol class="srcl"><li><a href="https://fr.allafrica.com/stories/202605250179.html" target="_blank" rel="noopener">allAfrica, « Limogeage Ousmane Sonko », 24 mai 2026</a></li><li><a href="https://acp.cd/diplomatie/senegal-le-president-met-fin-aux-fonctions-du-premier-ministre-ousmane-sonko/" target="_blank" rel="noopener">ACP, 23 mai 2026</a></li><li><a href="https://fr.wikipedia.org/wiki/Ousmane_Sonko" target="_blank" rel="noopener">Wikipédia, « Ousmane Sonko »</a></li><li><a href="https://www.cnbcafrica.com/2026/markets-pricing-15-writedown-for-senegals-bonds-jpmorgan-warns" target="_blank" rel="noopener">Reuters via CNBC Africa, 26 mai 2026</a></li><li><a href="https://www.bloomberg.com/news/articles/2026-06-02/senegal-bonds-go-from-emerging-market-leaders-to-laggards-as-default-fears-rise" target="_blank" rel="noopener">Bloomberg, 2 juin 2026</a></li><li><a href="https://www.discursive-etc.com/p/checking-in-on-senegal" target="_blank" rel="noopener">Discursive, « Checking in on Senegal »</a></li><li><a href="https://www.capmad.com/post/senegals-political-rupture-collides-with-record-debt-and-surging-default-risk" target="_blank" rel="noopener">Capmad, citant Seneweb</a></li></ol>
+       <div class="nbtn"><button class="btn" data-print>Imprimer ou enregistrer en PDF</button><button class="btn" data-link="note-2026t2">Copier le lien de la note</button></div>
+      </div>
+     </details>
+
+     <details class="note" id="note-2026t1">
+      <summary><div><span class="k">Note trimestrielle · 2026T1 · janvier–mars</span><h4>Sans programme du FMI, la dette et les marchés saturent le récit</h4><p class="ab">L'attention des marchés atteint son plus haut niveau depuis 2022. Le pays honore son échéance de mars, mais le récit reste celui d'un financement sous tension.</p></div><div class="sc">60,9<small>IRNP</small></div><span class="rd">Lire la note →</span></summary>
+      <div class="body">
+       <div class="kf"><div><b>60,9</b><span>IRNP 2026T1 (très élevé)</span></div><div><b>+7,7</b><span>points sur le trimestre</span></div><div><b>85,2</b><span>réaction de marché, record depuis 2022</span></div><div><b>3 378</b><span>articles analysés</span></div></div>
+       <h5>En bref</h5>
+       <ul><li>L'IRNP atteint 60,9, son plus haut niveau depuis début 2023.</li><li>Deux composantes tirent l'indice : la concentration sur le risque (74,3) et l'attention des marchés (85,2), la plus forte mesurée depuis 2022.</li><li>Le ton reste proche de la moyenne : le discours officiel, qui écarte une restructuration, équilibre une partie de la couverture.</li></ul>
+       <h5>1. Ce qui a porté le récit</h5>
+       <p>En janvier, le Premier ministre affirme que le Sénégal n'aura pas besoin de restructurer sa dette ; en février, le ministre des Finances indique aux députés que des « divergences fondamentales » subsistent avec le FMI [1]. Le FMI estimait la dette publique à 132 % du PIB fin 2024, et le service de la dette prévu pour l'année à 5 500 milliards de FCFA [2]. En mars, le pays rembourse environ 270 milliards de FCFA (près de 460 millions de dollars) de dette extérieure et évite un défaut immédiat [3], mais la presse évoque des coupes budgétaires et des retards de paiement à d'autres créanciers [4]. Le 17 mars, S&P abaisse la note de la dette en monnaie locale à CCC+/C, avec une perspective négative [5].</p>
+       <h5>2. Lecture par composante</h5>
+       <table class="tbl"><thead><tr><th>Composante</th><th>2025T4</th><th>2026T1</th></tr></thead><tbody><tr><td>Tonalité médiatique</td><td>49,1</td><td>51,3</td></tr><tr><td>Concentration sur le risque</td><td>53,4</td><td>74,3</td></tr><tr><td>Crédibilité institutionnelle</td><td>65,7</td><td>63,1</td></tr><tr><td>Exposition médias investisseurs</td><td>42,5</td><td>38,8</td></tr><tr><td>Réaction de marché</td><td>56,2</td><td>85,2</td></tr><tr><td>Récit d'opportunité</td><td>60,9</td><td>46,7</td></tr></tbody></table>
+       <p>La hausse est presque entièrement financière : la concentration sur le risque gagne 21 points et l'attention des marchés 29 points, alors que la tonalité bouge peu. La crédibilité institutionnelle reste élevée, héritage de l'affaire de la dette cachée. Le récit d'opportunité perd 14 points : la perspective gazière et l'investissement passent au second plan.</p>
+       <h5>3. Secteurs exposés</h5>
+       <p>Hydrocarbures et gaz, banques et assurances, énergie et électricité, BTP et infrastructures, transport et port passent en risque critique, avec un manque à gagner estimé de 0,34 à 0,41 point de croissance annuelle, le plus élevé de l'année. Ce sont les secteurs les plus dépendants des financements extérieurs, de la commande publique ou du bilan de l'État.</p>
+       <h5>4. Points de vigilance pour 2026T2</h5>
+       <ul><li>L'issue des discussions avec le FMI et la position du gouvernement sur une restructuration.</li><li>Les tensions au sein de l'exécutif, qui commencent à apparaître dans la couverture.</li><li>Le coût de refinancement sur le marché régional, devenu la principale source de financement.</li></ul>
+       <h5>Sources</h5>
+       <ol class="srcl"><li><a href="https://www.cnbcafrica.com/2026/senegals-hidden-debt-crisis-and-attempts-to-resolve-it-2" target="_blank" rel="noopener">Reuters via CNBC Africa, chronologie de la dette cachée</a></li><li><a href="https://theconversation.com/senegals-crisis-why-debt-restructuring-may-be-the-least-bad-option-276663" target="_blank" rel="noopener">The Conversation, 16 mars 2026</a></li><li><a href="https://www.riotimesonline.com/senegal-debt-crisis-imf-talks-explained-2026/" target="_blank" rel="noopener">Rio Times, « Senegal Debt Crisis and IMF Talks Explained »</a></li><li><a href="https://www.polity.org.za/article/senegal-poised-to-make-key-debt-payments-but-more-pain-looms-2026-03-13" target="_blank" rel="noopener">Reuters via Polity, 13 mars 2026</a></li><li><a href="https://www.discursive-etc.com/p/checking-in-on-senegal" target="_blank" rel="noopener">Discursive, « Checking in on Senegal »</a></li></ol>
+       <div class="nbtn"><button class="btn" data-print>Imprimer ou enregistrer en PDF</button><button class="btn" data-link="note-2026t1">Copier le lien de la note</button></div>
+      </div>
+     </details>
+
+     <p class="m sm" style="margin-top:12px">Méthode commune : IRNP mesuré sur la base GDELT (scan du 18 décembre 2026), échelle où 50 correspond à la moyenne des trimestres depuis 2022. Impacts sectoriels estimés par le modèle de transmission décrit dans l'onglet À propos. Les notes reflètent l'analyse de leur auteur.</p>
+    </div>
+   </details>
+
+   <details class="rub" id="rub-approfondies">
+    <summary><div><h3>Analyses approfondies</h3><span class="n">1 publication</span></div></summary>
+    <div class="in">
+     <a class="lk" href="../cout-risque-narratif/"><div><b>Le coût économique du risque narratif au Sénégal</b><span>Dette, notation souveraine et récit : ce que coûte au pays la perception de risque. Décembre 2026.</span></div><i>Lire →</i></a>
+    </div>
+   </details>
+
+   <details class="rub" id="rub-articles">
+    <summary><div><h3>Articles scientifiques</h3><span class="n">À venir</span></div></summary>
+    <div class="in"><p class="soon">Les articles de recherche tirés du baromètre seront publiés ici.</p></div>
+   </details>
+
+   <details class="rub" id="rub-autres">
+    <summary><div><h3>Autres publications</h3><span class="n">À venir</span></div></summary>
+    <div class="in"><p class="soon">Tribunes, présentations et documents de travail seront publiés ici.</p></div>
+   </details>
+
+  </div>
  </div>
 </section>
 
@@ -689,13 +822,17 @@ async function copy(txt,btn){const o=btn.textContent;try{await navigator.clipboa
 
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
-const TABS=['indice','veille','secteurs','impact','medias','offre','apropos'];
+const TABS=['indice','veille','secteurs','impact','medias','publications','offre','apropos'];
+function openNote(id){const n=$(id);if(!n)return;tab('publications');$('rub-notes').open=true;n.open=true;setTimeout(()=>n.scrollIntoView({behavior:'smooth',block:'start'}),80)}
+document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}}));
+document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',e=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;copy(u,e.currentTarget)}));
+document.querySelectorAll('.note').forEach(n=>n.addEventListener('toggle',()=>{if(n.open){try{history.replaceState(null,'','#'+n.id)}catch(e){}}}));
 function tab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice')drawLine();if(t==='veille')drawWeeks()}}
 function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.t)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
 document.querySelectorAll('[data-go-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.goLink);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h)});
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{S.sc=b.dataset.sc;save();renderIndex();renderImpact()}));
 $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors()});
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
@@ -710,7 +847,7 @@ function start(d){
  if(st&&SC[st.sc])Object.assign(S,{sc:st.sc,q:Math.min(st.q??L,L),sel:st.sel||S.sel,fk:st.fk||'Tous',pd:st.pd||'30',df:st.df,dt:st.dt});
  $('selq').innerHTML=Q.map((q,i)=>`<option value="${i}">${q}</option>`).join('');$('selq').value=S.q;
  renderAll();
- const h=location.hash.slice(1);if(TABS.includes(h))tab(h);
+ const h=location.hash.slice(1);if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h);
  window.claude?.hot?.snapshot?.(()=>S);
 }
 async function boot(d){
