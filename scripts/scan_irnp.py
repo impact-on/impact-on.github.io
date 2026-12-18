@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """Scan médiatique du risque narratif sur l'économie sénégalaise (IRNP).
 
-Interroge l'API DOC 2.0 de GDELT (presse mondiale, plus de 65 langues), puis :
-  1. reconstruit les cinq dimensions de l'IRNP et l'indice d'opportunité par trimestre depuis 2022 ;
-  2. calcule une série hebdomadaire sur 26 semaines (suivi quasi en temps réel) ;
-  3. décrit la nature du récit des 30 derniers jours (cadres thématiques, tonalité, articles récents).
-Écrit data/irnp_scan.json. Bibliothèque standard uniquement. Lancé chaque jour par GitHub Actions.
+Source : API DOC 2.0 de GDELT (presse en ligne mondiale, plus de 65 langues).
+
+  python3 scan_irnp.py fetch                         # télécharge les requêtes manquantes dans data/cache
+  python3 scan_irnp.py build                         # construit data/irnp_scan.json à partir du cache
+
+Les requêtes partent une à une, espacées, en respectant la limite de débit de GDELT.
+Chaque réponse est conservée dans data/cache : l'historique depuis 2022 n'est téléchargé qu'une fois
+par trimestre, la période récente et la nature du récit sont rafraîchies au plus toutes les 20 heures.
+Bibliothèque standard uniquement.
 """
-import json, os, sys, time, datetime as dt, urllib.parse, urllib.request
+import json, os, sys, time, random, argparse, datetime as dt, urllib.parse, urllib.request
 from collections import defaultdict
 
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
-START = "20220101000000"
-OUT = os.path.join(os.path.dirname(__file__), "..", "data", "irnp_scan.json")
-PAUSE = 12  # GDELT demande au plus une requête toutes les 5 secondes ; marge pour les IP partagées
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+CACHE = os.path.join(ROOT, "data", "cache")
+OUT = os.path.join(ROOT, "data", "irnp_scan.json")
+FRESH_H = 20
 
 SN = '(senegal OR sénégal OR senegalese)'
 ECO = '(economy OR économie OR debt OR dette OR budget OR IMF OR FMI OR investment OR growth OR croissance)'
@@ -22,7 +27,8 @@ CRED = '("hidden debt" OR "dette cachée" OR misreporting OR audit OR transparen
 INV = '(domain:reuters.com OR domain:bloomberg.com OR domain:ft.com OR domain:economist.com OR domain:wsj.com)'
 MKT = '(eurobond OR bonds OR obligations OR yields OR Moody OR Fitch OR rating)'
 OPP = '(gas OR gaz OR investment OR investissement OR growth OR croissance OR reform) tone>2'
-
+BASE = f"{SN} {ECO}"
+DIMS = {"eco": BASE, "risk": f"{SN} {RISK}", "cred": f"{SN} {CRED}", "inv": f"{SN} {INV}", "mkt": f"{SN} {MKT}", "opp": f"{SN} {OPP}"}
 FRAMES = {
     "Dette et restructuration": '(debt OR dette OR restructuring OR restructuration OR default)',
     "FMI et bailleurs": '(IMF OR FMI OR "World Bank" OR "Banque mondiale")',
@@ -33,207 +39,241 @@ FRAMES = {
     "Investissement et croissance": '(investment OR investissement OR growth OR croissance OR infrastructure)',
     "Social et emploi": '(jobs OR emploi OR unemployment OR chômage OR youth OR migration)',
 }
-POLITICAL = set()
-log = []
+TONE_FRAMES = ["Dette et restructuration", "Politique et institutions", "Hydrocarbures et énergie", "Investissement et croissance"]
 
 
-def call(query, mode, **extra):
-    params = {"query": query, "mode": mode, "format": "json"}
-    params.update(extra)
-    url = API + "?" + urllib.parse.urlencode(params)
-    for attempt in range(6):
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "ImpactON-IRNP/1.0 (+https://impact-on.github.io)"})
-            with urllib.request.urlopen(req, timeout=90) as r:
-                raw = r.read().decode("utf-8", "replace")
-            time.sleep(PAUSE)
-            try:
-                return json.loads(raw)
-            except json.JSONDecodeError:
-                log.append(f"{mode} réponse non JSON : {raw[:160]!r} | requête : {query[:90]}")
-                return None
-        except Exception as e:  # réseau, 429, délai
-            log.append(f"{mode} tentative {attempt + 1} : {e}")
-            time.sleep(30 * (attempt + 1))
-    return None
+def now():
+    return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
 
 
-def series(js):
-    """{date 'YYYYMMDD': (valeur, norme)} à partir d'une réponse timeline."""
-    out = {}
-    if not js or not js.get("timeline"):
-        return out
-    for p in js["timeline"][0].get("data", []):
-        d = p["date"][:8]
-        v, n = out.get(d, (0.0, 0.0))
-        out[d] = (v + float(p.get("value", 0) or 0), n + float(p.get("norm", 0) or 0))
+def quarter_start(d):
+    return dt.datetime(d.year, 3 * ((d.month - 1) // 3) + 1, 1)
+
+
+def specs():
+    """(clé, requête, mode, paramètres, validité en heures ; None = permanente)."""
+    n = now()
+    qs = quarter_start(n)
+    hist = {"startdatetime": "20220101000000", "enddatetime": qs.strftime("%Y%m%d%H%M%S")}
+    rec = {"startdatetime": (qs - dt.timedelta(days=200)).strftime("%Y%m%d000000"), "enddatetime": n.strftime("%Y%m%d%H%M%S")}
+    tag = qs.strftime("%Y%m")
+    out = []
+    for k, q in DIMS.items():
+        out.append((f"hist_{k}_{tag}", q, "timelinevolraw", hist, None))
+        out.append((f"rec_{k}", q, "timelinevolraw", rec, FRESH_H))
+    out.append((f"hist_tone_{tag}", BASE, "timelinetone", hist, None))
+    out.append(("rec_tone", BASE, "timelinetone", rec, FRESH_H))
+    for i, (name, q) in enumerate(FRAMES.items()):
+        out.append((f"frame{i}_vol", f"{SN} {q}", "timelinevolraw", {"timespan": "60d"}, FRESH_H))
+        if name in TONE_FRAMES:
+            out.append((f"frame{i}_tone", f"{SN} {q}", "timelinetone", {"timespan": "30d"}, FRESH_H))
+    out.append(("art_base", BASE, "artlist", {"timespan": "7d", "maxrecords": "75", "sort": "datedesc"}, FRESH_H))
+    out.append(("art_inv", f"{SN} {INV}", "artlist", {"timespan": "30d", "maxrecords": "30", "sort": "datedesc"}, FRESH_H))
     return out
 
 
-def tone_series(js):
+def cpath(key):
+    return os.path.join(CACHE, key + ".json")
+
+
+def fresh(key, hours):
+    p = cpath(key)
+    if not os.path.exists(p):
+        return False
+    if hours is None:
+        return True
+    try:
+        ts = json.load(open(p, encoding="utf-8"))["fetched"]
+        return (now() - dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%SZ")).total_seconds() < hours * 3600
+    except Exception:
+        return False
+
+
+def fetch_one(query, mode, params, deadline):
+    p = {"query": query, "mode": mode, "format": "json"}
+    p.update(params)
+    url = API + "?" + urllib.parse.urlencode(p)
+    attempt = 0
+    while time.time() < deadline:
+        attempt += 1
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "ImpactON-IRNP/1.1 (+https://impact-on.github.io)"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                raw = r.read().decode("utf-8", "replace")
+            try:
+                return json.loads(raw)
+            except json.JSONDecodeError:
+                print(f"  réponse non JSON : {raw[:150]!r}", flush=True)
+                return None
+        except Exception as e:
+            wait = min(30 * attempt, 300) + random.uniform(0, 10)  # attente croissante si GDELT demande de ralentir
+            print(f"  essai {attempt} : {e} ; nouvel essai dans {wait:.0f} s", flush=True)
+            time.sleep(wait)
+    return None
+
+
+def cmd_fetch(shard, nshards, budget_min):
+    os.makedirs(CACHE, exist_ok=True)
+    deadline = time.time() + budget_min * 60
+    todo = [s for i, s in enumerate(specs()) if i % nshards == shard]
+    for key, q, mode, params, hours in todo:
+        if fresh(key, hours):
+            print(f"{key} : déjà à jour", flush=True)
+            continue
+        print(f"{key} : {mode} …", flush=True)
+        js = fetch_one(q, mode, params, deadline)
+        if js is not None:
+            with open(cpath(key), "w", encoding="utf-8") as f:
+                json.dump({"fetched": now().strftime("%Y-%m-%dT%H:%M:%SZ"), "query": q, "mode": mode, "params": params, "data": js}, f, ensure_ascii=False)
+            print(f"{key} : OK", flush=True)
+        time.sleep(10)
+
+
+def load(key):
+    p = cpath(key)
+    return json.load(open(p, encoding="utf-8"))["data"] if os.path.exists(p) else None
+
+
+def vol(js):
     out = {}
-    if not js or not js.get("timeline"):
-        return out
-    for p in js["timeline"][0].get("data", []):
-        out[p["date"][:8]] = float(p.get("value", 0) or 0)
+    if js and js.get("timeline"):
+        for p in js["timeline"][0].get("data", []):
+            d = p["date"][:8]
+            v, n = out.get(d, (0.0, 0.0))
+            out[d] = (v + float(p.get("value") or 0), n + float(p.get("norm") or 0))
+    return out
+
+
+def tone(js):
+    out = {}
+    if js and js.get("timeline"):
+        for p in js["timeline"][0].get("data", []):
+            out[p["date"][:8]] = float(p.get("value") or 0)
     return out
 
 
 def qkey(d):
-    y, m = int(d[:4]), int(d[4:6])
-    return f"{y}T{(m - 1) // 3 + 1}"
+    return f"{d[:4]}T{(int(d[4:6]) - 1) // 3 + 1}"
 
 
 def wkey(d):
     day = dt.date(int(d[:4]), int(d[4:6]), int(d[6:8]))
-    monday = day - dt.timedelta(days=day.weekday())
-    return monday.isoformat()
+    return (day - dt.timedelta(days=day.weekday())).isoformat()
 
 
-def agg(s, key):
-    out = defaultdict(lambda: [0.0, 0.0])
-    for d, (v, n) in s.items():
-        k = key(d)
-        out[k][0] += v
-        out[k][1] += n
-    return out
-
-
-def agg_tone(tone, weights, key):
-    num, den = defaultdict(float), defaultdict(float)
-    for d, t in tone.items():
-        w = weights.get(d, (0, 0))[0] or 0.0
-        if w <= 0:
-            continue
-        num[key(d)] += t * w
-        den[key(d)] += w
-    return {k: num[k] / den[k] for k in num if den[k] > 0}
-
-
-def pct(vals, p):
-    v = sorted(vals)
-    if not v:
-        return 0.0
+def pct(v, p):
+    v = sorted(v)
     i = (len(v) - 1) * p
     lo, hi = int(i), min(int(i) + 1, len(v) - 1)
     return v[lo] + (v[hi] - v[lo]) * (i - lo)
 
 
-def scaler(vals):
-    lo, hi = pct(vals, 0.10), pct(vals, 0.90)
-    span = (hi - lo) or 1.0
-    return lambda x: max(0.0, min(100.0, 10 + 80 * (x - lo) / span)), {"p10": lo, "p90": hi}
-
-
-def main():
-    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
-    end = now.strftime("%Y%m%d%H%M%S")
-    long = {"startdatetime": START, "enddatetime": end}
-    base = f"{SN} {ECO}"
-    raw = {
-        "eco": series(call(base, "timelinevolraw", **long)),
-        "risk": series(call(f"{SN} {RISK}", "timelinevolraw", **long)),
-        "cred": series(call(f"{SN} {CRED}", "timelinevolraw", **long)),
-        "inv": series(call(f"{SN} {INV}", "timelinevolraw", **long)),
-        "mkt": series(call(f"{SN} {MKT}", "timelinevolraw", **long)),
-        "opp": series(call(f"{SN} {OPP}", "timelinevolraw", **long)),
-    }
-    tone = tone_series(call(base, "timelinetone", **long))
-    if not raw["eco"]:
-        log.append("Échec : pas de série de base, fichier non modifié.")
-        print("\n".join(log))
-        sys.exit(1)
+def cmd_build():
+    tag = quarter_start(now()).strftime("%Y%m")
+    series, missing = {}, []
+    for k in list(DIMS) + ["tone"]:
+        h, r = load(f"hist_{k}_{tag}"), load(f"rec_{k}")
+        if h is None or r is None:
+            missing.append(k)
+            continue
+        if k == "tone":
+            s = tone(h); s.update(tone(r))
+        else:
+            s = vol(h); s.update(vol(r))
+        series[k] = s
+    if missing:
+        print("Séries manquantes, fichier public inchangé :", missing)
+        return 0
+    eco, tn = series["eco"], series["tone"]
 
     def ratios(key):
-        A = {k: agg(raw[k], key) for k in raw}
-        T = agg_tone(tone, raw["eco"], key)
+        A = {k: defaultdict(lambda: [0.0, 0.0]) for k in DIMS}
+        for k in DIMS:
+            for d, (v, n) in series[k].items():
+                A[k][key(d)][0] += v
+                A[k][key(d)][1] += n
+        tnum, tden = defaultdict(float), defaultdict(float)
+        for d, t in tn.items():
+            w = eco.get(d, (0, 0))[0]
+            if w > 0:
+                tnum[key(d)] += t * w
+                tden[key(d)] += w
         rows = {}
-        for k, (v_eco, n_eco) in A["eco"].items():
-            if v_eco < 5:
+        for k, (v, n) in A["eco"].items():
+            if v < 5:
                 continue
-            rows[k] = {
-                "articles": int(v_eco),
-                "tone": T.get(k),
-                "C": A["risk"][k][0] / v_eco,
-                "I": A["cred"][k][0] / v_eco,
-                "E": A["inv"][k][0] / (n_eco or 1) * 1e6,  # articles des médias investisseurs par million d'articles GDELT
-                "M": A["mkt"][k][0] / v_eco,
-                "O": A["opp"][k][0] / v_eco,
-            }
+            rows[k] = {"articles": int(v), "tone": tnum[k] / tden[k] if tden[k] else None,
+                       "C": A["risk"][k][0] / v, "I": A["cred"][k][0] / v, "E": A["inv"][k][0] / (n or 1) * 1e6,
+                       "M": A["mkt"][k][0] / v, "O": A["opp"][k][0] / v}
         return rows
 
     qr = ratios(qkey)
-    cur_q = qkey(now.strftime("%Y%m%d"))
-    qs = sorted(qr)
-    complete = [q for q in qs if q != cur_q]
-    scal, bounds = {}, {}
-    for dim in ["C", "I", "E", "M", "O"]:
-        scal[dim], bounds[dim] = scaler([qr[q][dim] for q in complete])
-    scal["T"], bounds["T"] = scaler([-(qr[q]["tone"] or 0) for q in complete if qr[q]["tone"] is not None])
+    cur = qkey(now().strftime("%Y%m%d"))
+    done = [q for q in sorted(qr) if q != cur]
+    bounds, sc = {}, {}
+    for dim in ["C", "I", "E", "M", "O", "T"]:
+        vals = [(-(qr[q]["tone"] or 0) if dim == "T" else qr[q][dim]) for q in done]
+        lo, hi = pct(vals, 0.10), pct(vals, 0.90)
+        bounds[dim] = {"p10": lo, "p90": hi}
+        sc[dim] = (lambda lo, sp: (lambda x: max(0.0, min(100.0, 10 + 80 * (x - lo) / sp))))(lo, (hi - lo) or 1.0)
 
-    def score(row):
-        s = {d: round(scal[d](row[d]), 1) for d in ["C", "I", "E", "M", "O"]}
-        s["T"] = round(scal["T"](-(row["tone"] or 0)), 1)
+    def score(r):
+        s = {d: round(sc[d](r[d]), 1) for d in ["C", "I", "E", "M", "O"]}
+        s["T"] = round(sc["T"](-(r["tone"] or 0)), 1)
         s["IRNP"] = round(0.30 * s["T"] + 0.25 * s["C"] + 0.20 * s["I"] + 0.15 * s["E"] + 0.10 * s["M"], 1)
         return s
 
-    quarters = [{"q": q, "partial": q == cur_q, "articles": qr[q]["articles"],
-                 "tone": round(qr[q]["tone"], 2) if qr[q]["tone"] is not None else None, **score(qr[q])} for q in qs]
-
+    quarters = [{"q": q, "partial": q == cur, "articles": qr[q]["articles"],
+                 "tone": round(qr[q]["tone"], 2) if qr[q]["tone"] is not None else None, **score(qr[q])} for q in sorted(qr)]
     wr = ratios(wkey)
     weeks = [{"week": w, "articles": wr[w]["articles"], **score(wr[w])} for w in sorted(wr)[-27:-1]]
 
-    # Nature du récit : 30 derniers jours contre les 30 précédents
     frames = []
-    for name, q in FRAMES.items():
-        qq = f"{SN} {q}" + (f" {ECO}" if name in POLITICAL else "")
-        s = series(call(qq, "timelinevolraw", timespan="60d"))
-        t = tone_series(call(qq, "timelinetone", timespan="30d")) if name in ("Dette et restructuration", "Politique et institutions", "Hydrocarbures et énergie", "Investissement et croissance") else {}
+    for i, name in enumerate(FRAMES):
+        s = vol(load(f"frame{i}_vol"))
         days = sorted(s)
-        last = sum(s[d][0] for d in days[-30:])
-        prev = sum(s[d][0] for d in days[-60:-30])
-        tv = [v for v in t.values()]
-        frames.append({"name": name, "last30": int(last), "prev30": int(prev),
-                       "tone": round(sum(tv) / len(tv), 2) if tv else None})
+        t = tone(load(f"frame{i}_tone")) if name in TONE_FRAMES else {}
+        frames.append({"name": name, "last30": int(sum(s[d][0] for d in days[-30:])), "prev30": int(sum(s[d][0] for d in days[-60:-30])),
+                       "tone": round(sum(t.values()) / len(t), 2) if t else None})
     tot = sum(f["last30"] for f in frames) or 1
     totp = sum(f["prev30"] for f in frames) or 1
     for f in frames:
         f["share"] = round(100 * f["last30"] / tot, 1)
         f["share_prev"] = round(100 * f["prev30"] / totp, 1)
+    td = sorted(tn)
+    narrative = {"frames": frames,
+                 "tone_last30": round(sum(tn[d] for d in td[-30:]) / len(td[-30:]), 2) if td else None,
+                 "tone_prev30": round(sum(tn[d] for d in td[-60:-30]) / len(td[-60:-30]), 2) if len(td) > 30 else None,
+                 "volume_last30": int(sum(eco[d][0] for d in sorted(eco)[-30:]))}
 
-    eco60 = series(call(base, "timelinevolraw", timespan="60d"))
-    d_all = sorted(tone)
-    tone_last = sum(tone[d] for d in d_all[-30:]) / len(d_all[-30:]) if d_all else None
-    tone_prev = sum(tone[d] for d in d_all[-60:-30]) / len(d_all[-60:-30]) if len(d_all) > 30 else None
+    def arts(key, n):
+        js = load(key) or {}
+        return [{"title": (a.get("title") or "")[:220], "url": a.get("url"), "domain": a.get("domain"), "date": a.get("seendate"),
+                 "lang": a.get("language")} for a in js.get("articles", [])[:n] if a.get("url")]
 
-    arts = call(base, "artlist", timespan="7d", maxrecords="75", sort="datedesc") or {}
-    articles = [{"title": a.get("title", "")[:220], "url": a.get("url"), "domain": a.get("domain"),
-                 "date": a.get("seendate"), "lang": a.get("language"), "country": a.get("sourcecountry")}
-                for a in arts.get("articles", []) if a.get("url")]
-    inv = call(f"{SN} {INV}", "artlist", timespan="30d", maxrecords="30", sort="datedesc") or {}
-    articles_inv = [{"title": a.get("title", "")[:220], "url": a.get("url"), "domain": a.get("domain"),
-                     "date": a.get("seendate")} for a in inv.get("articles", []) if a.get("url")]
-
-    out = {
-        "generated": now.strftime("%Y-%m-%dT%H:%MZ"),
-        "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
-        "weights": {"T": 0.30, "C": 0.25, "I": 0.20, "E": 0.15, "M": 0.10},
-        "queries": {"base": base, "risk": RISK, "cred": CRED, "inv": INV, "mkt": MKT, "opp": OPP, "frames": FRAMES},
-        "bounds": bounds,
-        "quarters": quarters,
-        "weeks": weeks,
-        "narrative": {"frames": frames, "tone_last30": tone_last, "tone_prev30": tone_prev,
-                      "volume_last30": int(sum(eco60[d][0] for d in sorted(eco60)[-30:])) if eco60 else None},
-        "articles": articles,
-        "articles_investors": articles_inv,
-        "log": log[-40:],
-    }
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    out = {"generated": now().strftime("%Y-%m-%dT%H:%MZ"),
+           "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
+           "weights": {"T": 0.30, "C": 0.25, "I": 0.20, "E": 0.15, "M": 0.10},
+           "queries": {"base": BASE, "risk": RISK, "cred": CRED, "inv": INV, "mkt": MKT, "opp": OPP, "frames": FRAMES},
+           "bounds": bounds, "quarters": quarters, "weeks": weeks, "narrative": narrative,
+           "articles": arts("art_base", 75), "articles_investors": arts("art_inv", 30)}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
-    print(f"OK : {len(quarters)} trimestres, {len(weeks)} semaines, {len(articles)} articles. Journal :")
-    print("\n".join(log))
+    print(f"OK : {len(quarters)} trimestres, {len(weeks)} semaines, {len(out['articles'])} articles.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["fetch", "build", "list"])
+    ap.add_argument("--shard", type=int, default=0)
+    ap.add_argument("--nshards", type=int, default=1)
+    ap.add_argument("--budget", type=float, default=40)
+    a = ap.parse_args()
+    if a.cmd == "fetch":
+        cmd_fetch(a.shard, a.nshards, a.budget)
+    elif a.cmd == "list":
+        for s in specs():
+            print(s[0], s[2], "frais" if fresh(s[0], s[4]) else "à télécharger")
+    else:
+        sys.exit(cmd_build())
