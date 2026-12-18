@@ -107,6 +107,7 @@
   .entry p{font-size:16px;margin-top:8px;max-width:680px}
   .entry .more{display:flex;gap:14px;justify-content:space-between;align-items:center;margin-top:8px;font-size:15.5px;font-weight:600;flex-wrap:wrap}
   .entry .more .readmore{font-size:11px;color:var(--muted)}
+  .share{min-height:44px;padding:0 14px;border:1px solid var(--green-600);border-radius:8px;background:#fff;color:var(--green-800);font:600 15px var(--sans);cursor:pointer}.share:hover{background:var(--green-100)}.share:focus-visible{outline:2px solid var(--green-700);outline-offset:2px}
   .new{display:inline-block;background:#F2C94C;color:var(--green-900);font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.5;padding:1px 9px;border-radius:4px;margin-right:9px;vertical-align:.18em;white-space:nowrap}
   .annonce{background:var(--green-900);color:#fff}.annonce[hidden]{display:none}
   .annonce a{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;color:#fff;min-height:48px;padding-top:9px;padding-bottom:9px;font-size:15.5px;font-weight:600}
@@ -318,7 +319,7 @@ function entryHTML(e){
     <div class="entry-head"><h3>${badge(e)}${esc(e.titre)}</h3><div class="entry-meta">${esc(e.type)}<br>${fmtDate(e.date)}</div></div>
     <div class="entry-tags"><span class="tag">${esc(RUBRIQUES[e.rubrique]?.menu || e.rubrique)}</span>${(e.motsCles||[]).map(k=>`<span class="tag">${esc(k)}</span>`).join("")}</div>
     <p>${esc(e.resume)}</p>
-    <div class="more"><a href="${esc(e.lien)}">${esc(e.lienTexte || "Consulter")} →</a></div>
+    <div class="more"><a href="${esc(e.lien)}">${esc(e.lienTexte || "Consulter")} →</a><button type="button" class="share" data-lien="${esc(e.lien)}" data-titre="${esc(e.titre)}" aria-label="Partager : ${esc(e.titre)}">Partager</button></div>
   </article>`;
 }
 
@@ -394,6 +395,15 @@ function render(){
   const n = sorted().find(estNouveau), a = document.getElementById("annonce");
   if (n){ a.innerHTML = `<a class="wrap" href="${esc(n.lien)}">${badge(n)}<span>${esc(n.titre)}</span><u>${esc(n.lienTexte || "Consulter")}</u></a>`; a.hidden = false; }
 }
+
+// Partage : menu du téléphone s'il existe, sinon copie du lien
+document.getElementById("content").addEventListener("click", async ev => {
+  const b = ev.target.closest(".share"); if (!b) return;
+  const url = new URL(b.dataset.lien, location.href.split("#")[0]).href;
+  if (navigator.share){ try { await navigator.share({title:b.dataset.titre, url}); return; } catch(e){ if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); b.textContent = "Lien copié"; setTimeout(() => b.textContent = "Partager", 2000); }
+  catch(e){ prompt("Copiez ce lien :", url); }
+});
 
 // Menu, barre latérale
 const nonVide = k => ["accueil","apropos","contact"].includes(k) || ENTREES.some(e=>e.rubrique===k);
