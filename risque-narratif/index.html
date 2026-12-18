@@ -211,8 +211,8 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   </div>
   <div class="g2" style="margin-top:20px">
    <div class="card">
-    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Articles des 7 derniers jours</h3><button class="btn" id="b-live">Actualiser maintenant</button></div>
-    <p class="m sm" id="livemsg" style="margin-top:6px"></p>
+    <h3 style="margin:0">Articles récents, 30 derniers jours</h3>
+    <p class="m sm" id="livemsg" style="margin-top:6px">Liste mise à jour automatiquement chaque jour par le scan.</p>
     <div class="chips" id="chips"></div>
     <ul class="al" id="arts"></ul>
    </div>
@@ -561,7 +561,7 @@ function renderVeille(){
  $('artsinv').innerHTML=inv.length?inv.slice(0,12).map(a=>`<li><a href="${/^https?:/.test(a.url)?esc(a.url):'#'}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="mt">${esc(a.domain)} · ${fdate(a.date)}</div></li>`).join(''):'<li class="m">Aucun article indexé sur la période. GDELT référence mal les sites payants (Reuters, Bloomberg, Financial Times) : cette rubrique et la dimension « exposition aux médias des investisseurs » sont donc sous-estimées.</li>';
 }
 function renderArts(){
- const all=[...LIVE,...(DATA.articles||[])],seen=new Set(),arts=all.filter(a=>a.url&&!seen.has(a.url)&&seen.add(a.url)).map(a=>({...a,fr:frameOf(a.title)}));
+ const all=[...(DATA.articles||[])],seen=new Set(),arts=all.filter(a=>a.url&&!seen.has(a.url)&&seen.add(a.url)).map(a=>({...a,fr:frameOf(a.title)}));
  const cnt={};arts.forEach(a=>a.fr.forEach(f=>cnt[f]=(cnt[f]||0)+1));
  const keys=['Tous',...Object.keys(FKW).filter(f=>cnt[f])];
  $('chips').innerHTML=keys.map(k=>`<button data-fk="${esc(k)}" class="${(S.fk||'Tous')===k?'on':''}">${esc(k)}${k==='Tous'?` (${arts.length})`:` (${cnt[k]})`}</button>`).join('');
@@ -584,13 +584,6 @@ function drawWeeks(){
  sv.innerHTML=s;const tip=$('tip-wk');
  const mv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-b.left-ml)/((Wd-ml-mr)/Math.max(n-1,1))))),w=W[i];tip.innerHTML=`<b>Semaine du ${w.week.slice(8,10)}/${w.week.slice(5,7)}</b><br>IRNP ${f1(w.IRNP)} · moyenne 4 sem. ${f1(ma[i])}<br>${w.articles} articles`;tip.style.display='block';const tw=tip.offsetWidth;let lx=xs(i)+10;if(lx+tw>Wd)lx=xs(i)-tw-10;tip.style.left=Math.max(0,lx)+'px';tip.style.top='10px'};
  const h=$('hitw');h.addEventListener('pointermove',mv);h.addEventListener('pointerdown',mv);h.addEventListener('pointerleave',()=>tip.style.display='none');
-}
-async function liveScan(){
- const msg=$('livemsg');msg.textContent='Interrogation de GDELT en cours…';
- try{const q=encodeURIComponent(DATA.queries.base);const r=await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=artlist&format=json&timespan=24h&maxrecords=75&sort=datedesc`);const j=await r.json();
-  LIVE=(j.articles||[]).map(a=>({title:a.title,url:a.url,domain:a.domain,date:a.seendate,lang:a.language}));
-  msg.textContent=`${LIVE.length} articles des dernières 24 heures ajoutés en tête de liste (${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}).`;renderArts();
- }catch(e){msg.textContent='Le scan direct n\'a pas abouti depuis ce navigateur (GDELT limite parfois les requêtes). La liste ci-dessous vient du scan quotidien.'}
 }
 
 /* sectors */
@@ -676,7 +669,6 @@ $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
 $('b-copy').addEventListener('click',e=>copy(csv(),e.currentTarget));
 $('b-dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='irnp_senegal.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
-$('b-live').addEventListener('click',liveScan);
 $('cb-exp').addEventListener('change',e=>{S.exp=e.target.checked;save();drawLine()});
 const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden)drawLine()});roLine.observe($('c-line'));
 const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()});roWk.observe($('c-wk'));
