@@ -39,7 +39,17 @@ FRAMES = {
     "Investissement et croissance": '(investment OR investissement OR growth OR croissance OR infrastructure)',
     "Social et emploi": '(jobs OR emploi OR unemployment OR chômage OR youth OR migration)',
 }
-TONE_FRAMES = ["Dette et restructuration", "Politique et institutions", "Hydrocarbures et énergie", "Investissement et croissance"]
+# Mots-clés appliqués aux titres d'articles (français et anglais) pour classer le récit par thème.
+FKW = {
+    "Dette et restructuration": ["debt", "dette", "restructur", "default", "défaut", "arriér", "arrear"],
+    "FMI et bailleurs": ["imf", "fmi", "world bank", "banque mondiale", "monetary fund", "monétaire"],
+    "Notation et marchés": ["moody", "fitch", "s&p", "rating", "notation", "eurobond", "bond", "obligat", "yield", "rendement"],
+    "Politique et institutions": ["sonko", "faye", "assemblée", "assembly", "dissolution", "opposition", "élection", "election", "législativ", "pastef"],
+    "Budget et fiscalité": ["budget", "tax", "impôt", "fiscal", "subvention", "subsid", "loi de finances"],
+    "Hydrocarbures et énergie": ["gas", "gaz", "oil", "pétrole", "sangomar", "énergie", "energy", "électricit", "electricit", "senelec"],
+    "Investissement et croissance": ["invest", "growth", "croissance", "infrastructure", "startup", "export", "pib", "gdp"],
+    "Social et emploi": ["job", "emploi", "chômage", "unemploy", "youth", "jeune", "migra", "prix", "price", "grève", "strike"],
+}
 
 
 def now():
@@ -63,11 +73,10 @@ def specs():
         out.append((f"rec_{k}", q, "timelinevolraw", rec, FRESH_H))
     out.append((f"hist_tone_{tag}", BASE, "timelinetone", hist, None))
     out.append(("rec_tone", BASE, "timelinetone", rec, FRESH_H))
-    for i, (name, q) in enumerate(FRAMES.items()):
-        out.append((f"frame{i}_vol", f"{SN} {q}", "timelinevolraw", {"timespan": "60d"}, FRESH_H))
-        if name in TONE_FRAMES:
-            out.append((f"frame{i}_tone", f"{SN} {q}", "timelinetone", {"timespan": "30d"}, FRESH_H))
-    out.append(("art_base", BASE, "artlist", {"timespan": "7d", "maxrecords": "75", "sort": "datedesc"}, FRESH_H))
+    out.append(("art_30d", BASE, "artlist", {"timespan": "30d", "maxrecords": "250", "sort": "datedesc"}, FRESH_H))
+    out.append(("art_prev30", BASE, "artlist", {"startdatetime": (n - dt.timedelta(days=60)).strftime("%Y%m%d000000"),
+                                                "enddatetime": (n - dt.timedelta(days=30)).strftime("%Y%m%d000000"),
+                                                "maxrecords": "250", "sort": "datedesc"}, FRESH_H))
     out.append(("art_inv", f"{SN} {INV}", "artlist", {"timespan": "30d", "maxrecords": "30", "sort": "datedesc"}, FRESH_H))
     return out
 
@@ -228,23 +237,30 @@ def cmd_build():
     wr = ratios(wkey)
     weeks = [{"week": w, "articles": wr[w]["articles"], **score(wr[w])} for w in sorted(wr)[-27:-1]]
 
-    frames = []
-    for i, name in enumerate(FRAMES):
-        s = vol(load(f"frame{i}_vol"))
-        days = sorted(s)
-        t = tone(load(f"frame{i}_tone")) if name in TONE_FRAMES else {}
-        frames.append({"name": name, "last30": int(sum(s[d][0] for d in days[-30:])), "prev30": int(sum(s[d][0] for d in days[-60:-30])),
-                       "tone": round(sum(t.values()) / len(t), 2) if t else None})
-    tot = sum(f["last30"] for f in frames) or 1
-    totp = sum(f["prev30"] for f in frames) or 1
-    for f in frames:
-        f["share"] = round(100 * f["last30"] / tot, 1)
-        f["share_prev"] = round(100 * f["prev30"] / totp, 1)
+    def titles(key):
+        js = load(key) or {}
+        return [(a.get("title") or "").lower() for a in js.get("articles", [])]
+
+    def counts(tt):
+        c = {f: 0 for f in FKW}
+        for t in tt:
+            t = " " + t + " "
+            for f, kws in FKW.items():
+                if any(k in t for k in kws):
+                    c[f] += 1
+        return c
+
+    t30, tp = titles("art_30d"), titles("art_prev30")
+    c30, cp = counts(t30), counts(tp)
+    tot, totp = sum(c30.values()) or 1, sum(cp.values()) or 1
+    frames = [{"name": f, "last30": c30[f], "prev30": cp[f], "tone": None,
+               "share": round(100 * c30[f] / tot, 1), "share_prev": round(100 * cp[f] / totp, 1)} for f in FKW]
     td = sorted(tn)
     narrative = {"frames": frames,
                  "tone_last30": round(sum(tn[d] for d in td[-30:]) / len(td[-30:]), 2) if td else None,
                  "tone_prev30": round(sum(tn[d] for d in td[-60:-30]) / len(td[-60:-30]), 2) if len(td) > 30 else None,
-                 "volume_last30": int(sum(eco[d][0] for d in sorted(eco)[-30:]))}
+                 "volume_last30": int(sum(eco[d][0] for d in sorted(eco)[-30:])),
+                 "titles_last30": len(t30), "titles_prev30": len(tp)}
 
     def arts(key, n):
         js = load(key) or {}
@@ -254,9 +270,9 @@ def cmd_build():
     out = {"generated": now().strftime("%Y-%m-%dT%H:%MZ"),
            "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
            "weights": {"T": 0.30, "C": 0.25, "I": 0.20, "E": 0.15, "M": 0.10},
-           "queries": {"base": BASE, "risk": RISK, "cred": CRED, "inv": INV, "mkt": MKT, "opp": OPP, "frames": FRAMES},
+           "queries": {"base": BASE, "risk": RISK, "cred": CRED, "inv": INV, "mkt": MKT, "opp": OPP, "frames": FKW},
            "bounds": bounds, "quarters": quarters, "weeks": weeks, "narrative": narrative,
-           "articles": arts("art_base", 75), "articles_investors": arts("art_inv", 30)}
+           "articles": arts("art_30d", 120), "articles_investors": arts("art_inv", 30)}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(f"OK : {len(quarters)} trimestres, {len(weeks)} semaines, {len(out['articles'])} articles.")

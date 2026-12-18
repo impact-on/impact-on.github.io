@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Interroger GDELT (une requête à la fois, en respectant sa limite de débit)
-        run: python3 -u scripts/scan_irnp.py fetch --budget 160
+        run: python3 -u scripts/scan_irnp.py fetch --budget 150
       - name: Construire l'indice
         run: python3 -u scripts/scan_irnp.py build
       - name: Publier
