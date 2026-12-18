@@ -63,13 +63,14 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
    <div class="eyebrow" id="eyebrow">Baromètre du risque narratif · Sénégal · mise à jour trimestrielle</div>
    <h1 id="headline">Le récit de risque domine l'image du Sénégal auprès des investisseurs</h1>
    <p>L'Indice de Risque Narratif Pays (IRNP) mesure, sur 100, la pression que le récit médiatique international exerce sur la crédibilité financière du pays, et ce qu'elle coûte en croissance à ses secteurs.</p>
+   <p class="sm" id="scaninfo" style="color:rgba(255,255,255,.75)">Recalculé chaque jour à partir de la presse mondiale (base GDELT).</p>
   </div>
   <div class="gauge" aria-label="Jauge de l'IRNP au dernier trimestre estimé">
    <svg id="gauge" viewBox="0 0 320 190" role="img"></svg>
    <div class="gk">
-    <div><b id="k1">—</b><span id="k1l">sur 4 trimestres</span></div>
-    <div><b id="k2">—</b><span>2026T4 provisoire</span></div>
-    <div><b id="k3">—</b><span>prévision 2027T4</span></div>
+    <div><b id="k1">—</b><span>sur un an</span></div>
+    <div><b id="k2">—</b><span id="k2l">dernier trimestre clos</span></div>
+    <div><b id="k3">—</b><span id="k3l">prévision</span></div>
    </div>
   </div>
  </div>
@@ -91,11 +92,12 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
   <button data-go="indice"><span class="who">Décideurs publics</span><span class="q">Où va le récit sur le Sénégal en 2027, selon que l'accord avec le FMI et les créanciers avance ou se bloque ?</span><span class="go">Indice et prévisions →</span></button>
   <button data-go="secteurs"><span class="who">Chefs d'entreprise</span><span class="q">Mon secteur est-il exposé ? Par quels canaux le récit l'atteint-il, et quels leviers activer ?</span><span class="go">Fiches sectorielles →</span></button>
   <button data-go="impact"><span class="who">Chercheurs et analystes</span><span class="q">Combien le récit de risque coûte-t-il en croissance, secteur par secteur ? Lesquels surveiller ?</span><span class="go">Impact sur la croissance →</span></button>
-  <button data-go="medias"><span class="who">Médias</span><span class="q">Quand la couverture a-t-elle basculé ? Quels chiffres citer, avec quelles précautions ?</span><span class="go">Chiffres clés et chronologie →</span></button>
+  <button data-go="veille"><span class="who">Médias</span><span class="q">Que dit la presse sur l'économie sénégalaise cette semaine ? Quel récit domine, quels chiffres citer ?</span><span class="go">Veille en direct →</span></button>
  </div>
 </div>
 <nav class="tabs" role="tablist" aria-label="Sections"><div class="w">
  <button role="tab" data-t="indice" aria-selected="true">Indice et prévisions</button>
+ <button role="tab" data-t="veille">Veille en direct</button>
  <button role="tab" data-t="secteurs">Secteurs</button>
  <button role="tab" data-t="impact">Impact sur la croissance</button>
  <button role="tab" data-t="medias">Chiffres clés</button>
@@ -127,11 +129,11 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   <div class="g2">
    <div class="card">
     <h2 style="font-size:28px">IRNP observé, estimé et prévu, 2022–2027</h2>
-    <p class="m sm">Trait plein : indice observé jusqu'en 2026T2 et estimé pour 2026T3. Point creux : estimation provisoire 2026T4. Pointillés : prévision selon le scénario choisi, avec ses intervalles d'erreur à 80 % et 95 %. Les numéros renvoient aux événements listés dessous.</p>
-    <div class="leg"><span><i style="background:var(--s1)"></i>IRNP</span><span><i style="background:var(--s2)"></i>Récit d'opportunité</span><span><u style="background:var(--s1);opacity:.32"></u>Intervalle 80 %</span><span><u style="background:var(--s1);opacity:.14"></u>Intervalle 95 %</span></div>
+    <p class="m sm">Trait plein : indice calculé sur la presse jusqu'au dernier trimestre clos. Point creux : trimestre en cours, à date. Pointillés : prévision selon le scénario choisi, avec ses intervalles d'erreur à 80 % et 95 %. Les numéros renvoient aux événements listés dessous.</p>
+    <div class="leg"><span><i style="background:var(--s1)"></i>IRNP</span><span><i style="background:var(--s2)"></i>Récit d'opportunité</span><span><u style="background:var(--s1);opacity:.32"></u>Intervalle 80 %</span><span><u style="background:var(--s1);opacity:.14"></u>Intervalle 95 %</span><label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;min-height:32px"><input type="checkbox" id="cb-exp"> Comparer à l'indice à dire d'expert</label></div>
     <div class="chart" id="c-line"><svg id="sv-line" height="380" role="img" aria-label="Évolution et prévision de l'IRNP"></svg><div class="tip" id="tip-line"></div></div>
     <ol class="ev" id="evlist"></ol>
-    <h3 style="margin-top:28px">Diagnostic par composante : 2022T1 → 2026T3</h3>
+    <h3 style="margin-top:28px" id="dbh">Diagnostic par composante</h3>
     <div class="db" id="dumb"></div>
    </div>
    <div>
@@ -174,6 +176,54 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 .hm th{font-size:11px;padding:2px;text-align:center;writing-mode:vertical-rl;transform:rotate(180deg);height:62px}
 .hm td:first-child{text-align:left;padding:0 10px 0 0;font-size:13px;font-weight:400;white-space:nowrap;border:0;min-width:11em}
 </style>
+<style>
+.nat{background:var(--g9);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:20px}
+.nat .lab{color:var(--g3)}.nat h3{font-size:clamp(26px,3vw,34px);margin:6px 0 10px}.nat p{color:rgba(255,255,255,.88);font-size:16.5px;max-width:none;margin:0}
+.fr div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.fr .tr{position:relative;height:14px;background:var(--ln2);border-radius:4px}
+.fr .tr i{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:var(--s1)}
+.fr .tr s{position:absolute;top:-3px;width:3px;height:20px;background:var(--ink);margin-left:-1px;border-radius:2px}
+.fr b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chips button{min-height:36px;border:1px solid var(--ln);background:var(--card);border-radius:18px;padding:0 12px;font-size:13.5px;cursor:pointer}
+.chips button.on{background:var(--g9);color:#fff;border-color:var(--g9)}
+.al{list-style:none;margin:0;padding:0}.al li{padding:10px 0;border-bottom:1px solid var(--ln2)}
+.al a{font-weight:600;text-decoration:none;color:var(--ink)}.al a:hover{text-decoration:underline}
+.al .mt{font-size:13px;color:var(--mut);margin-top:2px}.al .ft{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:5px;background:var(--ln2);margin-right:6px;color:var(--ink)}
+.upd{font-size:13.5px;color:var(--mut)}
+</style>
+<section class="tab" id="tab-veille" hidden>
+ <div class="w">
+  <h2>Veille : ce que la presse dit de l'économie sénégalaise</h2>
+  <p class="upd" id="upd"></p>
+  <div class="nat" id="nat"></div>
+  <div class="g2">
+   <div class="card">
+    <h3>Les thèmes du récit, 30 derniers jours</h3>
+    <p class="m sm">Part de chaque thème dans les titres d'articles. Barre : 30 derniers jours (orange : risque financier, vert : opportunité, gris : contexte). Trait noir : 30 jours précédents.</p>
+    <div class="fr" id="frames"></div>
+   </div>
+   <div class="card">
+    <h3>IRNP semaine par semaine</h3>
+    <p class="m sm">26 dernières semaines, sur la même échelle que l'indice trimestriel. Une semaine compte peu d'articles : lisez plutôt la moyenne sur 4 semaines (trait épais).</p>
+    <div class="chart" id="c-wk"><svg id="sv-wk" height="230" role="img" aria-label="IRNP hebdomadaire"></svg><div class="tip" id="tip-wk"></div></div>
+   </div>
+  </div>
+  <div class="g2" style="margin-top:20px">
+   <div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">Articles des 7 derniers jours</h3><button class="btn" id="b-live">Actualiser maintenant</button></div>
+    <p class="m sm" id="livemsg" style="margin-top:6px"></p>
+    <div class="chips" id="chips"></div>
+    <ul class="al" id="arts"></ul>
+   </div>
+   <div class="card">
+    <h3>Dans les médias des investisseurs, 30 jours</h3>
+    <ul class="al" id="artsinv"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="tab" id="tab-secteurs" hidden>
  <div class="w">
   <h2>Quels secteurs le récit de risque menace-t-il le plus ?</h2>
@@ -222,12 +272,12 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   <div class="g2">
    <div class="card">
     <h3>Impact estimé sur la croissance annuelle (points de %)</h3>
-    <p class="m sm">Barre : manque à gagner en 2026T3 par rapport à un récit neutre (niveau de 2022). Trait noir : impact attendu en 2027T4 dans le scénario <span id="ib-sc">central</span>.</p>
+    <p class="m sm">Barre : manque à gagner au dernier trimestre clos par rapport à un récit apaisé. Trait noir : impact attendu en 2027T4 dans le scénario <span id="ib-sc">central</span>.</p>
     <div class="ib" id="ibars"></div>
    </div>
    <div class="card">
     <h3>Comment lire ces chiffres</h3>
-    <p class="sm">L'impact combine trois éléments : la hausse de la menace narrative propre au secteur depuis 2022, sa vulnérabilité structurelle et une élasticité commune (−0,35 point de croissance par tranche de 10 points de menace, pour un secteur de vulnérabilité maximale).</p>
+    <p class="sm">L'impact combine trois éléments : l'écart de menace narrative propre au secteur par rapport à un récit apaisé, sa vulnérabilité structurelle et une élasticité commune (−0,35 point de croissance par tranche de 10 points de menace, pour un secteur de vulnérabilité maximale).</p>
     <p class="sm">Ce sont des <b>ordres de grandeur</b> issus d'un modèle de transmission calibré, pas des écarts observés dans les comptes nationaux. Ils servent à hiérarchiser les secteurs, pas à prévoir leur croissance.</p>
     <p class="sm m">Contexte observé : <span id="ctx"></span></p>
    </div>
@@ -258,7 +308,8 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    <div class="card"><h3>Précautions de lecture</h3>
     <ul class="lev">
      <li>L'IRNP mesure la perception véhiculée par les médias, pas la situation économique elle-même.</li>
-     <li>2022T1–2026T2 : scores proxy calibrés sur une chronologie d'événements. 2026T3 : estimation à partir de sources datées. 2026T4 : estimation provisoire au 17 décembre 2026.</li>
+     <li>Les scores sont calculés automatiquement sur la base GDELT, qui recense la presse en ligne mondiale dans plus de 65 langues ; la couverture de la presse sénégalaise locale y est partielle.</li>
+     <li>Chaque dimension est notée par rapport à l'historique du Sénégal depuis 2022 : 50 correspond à un trimestre moyen, 80 à un trimestre exceptionnellement tendu.</li>
      <li>Les prévisions 2027 sont conditionnelles à un scénario et entourées d'intervalles d'erreur larges.</li>
      <li>Citer comme : <span id="cite"></span></li>
     </ul>
@@ -323,22 +374,26 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    <div class="card">
     <h3>Ce que mesure l'IRNP</h3>
     <p>L'indice agrège, sur 100, cinq composantes notées de 0 à 100 : tonalité médiatique (30 %), concentration du récit sur le risque — dette, FMI, restructuration (25 %), crédibilité institutionnelle (20 %), exposition aux médias suivis par les investisseurs — Reuters, Bloomberg, FT (15 %), et réaction de marché autour des pics médiatiques (10 %). Niveaux : Faible &lt; 20 ≤ Modéré &lt; 40 ≤ Élevé &lt; 60 ≤ Très élevé &lt; 80 ≤ Critique. L'indice d'opportunité mesure de la même façon la visibilité des atouts du pays.</p>
-    <h3>Comment 2026T3 et 2026T4 ont été estimés</h3>
-    <p>Chaque composante est notée à partir des événements du trimestre et de leur traitement dans la presse financière, avec la même grille que les trimestres précédents. Le détail et les sources figurent dans le tableau ci-contre. 2026T4 est provisoire : il sera révisé à la clôture du trimestre, notamment selon la décision du conseil d'administration du FMI.</p>
+    <h3>Comment le scan est fait</h3>
+    <p>Chaque jour, une tâche automatique interroge l'API DOC 2.0 de <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT</a>, qui recense en continu les articles de presse en ligne du monde entier. Elle retient les articles qui mentionnent le Sénégal et son économie depuis janvier 2022, puis mesure pour chaque trimestre et chaque semaine :</p>
+    <ul class="lev"><li><b>Tonalité</b> : tonalité moyenne des articles calculée par GDELT, inversée (plus le ton est négatif, plus le score est élevé).</li><li><b>Concentration sur le risque</b> : part des articles qui parlent de dette, de défaut, de restructuration, de dégradation ou d'arriérés.</li><li><b>Crédibilité institutionnelle</b> : part des articles qui évoquent la dette cachée, les audits, la transparence ou la corruption.</li><li><b>Exposition aux médias des investisseurs</b> : volume d'articles sur le Sénégal dans Reuters, Bloomberg, Financial Times, The Economist et Wall Street Journal, rapporté au volume total de GDELT.</li><li><b>Réaction de marché</b> : part des articles qui traitent d'eurobonds, de rendements ou de notation. C'est un indicateur d'attention des marchés, pas une mesure des rendements eux-mêmes.</li><li><b>Récit d'opportunité</b> : part des articles au ton positif sur le gaz, l'investissement, la croissance ou les réformes.</li></ul>
+    <p>Chaque mesure est ensuite ramenée sur 100 par rapport à l'historique du Sénégal depuis 2022 : <b>50 correspond à la moyenne des trimestres clos</b>, et chaque écart-type ajoute ou retire 15 points. Un score de 80 (« critique ») signale donc un trimestre situé deux écarts-types au-dessus de la normale. La nature du récit classe les titres des articles des 30 derniers jours entre huit grands thèmes, à l'aide de mots-clés en français et en anglais, et compare avec les 30 jours précédents.</p>
+    <h3>Écart avec l'indice à dire d'expert</h3>
+    <p>La première version du baromètre reposait sur des scores fixés à dire d'expert (prototype du Cabinet GAC). Mesuré sur la presse, l'indice évolue plus par à-coups : il culmine début 2023 (tensions politiques), puis de fin 2025 à mi-2026 (dette cachée, restructuration). Il reste en dessous de la version d'expert sur 2024–2025, car la couverture ne se resserre pas aussi nettement sur le seul risque financier. La case « Comparer à l'indice à dire d'expert », sous le graphique, superpose les deux séries.</p>
     <h3>Comment la projection est faite</h3>
-    <p><b>1. Une trajectoire par scénario.</b> Pour chaque trimestre de 2027, l'IRNP central est fixé par jugement d'expert à partir du calendrier connu : examen du programme par le conseil du FMI, négociation avec les créanciers bilatéraux et les porteurs d'eurobonds, échéance de mars 2027, crise entre la présidence et la majorité parlementaire et éventuelles législatives anticipées.</p>
-    <p><b>2. Des bandes d'erreur statistiques.</b> L'incertitude vient de la volatilité passée de l'indice. On mesure l'écart-type σ de ses variations trimestrielles sur 2022T1–2026T3 (σ ≈ <span id="sig"></span> points), puis on traite l'erreur comme une marche aléatoire : à l'horizon h, l'écart-type est √(σ²·h + σ₀²), où σ₀ = 3 points couvre l'incertitude sur l'estimation provisoire de 2026T4. Les intervalles à 80 % et 95 % valent ± 1,28 et ± 1,96 fois cet écart-type, bornés à [0 ; 100].</p>
+    <p><b>1. Une trajectoire par scénario.</b> Pour chaque trimestre de 2027, l'écart par rapport au niveau actuel est fixé par jugement d'expert à partir du calendrier connu : examen du programme par le conseil du FMI, négociation avec les créanciers bilatéraux et les porteurs d'eurobonds, échéance de mars 2027, crise entre la présidence et la majorité parlementaire et éventuelles législatives anticipées.</p>
+    <p><b>2. Des bandes d'erreur statistiques.</b> L'incertitude est estimée sur l'IRNP lui-même : un modèle autorégressif d'ordre 1, ajusté sur les trimestres clos depuis 2022, donne l'écart-type de l'erreur trimestrielle σ et la persistance φ de l'indice (σ ≈ <span id="sig"></span>). À l'horizon h, l'écart-type de l'erreur vaut √(σ²·(1 − φ<sup>2h</sup>)/(1 − φ²) + σ₀²), où σ₀ = 3 points couvre l'incertitude sur le trimestre en cours, encore incomplet. Les intervalles à 80 % et 95 % valent ± 1,28 et ± 1,96 fois cet écart-type, bornés à [0 ; 100].</p>
     <p><b>3. Lecture.</b> Les bandes s'élargissent avec l'horizon : au-delà de deux trimestres, l'écart entre scénarios compte plus que la trajectoire centrale. Les bandes ne couvrent que l'aléa « ordinaire » ; un choc de rupture (défaut de paiement, crise institutionnelle majeure) relève du scénario défavorable.</p>
     <h3>Les secteurs et l'impact sur la croissance</h3>
-    <p>Menace<sub>s,t</sub> = IRNP<sub>t</sub> × (0,5 + 0,5 × visibilité<sub>s</sub>/5). Vulnérabilité<sub>s</sub> = 100 × Σ poids<sub>c</sub> × exposition<sub>s,c</sub>/5, sur six canaux : financement extérieur et IDE (25 %), commande publique et arriérés (20 %), bilan exposé au risque souverain (20 %), demande sensible à l'image pays (15 %), horizon long (10 %), fragilité (10 %). Les expositions (0 à 5) sont fixées à dire d'expert, à calibrer avec la MCS/TES 2022, la BDEF et les données BCEAO. Impact<sub>s,t</sub> = −0,35 × vulnérabilité<sub>s</sub>/100 × (menace<sub>s,t</sub> − menace<sub>s,2022</sub>)/10, en points de croissance annuelle.</p>
+    <p>Menace<sub>s,t</sub> = IRNP<sub>t</sub> × (0,5 + 0,5 × visibilité<sub>s</sub>/5). Vulnérabilité<sub>s</sub> = 100 × Σ poids<sub>c</sub> × exposition<sub>s,c</sub>/5, sur six canaux : financement extérieur et IDE (25 %), commande publique et arriérés (20 %), bilan exposé au risque souverain (20 %), demande sensible à l'image pays (15 %), horizon long (10 %), fragilité (10 %). Les expositions (0 à 5) sont fixées à dire d'expert, à calibrer avec la MCS/TES 2022, la BDEF et les données BCEAO. Impact<sub>s,t</sub> = −0,35 × vulnérabilité<sub>s</sub>/100 × (menace<sub>s,t</sub> − menace<sub>s,apaisé</sub>)/10, en points de croissance annuelle, où le récit apaisé est la moyenne des quatre trimestres les plus calmes depuis 2022.</p>
     <h3>Limites</h3>
-    <p>Indice et notes sectorielles reposent sur des jugements documentés, pas sur un comptage article par article. Une version fondée sur GDELT ou Factiva et sur les rendements quotidiens des eurobonds permettra de valider la série et d'estimer l'élasticité de croissance sur les comptes trimestriels de l'ANSD.</p>
+    <p>GDELT couvre surtout la presse en ligne ; la presse écrite et audiovisuelle sénégalaise y est sous-représentée. La réaction de marché mesure l'attention portée aux eurobonds, pas leurs rendements : un abonnement Bloomberg ou Refinitiv permettrait d'utiliser les rendements eux-mêmes. Les notes sectorielles et l'élasticité de croissance restent des hypothèses à valider sur les comptes trimestriels de l'ANSD.</p>
     <div class="row"><button class="btn" id="b-copy">Copier les données (CSV)</button><button class="btn" id="b-dl">Télécharger les données (CSV)</button></div>
    </div>
    <div class="card">
-    <h3>Estimation 2026T3 et 2026T4 : détail et sources</h3>
+    <h3>Requêtes du scan</h3>
     <div id="est"></div>
-    <h3>Sources</h3>
+    <h3>Repères d'actualité utilisés pour les scénarios</h3>
     <table class="src stack"><thead><tr><th>Date</th><th style="text-align:left">Source</th></tr></thead><tbody id="srcs"></tbody></table>
    </div>
   </div>
@@ -352,26 +407,30 @@ footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,10
 footer b{font-family:var(--cond);font-weight:500;font-size:20px;color:#fff;display:block;margin-bottom:4px}footer a{color:#fff}
 </style>
 <footer><div class="w">
- <div><b>Impact <span style="color:var(--g3)">ON</span> × Cabinet GAC</b>Baromètre du risque narratif — Sénégal. Conception et analyse : Ousseynou Ndoye, ingénieur statisticien-économiste (ENSAE). Données 2022T1–2026T2 issues du prototype IRNP du Cabinet Gaye &amp; Associés Consulting.</div>
+ <div><b>Impact <span style="color:var(--g3)">ON</span> × Cabinet GAC</b>Baromètre du risque narratif — Sénégal. Conception et analyse : Ousseynou Ndoye, ingénieur statisticien-économiste (ENSAE). Indice calculé chaque jour à partir de la base GDELT, selon la méthode IRNP du Cabinet Gaye &amp; Associés Consulting.</div>
  <div><b>Contact</b><a href="mailto:ndoye20d@gmail.com">ndoye20d@gmail.com</a></div>
  <div><b>Avertissement</b>Outil de veille et d'aide à la décision. Les opinions exprimées n'engagent que leur auteur.</div>
 </div></footer>
 
+<script id="snap" type="application/json">{"generated":"2026-12-18T20:41Z","source":"GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)","weights":{"T":0.3,"C":0.25,"I":0.2,"E":0.15,"M":0.1},"queries":{"base":"(senegal OR sénégal OR senegalese) (economy OR économie OR debt OR dette OR budget OR IMF OR FMI OR investment OR growth OR croissance)","risk":"(debt OR dette OR default OR restructuring OR restructuration OR downgrade OR arrears)","cred":"(\"hidden debt\" OR \"dette cachée\" OR misreporting OR audit OR transparency OR corruption)","inv":"(domain:reuters.com OR domain:bloomberg.com OR domain:ft.com OR domain:economist.com OR domain:wsj.com)","mkt":"(eurobond OR bonds OR obligations OR yields OR Moody OR Fitch OR rating)","opp":"(gas OR gaz OR investment OR investissement OR growth OR croissance OR reform) tone>2","frames":{"Dette et restructuration":["debt","dette","restructur","default","défaut","arriér","arrear"],"FMI et bailleurs":["imf","fmi","world bank","banque mondiale","monetary fund","monétaire"],"Notation et marchés":["moody","fitch","s&p","rating","notation","eurobond","bond","obligat","yield","rendement"],"Politique et institutions":["sonko","diomaye","président faye","president faye","assemblée","assembly","dissolution","opposition","élection","election","législativ","pastef"],"Budget et fiscalité":["budget","tax","impôt","fiscal","subvention","subsid","loi de finances"],"Hydrocarbures et énergie":["gas","gaz","oil","pétrole","sangomar","énergie","energy","électricit","electricit","senelec"],"Investissement et croissance":["invest","growth","croissance","infrastructure","startup","export","pib","gdp"],"Social et emploi":["job","emploi","chômage","unemploy","youth","jeune","migra","prix","price","grève","strike"]}},"bounds":{"C":{"mean":0.27652815082507326,"sd":0.052991445871429774},"I":{"mean":0.2668425584741269,"sd":0.08815634229652339},"E":{"mean":0.8780277695649115,"sd":0.9637433689628387},"M":{"mean":0.17383726294547713,"sd":0.03382665895476455},"O":{"mean":0.2452658079649245,"sd":0.05282645853361235},"T":{"mean":-0.09824309067207673,"sd":0.431323809588095}},"quarters":[{"q":"2022T1","partial":false,"articles":7942,"tone":-0.13,"C":32.7,"I":38.7,"E":48.6,"M":58.4,"O":36.0,"T":58.0,"IRNP":46.4},{"q":"2022T2","partial":false,"articles":11225,"tone":-0.54,"C":42.0,"I":27.1,"E":47.9,"M":35.7,"O":30.9,"T":72.1,"IRNP":48.3},{"q":"2022T3","partial":false,"articles":6352,"tone":-0.0,"C":37.6,"I":37.4,"E":44.5,"M":36.8,"O":43.0,"T":53.5,"IRNP":43.3},{"q":"2022T4","partial":false,"articles":9730,"tone":0.5,"C":44.6,"I":33.8,"E":56.3,"M":39.6,"O":56.8,"T":36.1,"IRNP":41.1},{"q":"2023T1","partial":false,"articles":11726,"tone":-0.89,"C":91.0,"I":50.2,"E":52.0,"M":77.6,"O":25.3,"T":84.5,"IRNP":73.7},{"q":"2023T2","partial":false,"articles":5079,"tone":-0.02,"C":53.1,"I":46.8,"E":83.1,"M":52.5,"O":40.3,"T":53.9,"IRNP":56.5},{"q":"2023T3","partial":false,"articles":5187,"tone":0.33,"C":43.9,"I":42.4,"E":83.3,"M":44.7,"O":64.1,"T":41.9,"IRNP":49.0},{"q":"2023T4","partial":false,"articles":4342,"tone":0.59,"C":42.3,"I":40.8,"E":73.0,"M":31.9,"O":63.7,"T":33.0,"IRNP":42.8},{"q":"2024T1","partial":false,"articles":3924,"tone":-0.05,"C":33.0,"I":94.5,"E":62.9,"M":44.8,"O":39.3,"T":55.1,"IRNP":57.6},{"q":"2024T2","partial":false,"articles":3649,"tone":0.29,"C":36.0,"I":63.5,"E":40.4,"M":39.5,"O":53.7,"T":43.3,"IRNP":44.7},{"q":"2024T3","partial":false,"articles":4902,"tone":1.11,"C":48.6,"I":36.6,"E":36.3,"M":27.5,"O":90.3,"T":14.7,"IRNP":32.1},{"q":"2024T4","partial":false,"articles":3966,"tone":0.02,"C":53.1,"I":51.5,"E":41.6,"M":47.6,"O":48.6,"T":52.8,"IRNP":50.4},{"q":"2025T1","partial":false,"articles":3198,"tone":0.33,"C":57.2,"I":55.6,"E":39.7,"M":57.1,"O":57.9,"T":42.0,"IRNP":49.7},{"q":"2025T2","partial":false,"articles":2989,"tone":0.47,"C":40.9,"I":54.5,"E":40.2,"M":50.9,"O":57.8,"T":37.0,"IRNP":43.3},{"q":"2025T3","partial":false,"articles":4601,"tone":-0.07,"C":40.1,"I":47.1,"E":41.5,"M":40.0,"O":57.0,"T":55.7,"IRNP":46.4},{"q":"2025T4","partial":false,"articles":4736,"tone":0.12,"C":53.4,"I":65.7,"E":42.5,"M":56.2,"O":60.9,"T":49.1,"IRNP":53.2},{"q":"2026T1","partial":false,"articles":3378,"tone":0.06,"C":74.3,"I":63.1,"E":38.8,"M":85.2,"O":46.7,"T":51.3,"IRNP":60.9},{"q":"2026T2","partial":false,"articles":4804,"tone":-0.22,"C":67.7,"I":50.5,"E":41.0,"M":63.9,"O":40.4,"T":61.0,"IRNP":57.9},{"q":"2026T3","partial":false,"articles":3739,"tone":-0.03,"C":58.6,"I":50.0,"E":36.3,"M":60.2,"O":37.5,"T":54.6,"IRNP":52.5},{"q":"2026T4","partial":true,"articles":887,"tone":-0.33,"C":76.1,"I":41.6,"E":36.3,"M":60.4,"O":23.3,"T":65.0,"IRNP":58.3}],"weeks":[{"week":"2026-06-01","articles":400,"C":81.4,"I":36.9,"E":50.8,"M":47.2,"O":42.1,"T":35.4,"IRNP":50.7},{"week":"2026-06-08","articles":482,"C":89.2,"I":58.3,"E":36.3,"M":92.5,"O":22.8,"T":51.8,"IRNP":64.2},{"week":"2026-06-15","articles":437,"C":76.0,"I":48.2,"E":36.3,"M":63.2,"O":39.5,"T":56.2,"IRNP":57.3},{"week":"2026-06-22","articles":346,"C":75.6,"I":46.4,"E":36.3,"M":100.0,"O":66.5,"T":36.7,"IRNP":54.6},{"week":"2026-06-29","articles":126,"C":61.6,"I":24.9,"E":36.3,"M":57.4,"O":57.0,"T":43.3,"IRNP":44.6},{"week":"2026-07-06","articles":425,"C":25.0,"I":37.8,"E":36.3,"M":100.0,"O":25.1,"T":50.4,"IRNP":44.4},{"week":"2026-07-13","articles":411,"C":59.9,"I":52.2,"E":36.3,"M":42.0,"O":41.8,"T":42.1,"IRNP":47.7},{"week":"2026-07-20","articles":334,"C":53.1,"I":59.1,"E":36.3,"M":30.0,"O":37.3,"T":40.3,"IRNP":45.6},{"week":"2026-07-27","articles":399,"C":59.7,"I":63.9,"E":36.3,"M":45.2,"O":43.0,"T":57.6,"IRNP":55.0},{"week":"2026-08-03","articles":296,"C":42.5,"I":50.6,"E":36.3,"M":95.8,"O":58.1,"T":33.9,"IRNP":45.9},{"week":"2026-08-10","articles":258,"C":46.3,"I":55.4,"E":36.3,"M":57.1,"O":68.4,"T":33.8,"IRNP":43.9},{"week":"2026-08-17","articles":328,"C":68.4,"I":84.0,"E":36.3,"M":45.9,"O":19.3,"T":85.2,"IRNP":69.5},{"week":"2026-08-24","articles":231,"C":42.8,"I":47.3,"E":36.3,"M":74.7,"O":24.6,"T":68.0,"IRNP":53.5},{"week":"2026-08-31","articles":358,"C":100.0,"I":36.0,"E":36.3,"M":53.4,"O":13.7,"T":91.5,"IRNP":70.4},{"week":"2026-09-07","articles":268,"C":81.6,"I":33.8,"E":36.3,"M":73.8,"O":46.0,"T":58.6,"IRNP":57.6},{"week":"2026-09-14","articles":40,"C":63.7,"I":55.6,"E":36.3,"M":6.2,"O":15.9,"T":58.1,"IRNP":50.5},{"week":"2026-09-21","articles":257,"C":53.2,"I":29.8,"E":36.3,"M":31.6,"O":47.8,"T":39.8,"IRNP":39.8},{"week":"2026-09-28","articles":153,"C":30.9,"I":45.7,"E":36.3,"M":30.9,"O":62.0,"T":26.9,"IRNP":33.5},{"week":"2026-10-12","articles":135,"C":100.0,"I":53.8,"E":36.3,"M":81.3,"O":16.1,"T":58.2,"IRNP":66.8},{"week":"2026-10-19","articles":384,"C":78.6,"I":40.9,"E":36.3,"M":69.9,"O":15.1,"T":69.7,"IRNP":61.2},{"week":"2026-11-02","articles":45,"C":97.5,"I":50.0,"E":36.3,"M":51.7,"O":18.2,"T":89.4,"IRNP":71.8},{"week":"2026-11-09","articles":22,"C":61.8,"I":27.8,"E":36.3,"M":13.2,"O":6.2,"T":88.8,"IRNP":54.4},{"week":"2026-11-16","articles":26,"C":80.6,"I":17.7,"E":36.3,"M":100.0,"O":24.0,"T":39.5,"IRNP":51.0},{"week":"2026-11-23","articles":151,"C":65.5,"I":38.4,"E":36.3,"M":28.7,"O":14.2,"T":79.6,"IRNP":56.2},{"week":"2026-11-30","articles":41,"C":82.2,"I":33.6,"E":36.3,"M":100.0,"O":49.6,"T":72.8,"IRNP":64.6},{"week":"2026-12-07","articles":12,"C":18.9,"I":33.0,"E":36.3,"M":46.8,"O":51.3,"T":29.7,"IRNP":30.4}],"narrative":{"frames":[{"name":"Dette et restructuration","last30":2,"prev30":6,"tone":null,"share":3.9,"share_prev":11.1},{"name":"FMI et bailleurs","last30":2,"prev30":1,"tone":null,"share":3.9,"share_prev":1.9},{"name":"Notation et marchés","last30":0,"prev30":1,"tone":null,"share":0.0,"share_prev":1.9},{"name":"Politique et institutions","last30":35,"prev30":31,"tone":null,"share":68.6,"share_prev":57.4},{"name":"Budget et fiscalité","last30":5,"prev30":6,"tone":null,"share":9.8,"share_prev":11.1},{"name":"Hydrocarbures et énergie","last30":1,"prev30":1,"tone":null,"share":2.0,"share_prev":1.9},{"name":"Investissement et croissance","last30":3,"prev30":3,"tone":null,"share":5.9,"share_prev":5.6},{"name":"Social et emploi","last30":3,"prev30":5,"tone":null,"share":5.9,"share_prev":9.3}],"tone_last30":0.21,"tone_prev30":-0.1,"volume_last30":239,"titles_last30":76,"titles_prev30":75},"articles":[{"title":"Sénégal : Nouveau Code général des impôts - Elargir subtilement lassiette","url":"https://fr.allafrica.com/stories/202612140641.html","domain":"fr.allafrica.com","date":"20261214T174500Z","lang":"French"},{"title":"Sénégal : Le FMI conditionne son prêt de 2 , 2 milliards de dollars à ladoption du budget 2027","url":"https://www.financialafrik.com/2026/12/11/senegal-le-fmi-conditionne-son-pret-de-22-milliards-de-dollars-a-ladoption-du-budget-2027/","domain":"financialafrik.com","date":"20261212T013000Z","lang":"French"},{"title":"Traité sur la haute mer : Le Sénégal ratifie laccord et obtient une voix à la COP1","url":"https://www.seneweb.com/fr/news/Politique/traite-sur-la-haute-mer-le-senegal-ratifie-laccord-et-obtient-une-voix-a-la-cop1_n_999006054.html","domain":"seneweb.com","date":"20261210T150000Z","lang":"French"},{"title":"SANTÉ MENTALE DES FEMMES : Absa Faye interpelle les décideurs sur la dépression , la maternité et les violences","url":"https://www.seneweb.com/fr/news/Sante/sante-mentale-des-femmes-absa-faye-interpelle-les-decideurs-sur-la-depression-la-maternite-et-les-violences_n_999006052.html","domain":"seneweb.com","date":"20261210T150000Z","lang":"French"},{"title":"Senegal meter maker eyes West African growth - Shafaqna English | International Shia News & Fatwas","url":"https://en.shafaqna.com/498208/senegal-meter-maker-eyes-west-african-growth/","domain":"en.shafaqna.com","date":"20261209T063000Z","lang":"English"},{"title":"Télécommunications : Sonatel renforce sa présence en Gambie","url":"https://xalimasn.com/2026/12/08/telecommunications-sonatel-renforce-sa-presence-en-gambie/","domain":"xalimasn.com","date":"20261208T171500Z","lang":"French"},{"title":"Lutte sénégalaise : la fédération suspend les face - à - face après les incidents entre Siteu et Sa Thiès","url":"https://xalimasn.com/2026/12/08/lutte-senegalaise-la-federation-suspend-les-face-a-face-apres-les-incidents-entre-siteu-et-sa-thies/","domain":"xalimasn.com","date":"20261208T171500Z","lang":"French"},{"title":"Bruised hearts and resignation as residents of Senegalese town await survivors of deadly shipwreck – Winnipeg Free Press","url":"https://www.winnipegfreepress.com/world/2026/12/04/bruised-hearts-and-resignation-as-residents-of-senegalese-town-await-survivors-of-deadly-shipwreck","domain":"winnipegfreepress.com","date":"20261204T063000Z","lang":"English"},{"title":"Hydrocarbures : le groupe Energean affiche ses ambitions dinvestissement au Sénégal","url":"https://www.leral.net/Hydrocarbures-le-groupe-Energean-affiche-ses-ambitions-d-investissement-au-Senegal_a412505.html","domain":"leral.net","date":"20261204T013000Z","lang":"French"},{"title":"Handicap au Sénégal : 7 , 3 % de la population concernés , de nouvelles mesures annoncées à Thiès","url":"https://www.leral.net/Handicap-au-Senegal-73-de-la-population-concernes-de-nouvelles-mesures-annoncees-a-Thies_a412506.html","domain":"leral.net","date":"20261204T013000Z","lang":"French"},{"title":"Des Mamelles à la Grande Côte : le Sénégal face au défi de sa souveraineté hydrique","url":"https://xalimasn.com/2026/12/03/des-mamelles-a-la-grande-cote-le-senegal-face-au-defi-de-sa-souverainete-hydrique/","domain":"xalimasn.com","date":"20261203T233000Z","lang":"French"},{"title":"Traitement de la dette sénégalaise : La Chine et la France prennent les choses en main","url":"https://www.senenews.com/actualites/economie/traitement-de-la-dette-senegalaise-la-chine-et-la-france-prennent-les-choses-en-main_608450.html","domain":"senenews.com","date":"20261203T023000Z","lang":"French"},{"title":"Oxfam plaide pour des financements concessionnels au dialogue énergétique de Dakar , les 1er et 2 décembre 2026","url":"https://senego.com/oxfam-plaide-pour-des-financements-concessionnels-au-dialogue-energetique-de-dakar-les-1er-et-2-decembre-2026_2030479.html","domain":"senego.com","date":"20261202T023000Z","lang":"French"},{"title":"Diomaye Faye nexclut pas de dissoudre lAssemblée , malgré sa rupture avec Sonko","url":"https://senego.com/diomaye-faye-nexclut-pas-de-dissoudre-lassemblee-malgre-sa-rupture-avec-sonko_2030412.html","domain":"senego.com","date":"20261201T213000Z","lang":"French"},{"title":"Traitement de la dette : Révélations sur les rendez - vous manqués du Sénégal en novembre","url":"https://www.senenews.com/actualites/economie/traitement-de-la-dette-revelations-sur-les-rendez-vous-manques-du-senegal-en-novembre_608302.html","domain":"senenews.com","date":"20261201T213000Z","lang":"French"},{"title":"Décret sur la LFR 2026 : pourquoi Amadou Ba donne raison à Diomaye Faye","url":"http://seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-pourquoi-amadou-ba-donne-raison-a-diomaye-faye_n_999005155.html","domain":"seneweb.com","date":"20261201T033000Z","lang":"French"},{"title":"Sonko réclame des législatives anticipées pour viser plus de 60 % et préparer 2029","url":"https://senego.com/sonko-reclame-des-legislatives-anticipees-pour-viser-plus-de-60-et-preparer-2029_2029994.html","domain":"senego.com","date":"20261201T023000Z","lang":"French"},{"title":"Senegal President threatens to dissolve parliament amid budget deadlock and IMF talks","url":"https://kenya-today.com/report-senegal-president-threatens-to-dissolve-parliament-amid-budget-deadlock-and-imf-talks-35722/","domain":"kenya-today.com","date":"20261130T214500Z","lang":"English"},{"title":"Senegal parliament adopts resolution opposing president decision to implement budget","url":"http://www.businessghana.com/site/news/politics/360601/Senegal-parliament-adopts-resolution-opposing-president","domain":"businessghana.com","date":"20261130T051500Z","lang":"English"},{"title":" « Le Président est demeuré imperturbable » : Les soutiens de Diomaye passent à loffensive et chargent les détracteurs","url":"https://www.seneweb.com/fr/news/Politique/le-president-est-demeure-imperturbable-les-soutiens-de-diomaye-passent-a-loffensive-et-chargent-les-detracteurs_n_999005051.html","domain":"seneweb.com","date":"20261130T024500Z","lang":"French"},{"title":"Dissolution : Bassirou Diomaye Faye entretient le suspense","url":"http://seneweb.com/fr/news/Politique/dissolution-bassirou-diomaye-faye-entretient-le-suspense_n_999005041.html","domain":"seneweb.com","date":"20261130T024500Z","lang":"French"},{"title":" « Nous navons pas besoin de bavarder » : Diomaye Faye assume le décret sur la LFR","url":"https://www.ndarinfo.com/Nous-n-avons-pas-besoin-de-bavarder-Diomaye-Faye-assume-le-decret-sur-la-LFR_a47375.html","domain":"ndarinfo.com","date":"20261130T011500Z","lang":"French"},{"title":"LFR 2026 : Bassirou Diomaye Faye invite les députés à attaquer son décret en justice","url":"https://www.pressafrik.com/LFR-2026-Bassirou-Diomaye-Faye-invite-les-deputes-a-attaquer-son-decret-en-justice_a315290.html","domain":"pressafrik.com","date":"20261130T011500Z","lang":"French"},{"title":"Prix de la viande , carburant : ce que le président Faye répond aux ménages","url":"https://www.ndarinfo.com/Prix-de-la-viande-carburant-ce-que-le-president-Faye-repond-aux-menages_a47374.html","domain":"ndarinfo.com","date":"20261130T011500Z","lang":"French"},{"title":"  No future here : Why Senegal young people risk their lives to reach Europe","url":"https://www.ksl.com:443/article/51648343/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe","domain":"ksl.com","date":"20261130T011500Z","lang":"English"},{"title":"Bassirou Diomaye Faye : « aucun des blocages quils ont essayé de faire na abouti » ","url":"https://www.pressafrik.com/Bassirou-Diomaye-Faye-aucun-des-blocages-qu-ils-ont-essaye-de-faire-n-a-abouti_a315286.html","domain":"pressafrik.com","date":"20261130T004500Z","lang":"French"},{"title":"Dissolution : Bassirou Diomaye Faye entretient le suspense","url":"http://www.seneweb.com/fr/news/Politique/dissolution-bassirou-diomaye-faye-entretient-le-suspense_n_999005041.html","domain":"seneweb.com","date":"20261130T003000Z","lang":"French"},{"title":"À Bakel , Diomaye Faye défend le décret au nom des hôpitaux et des inondations","url":"https://senego.com/a-bakel-diomaye-faye-defend-le-decret-au-nom-des-hopitaux-et-des-inondations_2029457.html","domain":"senego.com","date":"20261129T213000Z","lang":"French"},{"title":"Diomaye Faye face aux Sénégalais : une interview très attendue dans un contexte politique sensible","url":"https://xalimasn.com/2026/11/29/diomaye-faye-face-aux-senegalais-une-interview-tres-attendue-dans-un-contexte-politique-sensible/","domain":"xalimasn.com","date":"20261129T213000Z","lang":"French"},{"title":"​ Blocage Parlementaire : La FNCL Appelle Diomaye Faye à Dissoudre LAssemblée","url":"https://www.rewmi.com/blocage-parlementaire-la-fncl-appelle-diomaye-faye-a-dissoudre-lassemblee/","domain":"rewmi.com","date":"20261129T193000Z","lang":"French"},{"title":"​ Blocage parlementaire : la FNCL appelle Diomaye Faye à dissoudre lAssemblée","url":"https://www.pressafrik.com/%E2%80%8B-Blocage-parlementaire-la-FNCL-appelle-Diomaye-Faye-a-dissoudre-l-Assemblee_a315261.html","domain":"pressafrik.com","date":"20261129T174500Z","lang":"French"},{"title":"Crisi i cayucos des del Senegal","url":"https://www.elperiodico.cat/internacional/20261129/crisi-cayucos-des-senegal-136968875","domain":"elperiodico.cat","date":"20261129T054500Z","lang":"Catalan"},{"title":"Senegal Starts Long - Stalled Falémé Iron Mine","url":"https://www.riotimesonline.com/senegal-faleme-iron-project-planet-one-launch-2026/","domain":"riotimesonline.com","date":"20261128T211500Z","lang":"English"},{"title":" ¿ Por qué salen ahora tantos jóvenes de Senegal hacia España ? ","url":"https://www.hoy.es/internacional/africa/salen-tantos-jovenes-senegal-espana-20261118182610-ntrc.html","domain":"hoy.es","date":"20261128T191500Z","lang":"Spanish"},{"title":"Sénégal : Pr François Joseph Cabral , Recteur de lUniversité oriental - « Sur le plan pédagogique , nous sommes fin prêts » ","url":"https://fr.allafrica.com/stories/202611280099.html","domain":"fr.allafrica.com","date":"20261128T191500Z","lang":"French"},{"title":"Marocco , Saint Vincent , Saint Lucia e Senegal confermano il sostegno sul Sahara","url":"https://www.notiziegeopolitiche.net/marocco-saint-vincent-saint-lucia-e-senegal-confermano-il-sostegno-sul-sahara/","domain":"notiziegeopolitiche.net","date":"20261128T190000Z","lang":"Italian"},{"title":" ¿ Por qué salen ahora tantos jóvenes de Senegal hacia España ? ","url":"https://www.laverdad.es/internacional/africa/salen-tantos-jovenes-senegal-espana-20261118182610-ntrc.html","domain":"laverdad.es","date":"20261128T190000Z","lang":"Spanish"},{"title":"Frontex situará un avión sobre las costas de Senegal para frenar las salidas","url":"https://www.abc.es/espana/canarias/frontex-situara-avion-sobre-costas-senegal-frenar-20261128174526-nt.html","domain":"abc.es","date":"20261128T173000Z","lang":"Spanish"},{"title":"Koumpentoum : Diomaye Faye met en service un nouveau forage pour améliorer laccès à leau potable","url":"https://www.pressafrik.com/Koumpentoum-Diomaye-Faye-met-en-service-un-nouveau-forage-pour-ameliorer-l-acces-a-l-eau-potable_a315224.html","domain":"pressafrik.com","date":"20261128T151500Z","lang":"French"},{"title":"Sahara : Saint - Vincent , Sainte - Lucia e Senegal confermano sostegno a Marocco","url":"https://www.metropolisweb.it/2026/11/28/sahara-saint-vincent-sainte-lucia-e-senegal-confermano-sostegno-a-marocco/","domain":"metropolisweb.it","date":"20261128T144500Z","lang":"Italian"},{"title":"Sénégal : Saraya - Bassirou Diomaye Faye lance les travaux du projet aurifère de Douta","url":"https://fr.allafrica.com/stories/202611280034.html","domain":"fr.allafrica.com","date":"20261128T143000Z","lang":"French"},{"title":"Koumpentoum : Bassirou Diomaye Faye met en service un nouveau forage","url":"https://lesoleil.sn/actualites/economie/koumpentoum-bassirou-diomaye-faye-met-en-service-un-nouveau-forage/","domain":"lesoleil.sn","date":"20261128T141500Z","lang":"French"},{"title":"Sénégal : Ousmane Sonko appelle à dissoudre lAssemblée","url":"https://libnanews.com/senegal-ousmane-sonko-appelle-a-dissoudre-lassemblee/","domain":"libnanews.com","date":"20261128T104500Z","lang":"French"},{"title":"Pr François Joseph Cabral , Recteur de lUniversité du Sénégal oriental : « Sur le plan pédagogique , nous sommes fin prêts » ","url":"https://lesoleil.sn/actualites/education/pr-francois-joseph-cabral-recteur-de-luniversite-du-senegal-oriental-sur-le-plan-pedagogique-nous-sommes-fin-prets/","domain":"lesoleil.sn","date":"20261128T103000Z","lang":"French"},{"title":"Dakar accueille la première Assemblée générale des alumni de lENA et de lINSP en Afrique de lOuest","url":"https://www.dakaractu.com/Dakar-accueille-la-premiere-Assemblee-generale-des-alumni-de-l-ENA-et-de-l-INSP-en-Afrique-de-l-Ouest_a278665.html","domain":"dakaractu.com","date":"20261128T044500Z","lang":"French"},{"title":"Assemblée : Ousmane Sonko repasse à lattaque avec 4 commissions denquête parlementaires","url":"https://www.senenews.com/actualites/assemblee-ousmane-sonko-repasse-a-lattaque-avec-4-commissions-denquete-parlementaires_607866.html","domain":"senenews.com","date":"20261127T234500Z","lang":"French"},{"title":"Sénégal : Ousmane Sonko demande à Bassirou Diomaye Faye de dissoudre lAssemblée","url":"https://www.mediacongo.net/article-actualite-170026_senegal_ousmane_sonko_demande_a_bassirou_diomaye_faye_de_dissoudre_l_assemblee.html","domain":"mediacongo.net","date":"20261127T224500Z","lang":"French"},{"title":"Frontex vigilancia aérea Senegal Canarias","url":"https://www.heraldo.es/noticias/internacional/2026/11/27/frontex-vigilancia-aerea-senegal-canarias-peticion-espana-2072721.html","domain":"heraldo.es","date":"20261127T224500Z","lang":"Spanish"},{"title":"Senegal Speaker Urges Parliament Dissolution","url":"https://www.riotimesonline.com/sonko-says-senegal-elections-2027-dissolve-assembly/","domain":"riotimesonline.com","date":"20261127T063000Z","lang":"English"},{"title":"  No future here : Why Senegal young people risk their lives to reach Europe","url":"https://mymotherlode.com/news/world/11342967/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe.html","domain":"mymotherlode.com","date":"20261127T053000Z","lang":"English"},{"title":"Kédougou : Diomaye Faye inaugure la troisième mine industrielle dor du Sénégal","url":"https://xalimasn.com/2026/11/27/kedougou-diomaye-faye-inaugure-la-troisieme-mine-industrielle-dor-du-senegal/","domain":"xalimasn.com","date":"20261127T021500Z","lang":"French"},{"title":"Crise institutionnelle : Ousmane Sonko évoque la démission de Diomaye Faye ou la dissolution de lAssemblée nationale","url":"https://xalimasn.com/2026/11/27/crise-institutionnelle-ousmane-sonko-evoque-la-demission-de-diomaye-faye-ou-la-dissolution-de-lassemblee-nationale/","domain":"xalimasn.com","date":"20261127T021500Z","lang":"French"},{"title":"  No future , little hope : Why Senegal youth are risking their lives to reach Europe","url":"https://www.hindustantimes.com/world-news/no-future-little-hope-why-senegal-s-youth-are-risking-their-lives-to-reach-europe-101795743538045.html","domain":"hindustantimes.com","date":"20261127T021500Z","lang":"English"},{"title":"  No future here : Why Senegal young people risk their lives to reach Europe | World News","url":"https://www.2news.com/news/world/no-future-here-why-senegal-s-young-people-risk-their-lives-to-reach-europe/article_8fb24b61-a78f-57e1-a9fa-ddbb989743b6.html","domain":"2news.com","date":"20261127T021500Z","lang":"English"},{"title":"  No future here : Why Senegal young people risk their lives to reach Europe – Winnipeg Free Press","url":"https://www.winnipegfreepress.com/world/2026/11/26/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe","domain":"winnipegfreepress.com","date":"20261127T014500Z","lang":"English"},{"title":"  No future here : Why Senegal young people risk their lives to reach Europe | Health","url":"http://www.goskagit.com/community/health/no-future-here-why-senegal-s-young-people-risk-their-lives-to-reach-europe/article_2dd84a34-0d89-5f8a-b6fa-ef41c35aeaab.html","domain":"goskagit.com","date":"20261127T014500Z","lang":"English"},{"title":"Fer de la Falémé : Diomaye Faye pose la première pierre dun projet de 530 milliards FCFA","url":"https://www.leral.net/Fer-de-la-Faleme-Diomaye-Faye-pose-la-premiere-pierre-d-un-projet-de-530-milliards-FCFA_a412284.html","domain":"leral.net","date":"20261127T003000Z","lang":"French"},{"title":"Finance islamique : Le ministre Cheikh Diba annonce une nouvelle émission de soukouk du Sénégal","url":"https://www.dakaractu.com/Finance-islamique-Le-ministre-Cheikh-Diba-annonce-une-nouvelle-emission-de-soukouk-du-Senegal_a278615.html","domain":"dakaractu.com","date":"20261127T001500Z","lang":"French"},{"title":"Duel au sommet : Comment Bassirou Diomaye Faye a repris la main devant le Pastef","url":"https://www.senenews.com/premium/duel-au-sommet-comment-bassirou-diomaye-faye-a-repris-la-main-devant-le-pastef_607742.html","domain":"senenews.com","date":"20261126T234500Z","lang":"French"},{"title":"Mine dor de Boto : Bassirou Diomaye Faye inaugure un investissement de 270 milliards de FCFA à Kédougou","url":"https://www.seneweb.com/fr/news/Energie/mine-dor-de-boto-bassirou-diomaye-faye-inaugure-un-investissement-de-270-milliards-de-fcfa-a-kedougou_n_999004773.html","domain":"seneweb.com","date":"20261126T221500Z","lang":"French"},{"title":"La nouvelle ambassadrice de lUE au Sénégal sur la migration irrégulière :  Les retours sont indispensables  ","url":"http://www.seneweb.com/fr/news/Diplomatie/la-nouvelle-ambassadrice-de-lue-au-senegal-sur-la-migration-irreguliere-les-retours-sont-indispensables_n_999004754.html","domain":"seneweb.com","date":"20261126T221500Z","lang":"French"},{"title":"Diomaye Faye place le désenclavement au cœur de sa tournée du 26 au 30 novembre","url":"https://senego.com/diomaye-faye-place-le-desenclavement-au-coeur-de-sa-tournee-du-26-au-30-novembre_2028094.html","domain":"senego.com","date":"20261126T061500Z","lang":"French"},{"title":"Trois organisations panafricaines demandent à Diomaye et Sonko de renouer le dialogue","url":"https://senego.com/trois-organisations-panafricaines-demandent-a-diomaye-et-sonko-de-renouer-le-dialogue_2028152.html","domain":"senego.com","date":"20261126T061500Z","lang":"French"},{"title":"Dame Mbodj et Mame Birame Wathie limogés : Diomaye Faye recompose les centres de pouvoir de l  État","url":"https://xalimasn.com/2026/11/26/dame-mbodj-et-mame-birame-wathie-limoges-diomaye-faye-recompose-les-centres-de-pouvoir-de-letat/","domain":"xalimasn.com","date":"20261126T030000Z","lang":"French"},{"title":"Sénégal 2050 : Diomaye Faye veut renforcer le rôle économique et social de la diaspora","url":"https://xalimasn.com/2026/11/25/senegal-2050-diomaye-faye-veut-renforcer-le-role-economique-et-social-de-la-diaspora/","domain":"xalimasn.com","date":"20261126T030000Z","lang":"French"},{"title":"Diomaye Faye face à la majorité parlementaire : la Constitution à l  épreuve du pouvoir","url":"https://xalimasn.com/2026/11/25/diomaye-faye-face-a-la-majorite-parlementaire-la-constitution-a-lepreuve-du-pouvoir/","domain":"xalimasn.com","date":"20261126T030000Z","lang":"French"},{"title":"UN water conferences to be held every 3 years under UAE - Senegal resolution","url":"https://www.tag911.ae/news/local-news/un-water-conferences-to-be-held-every-3-years-under-landmark-uae-senegal-resolution/","domain":"tag911.ae","date":"20261124T061500Z","lang":"English"},{"title":"COP31 : le Sénégal appelle lAfrique à prendre en main son avenir écologique","url":"https://sixactualites.fr/actualites/cop31-le-senegal-appelle-lafrique-a-prendre-en-main-son-avenir-ecologique/134339/","domain":"sixactualites.fr","date":"20261123T023000Z","lang":"French"},{"title":"JOJ Dakar 2026 : Comment lAPR revendique la paternité du succès de l  événement","url":"https://www.seneweb.com/fr/news/Politique/joj-dakar-2026-comment-lapr-revendique-la-paternite-du-succes-de-levenement_n_999004320.html","domain":"seneweb.com","date":"20261122T103000Z","lang":"French"},{"title":"Surfers in Senegal seeking to reclaim the waves | Northwest Arkansas Democrat - Gazette","url":"https://www.nwaonline.com/news/2026/nov/22/surfers-in-senegal-seeking-to-reclaim-the-waves/","domain":"nwaonline.com","date":"20261122T103000Z","lang":"English"},{"title":"Décret sur la LFR 2026 : les maires de Kiiraay font bloc autour de Diomaye Faye et chargent PASTEF","url":"http://www.seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-les-maires-de-kiiraay-font-bloc-autour-de-diomaye-faye-et-chargent-pastef_n_999004319.html","domain":"seneweb.com","date":"20261122T103000Z","lang":"French"},{"title":"Décret sur la LFR 2026 : les maires de Kiiraay font bloc autour de Diomaye Faye et chargent PASTEF","url":"https://www.seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-les-maires-de-kiiraay-font-bloc-autour-de-diomaye-faye-et-chargent-pastef_n_999004319.html","domain":"seneweb.com","date":"20261122T103000Z","lang":"French"},{"title":"Face à la confirmation de Diomaye , révélations sur la contre - offensive de Ousmane Sonko","url":"https://www.senenews.com/actualites/face-a-la-confirmation-de-diomaye-revelations-sur-la-contre-offensive-de-ousmane-sonko_607125.html","domain":"senenews.com","date":"20261121T123000Z","lang":"French"},{"title":"At Dakar Biennale , African artists explore how to turn fragility into power","url":"https://www.wsls.com/entertainment/2026/11/20/at-dakars-biennale-african-artists-explore-how-to-turn-fragility-into-power/","domain":"wsls.com","date":"20261121T003000Z","lang":"English"},{"title":"At Dakar Biennale , African artists explore how to turn fragility into power","url":"https://www.pentictonherald.ca/entertainment/national_entertainment/article_cb3b32c9-ba49-5fc6-b6a6-0b40dc763800.html","domain":"pentictonherald.ca","date":"20261120T214500Z","lang":"English"},{"title":"Continuité budgétaire , mécanismes constitutionnels et gouvernance financière : au Sénégal , le chef de l  État active par décret la loi de finances rectificative 2026 ! – Mali Actu","url":"https://maliactu.net/continuite-budgetaire-mecanismes-constitutionnels-et-gouvernance-financiere-au-senegal-le-chef-de-letat-active-par-decret-la-loi-de-finances-rectificative-2026/","domain":"maliactu.net","date":"20261119T193000Z","lang":"French"}],"articles_investors":[]}</script>
 <script>
 {
-const Q=['2022T1','2022T2','2022T3','2022T4','2023T1','2023T2','2023T3','2023T4','2024T1','2024T2','2024T3','2024T4','2025T1','2025T2','2025T3','2025T4','2026T1','2026T2','2026T3'];
-const NQ='2026T4',QF=['2027T1','2027T2','2027T3','2027T4'];
-const D={T:[28,30,34,32,38,48,45,42,58,45,50,70,72,78,82,86,88,92,91],C:[20,22,25,24,30,40,36,34,48,34,44,65,68,75,80,85,86,90,94],I:[20,22,24,24,28,35,34,32,42,32,45,62,66,72,78,82,84,88,85],E:[15,16,18,18,20,25,24,22,34,24,32,48,50,58,62,68,72,78,86],M:[12,14,16,15,20,28,26,24,35,25,38,55,58,65,70,74,78,82,90],O:[56,55,53,54,50,44,46,48,40,50,44,32,30,26,23,20,18,16,20]};
-const NOW={T:93,C:93,I:88,E:88,M:90,O:18};
-const W={T:.30,C:.25,I:.20,E:.15,M:.10};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f1=x=>(Math.round(x*10)/10).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const f2=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sg=x=>(x>0?'+':x<0?'−':'')+f1(Math.abs(x));
+const clamp=x=>Math.max(0,Math.min(100,x));
 const K=['T','C','I','E','M'];
 const CN={T:'Tonalité médiatique',C:'Concentration sur le risque',I:'Crédibilité institutionnelle',E:'Exposition médias investisseurs',M:'Réaction de marché',O:"Récit d'opportunité"};
+const LV=[[20,'Faible','#0aac23'],[40,'Modéré','#fbb315'],[60,'Élevé','#f18a59'],[80,'Très élevé','#dc3c3d'],[101,'Critique','#8f1d1e']];
+const lev=x=>LV.find(l=>x<l[0])||LV[4];
 const SC={
- central:{n:'Central',ir:[88,84,79,74],op:[20,23,27,30],d:"Le conseil du FMI approuve le programme fin décembre 2026. Les négociations avec les créanciers bilatéraux et les porteurs d'eurobonds se prolongent jusqu'à la mi-2027, l'échéance de mars 2027 est traitée dans ce cadre. La tension entre la présidence et la majorité parlementaire persiste sans bloquer les institutions."},
- fav:{n:'Favorable',ir:[85,77,69,62],op:[22,28,34,39],d:"Approbation rapide du programme, accord de principe avec les créanciers au premier semestre 2027, apaisement politique et première revue du FMI réussie. Le récit se déplace de la dette vers les réformes et le potentiel gazier."},
- defav:{n:'Défavorable',ir:[93,95,94,92],op:[16,14,14,15],d:"Report de l'examen par le FMI faute d'assurances de financement, dissolution et législatives anticipées sous tension, incident de paiement sur l'échéance de mars 2027 et négociation longue avec les créanciers privés."}
+ central:{n:'Central',dI:[-2,-4,-7,-10],dO:[2,4,7,9],d:"Le programme du FMI est approuvé et mis en œuvre. Les négociations avec les créanciers bilatéraux et les porteurs d'eurobonds se prolongent jusqu'à la mi-2027, l'échéance de mars 2027 est traitée dans ce cadre. La tension entre la présidence et la majorité parlementaire persiste sans bloquer les institutions."},
+ fav:{n:'Favorable',dI:[-4,-9,-14,-18],dO:[4,8,13,17],d:"Approbation rapide du programme, accord de principe avec les créanciers au premier semestre 2027, apaisement politique et première revue du FMI réussie. Le récit se déplace de la dette vers les réformes et le potentiel gazier."},
+ defav:{n:'Défavorable',dI:[3,6,6,5],dO:[-2,-4,-4,-3],d:"Report du programme du FMI faute d'assurances de financement, dissolution et législatives anticipées sous tension, incident de paiement sur l'échéance de mars 2027 et négociation longue avec les créanciers privés."}
 };
-const EVT=[[5,'Tensions politiques et sociales, forte amplification dans la presse internationale'],[8,'Report de l\'élection présidentielle : la stabilité institutionnelle questionnée'],[9,'Alternance et apaisement : retour partiel du récit d\'opportunité'],[11,'Audit, passifs non déclarés, gel du programme FMI : bascule vers un récit de crise de crédibilité'],[14,'Le récit de dette cachée et de restructuration domine auprès des investisseurs'],[15,'Entrée en zone critique'],[17,'Limogeage du Premier ministre Ousmane Sonko (22 mai) : crise au sommet de l\'exécutif'],[18,'Accord technique avec le FMI (2,2 Md$) et annonce d\'un traitement de la dette ; Moody\'s abaisse la note à Caa2'],[19,'Moody\'s abaisse la note à Ca ; rupture Faye–Sonko, budget 2027 pris par décret ; conseil du FMI attendu le 22 décembre']];
+const EVT0=[['2023T2','Tensions politiques et sociales, forte amplification dans la presse internationale'],['2024T1','Report de l\'élection présidentielle : la stabilité institutionnelle questionnée'],['2024T2','Alternance et apaisement : retour partiel du récit d\'opportunité'],['2024T4','Audit, passifs non déclarés, gel du programme FMI : bascule vers un récit de crise de crédibilité'],['2025T3','Le récit de dette cachée et de restructuration domine auprès des investisseurs'],['2026T2','Limogeage du Premier ministre Ousmane Sonko (22 mai) : crise au sommet de l\'exécutif'],['2026T3','Accord technique avec le FMI (2,2 Md$) et annonce d\'un traitement de la dette ; Moody\'s abaisse la note à Caa2'],['2026T4','Moody\'s abaisse la note à Ca ; rupture Faye–Sonko, budget 2027 pris par décret']];
 const SRC=[
  ['28 août 2026','Moody\'s abaisse la note du Sénégal de Caa1 à Caa2 (Pulse Sénégal)','https://www.pulse.sn/article/dette-cachee-et-thesaurisation-moodys-abaisse-encore-la-note-du-senegal-a-caa2-2026083114355731508'],
  ['1er sept. 2026','FMI : accord au niveau des services sur une FEC (communiqué, APO)','https://imf-fmi.africa-newsroom.com/press/international-monetary-fund-imf-reaches-stafflevel-agreement-on-an-extended-credit-facility-arrangement-with-senegal?lang=en'],
@@ -382,69 +441,70 @@ const SRC=[
  ['30 oct. 2026','Moody\'s abaisse la note de Caa2 à Ca (SenePlus)','https://www.seneplus.com/article/moodys-degrade-encore-le-senegal'],
  ['27 nov. 2026','Ousmane Sonko demande la dissolution de l\'Assemblée (France 24)','https://www.france24.com/fr/afrique/20261127-s%C3%A9n%C3%A9gal-ousmane-sonko-conflit-rival-bassirou-diomaye-faye-dissolution-assembl%C3%A9e-%C3%A9lections-l%C3%A9gislatives-anticip%C3%A9es'],
  ['1er déc. 2026','Eurobonds autour de 50 % du nominal, échéance de mars 2027 (allAfrica)','https://fr.allafrica.com/stories/202612010449.html'],
- ['11 déc. 2026','Conditions du FMI avant l\'examen par le conseil (Socialnetlink)','https://www.socialnetlink.org/2026/12/11/imf-senegal-2027-budget-2-2-billion-programme/'],
  ['15 déc. 2026','Budget 2027 par décret, conseil du FMI attendu le 22 décembre (IntelliNews)','https://www.intellinews.com/senegal-president-enacts-2027-budget-by-decree-as-imf-board-expected-to-consider-2-2bn-loan/']
 ];
-const EST=[
- ['T','Tonalité',91,93,'T3 : dégradation Moody\'s et annonce de restructuration, compensées en partie par l\'accord avec le FMI. T4 : note Ca et crise politique ouverte.',[0,2,6,7]],
- ['C','Concentration sur le risque',94,93,'T3 : la restructuration de près de 5 Md$ d\'eurobonds domine la couverture. T4 : le sujet dette reste central, partagé avec la crise politique.',[2,3,8]],
- ['I','Crédibilité institutionnelle',85,88,'T3 : léger mieux grâce à l\'accord technique et aux engagements de transparence. T4 : budget rejeté puis pris par décret, programme encore suspendu à l\'avis du conseil.',[1,4,9,10]],
- ['E','Exposition médias investisseurs',86,88,'Couverture continue par Bloomberg et Reuters de l\'accord, de la restructuration et des échéances.',[2,4,10]],
- ['M','Réaction de marché',90,90,'Eurobonds en baisse le 1er septembre, autour de 50 % du nominal depuis, tension sur l\'eurobond 2031 à la mi-novembre.',[2,8]],
- ['O','Récit d\'opportunité',20,18,'T3 : remontée liée à la perspective d\'un programme et aux propos du FMI. T4 : effacé par la crise politique.',[4,7]]
-];
+const FKW={'Dette et restructuration':['debt','dette','restructur','default','défaut','arriér','arrear'],'FMI et bailleurs':['imf','fmi','world bank','banque mondiale','fonds monétaire','monetary fund'],'Notation et marchés':['moody','fitch','s&p','rating','notation','eurobond','bond','obligat','yield','rendement'],'Politique et institutions':['sonko','diomaye','président faye','president faye','assemblée','assembly','dissolution','opposition','élection','election','législativ','pastef'],'Budget et fiscalité':['budget','tax','impôt','fiscal','subvention','subsid','loi de finances'],'Hydrocarbures et énergie':['gas','gaz','oil','pétrole','sangomar','énergie','energy','électricit','electricit','senelec'],'Investissement et croissance':['invest','growth','croissance','infrastructure','startup','port ','export','pib','gdp'],'Social et emploi':['job','emploi','chômage','unemploy','youth','jeune','migra','prix','price','grève','strike']};
 const CH=['Financement extérieur et IDE','Commande publique et arriérés','Bilan exposé au risque souverain','Demande sensible à l\'image pays','Horizon long des investissements','Fragilité structurelle'];
 const LEV=['Ouvrir un canal d\'information dédié aux investisseurs (données trimestrielles, rencontres) et diversifier les financements vers le marché régional UMOA.','Suivre de près les créances sur l\'État, sécuriser la trésorerie (affacturage, escompte) et anticiper les retards de paiement dans les plans de charge.','Mesurer l\'exposition aux titres publics, conduire des tests de résistance sur leur valorisation et communiquer sur la liquidité.','Renforcer l\'image de marque et les récits de terrain, cibler la presse des marchés clients et émetteurs de touristes.','Échelonner les engagements, négocier des clauses de stabilité et se couvrir contre la hausse des primes de risque.','Consolider les fonds propres et la trésorerie des PME du secteur, mutualiser la veille via les organisations professionnelles.'];
 const EX=[['Hydrocarbures & gaz',5,[5,1,1,3,5,2]],['Mines',4,[5,1,1,2,4,2]],['Banques & assurances',4,[3,3,5,2,2,2]],['BTP & infrastructures',3,[3,5,2,1,4,4]],['Énergie & électricité',3,[4,4,3,1,5,3]],['Tourisme & hôtellerie',3,[3,1,1,5,3,4]],['Transport & port',3,[4,3,1,3,4,2]],['Télécoms & numérique',2,[3,1,1,1,3,1]],['Agro-industrie & export',2,[3,1,1,4,2,3]],['Pêche',2,[2,1,0,4,1,5]],['Immobilier',2,[3,2,2,2,4,3]],['Industrie manufacturière',1,[2,2,1,2,3,3]],['Commerce & distribution',1,[1,2,1,1,1,3]],['Agriculture vivrière',0,[0,3,0,0,1,5]]].map(([n,m,c])=>({n,m,c}));
-const CW=[.25,.20,.20,.15,.10,.10],KAPPA=0.35;
-let S;
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f1=x=>(Math.round(x*10)/10).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
-const f2=x=>x.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const sg=x=>(x>0?'+':x<0?'−':'')+f1(Math.abs(x));
-const LV=[[20,'Faible','#0aac23'],[40,'Modéré','#fbb315'],[60,'Élevé','#f18a59'],[80,'Très élevé','#dc3c3d'],[101,'Critique','#8f1d1e']];
-const lev=x=>LV.find(l=>x<l[0])||LV[4];
-const clamp=x=>Math.max(0,Math.min(100,x));
-const irOf=o=>K.reduce((a,k)=>a+W[k]*o[k],0);
-const IR=Q.map((_,i)=>irOf(Object.fromEntries(K.map(k=>[k,D[k][i]]))));
-const L=Q.length-1, IRN=irOf(NOW);
-const dif=IR.slice(1).map((v,i)=>v-IR[i]),mu=dif.reduce((a,b)=>a+b,0)/dif.length,SIG=Math.sqrt(dif.reduce((a,v)=>a+(v-mu)**2,0)/(dif.length-1)),S0=3;
-const sdH=h=>Math.sqrt(SIG*SIG*h+S0*S0);
-function fc(k){const s=SC[k];return s.ir.map((v,h)=>{const sd=sdH(h+1);return {q:QF[h],v,o:s.op[h],l80:clamp(v-1.28*sd),u80:clamp(v+1.28*sd),l95:clamp(v-1.96*sd),u95:clamp(v+1.96*sd)}})}
+const CW=[.25,.20,.20,.15,.10,.10],KAPPA=0.35,S0=3;
+let S,DATA,Q,NQ,QF,D,NOW,IR,L,IRN,SIG,PHI,EVT,IR22,LIVE=[];
+/* Indice à dire d'expert (prototype Cabinet GAC, 2022T1–2026T2, et estimation documentée 2026T3), pour comparaison */
+const EXPQ=['2022T1','2022T2','2022T3','2022T4','2023T1','2023T2','2023T3','2023T4','2024T1','2024T2','2024T3','2024T4','2025T1','2025T2','2025T3','2025T4','2026T1','2026T2','2026T3'];
+const EXPV=(()=>{const T=[28,30,34,32,38,48,45,42,58,45,50,70,72,78,82,86,88,92,91],C=[20,22,25,24,30,40,36,34,48,34,44,65,68,75,80,85,86,90,94],I=[20,22,24,24,28,35,34,32,42,32,45,62,66,72,78,82,84,88,85],E=[15,16,18,18,20,25,24,22,34,24,32,48,50,58,62,68,72,78,86],M=[12,14,16,15,20,28,26,24,35,25,38,55,58,65,70,74,78,82,90];return T.map((_,i)=>.3*T[i]+.25*C[i]+.2*I[i]+.15*E[i]+.1*M[i])})();
+const MOIS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fdate=s=>{if(!s)return'';const y=s.slice(0,4),m=+s.slice(4,6),d=+s.slice(6,8);return `${d} ${MOIS[m-1]} ${y}`};
+const nextQ=q=>{let y=+q.slice(0,4),t=+q.slice(5)+1;if(t>4){t=1;y++}return `${y}T${t}`};
 
-/* gauge */
-function drawGauge(v){
+function init(data){
+ DATA=data;
+ const qs=data.quarters.filter(x=>!x.partial),cur=data.quarters.find(x=>x.partial)||qs[qs.length-1];
+ Q=qs.map(x=>x.q);L=Q.length-1;NQ=cur.q===Q[L]?nextQ(Q[L]):cur.q;
+ D={};[...K,'O'].forEach(k=>D[k]=qs.map(x=>x[k]));
+ IR=qs.map(x=>x.IRNP);
+ NOW={T:cur.T,C:cur.C,I:cur.I,E:cur.E,M:cur.M,O:cur.O};IRN=cur.IRNP;
+ QF=[];let q=NQ;for(let h=0;h<4;h++){q=nextQ(q);QF.push(q)}
+ /* erreur de prévision : modèle autorégressif d'ordre 1 estimé sur l'IRNP trimestriel */
+ const x=IR.slice(0,-1),y=IR.slice(1),mx=x.reduce((a,b)=>a+b,0)/x.length,my=y.reduce((a,b)=>a+b,0)/y.length;
+ PHI=Math.max(0,Math.min(.95,x.reduce((a,v,i)=>a+(v-mx)*(y[i]-my),0)/(x.reduce((a,v)=>a+(v-mx)**2,0)||1)));
+ const res=y.map((v,i)=>v-(my+PHI*(x[i]-mx)));SIG=Math.sqrt(res.reduce((a,v)=>a+v*v,0)/Math.max(res.length-2,1));
+ EVT=EVT0.map(([q,t])=>[q===NQ?Q.length:Q.indexOf(q),t,q]).filter(e=>e[0]>=0);
+ const calm=[...IR].sort((a,b)=>a-b).slice(0,4);IR22=calm.reduce((a,b)=>a+b,0)/calm.length; /* récit apaisé : moyenne des 4 trimestres les plus calmes */
+}
+const sdH=h=>Math.sqrt(SIG*SIG*(1-PHI**(2*h))/(1-PHI*PHI)+S0*S0);
+function fc(k){const s=SC[k];return s.dI.map((d,h)=>{const v=clamp(IRN+d),sd=sdH(h+1);return {q:QF[h],v,o:clamp(NOW.O+s.dO[h]),l80:clamp(v-1.28*sd),u80:clamp(v+1.28*sd),l95:clamp(v-1.96*sd),u95:clamp(v+1.96*sd)}})}
+
+function drawGauge(v,label){
  const cx=160,cy=150,R=118,r=88,ang=x=>Math.PI*(1-x/100),pt=(x,rr)=>[cx+rr*Math.cos(ang(x)),cy-rr*Math.sin(ang(x))];
  let s='',a0=0;
  LV.forEach(([t,,hex])=>{const a1=Math.min(t,100),[x1,y1]=pt(a0+.6,R),[x2,y2]=pt(a1-.6,R),[x3,y3]=pt(a1-.6,r),[x4,y4]=pt(a0+.6,r);s+=`<path d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 0 0 ${x4} ${y4}Z" fill="${hex}" opacity="${v>=a0?1:.35}"/>`;a0=a1});
  [0,20,40,60,80,100].forEach(t=>{const [x,y]=pt(t,R+12);s+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.7)">${t}</text>`});
  const [nx,ny]=pt(clamp(v),R-4);s+=`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#fff"/>`;
  s+=`<text x="${cx}" y="${cy-34}" text-anchor="middle" font-family="Oswald,sans-serif" font-size="44" font-weight="500" fill="#fff">${f1(v)}</text>`;
- s+=`<text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="14" fill="#fff" font-weight="600">IRNP ${Q[L]} (estimé) · ${lev(v)[1]}</text>`;
+ s+=`<text x="${cx}" y="${cy+30}" text-anchor="middle" font-size="14" fill="#fff" font-weight="600">${esc(label)} · ${lev(v)[1]}</text>`;
  $('gauge').innerHTML=s;
 }
 
-/* chart */
 function drawLine(){
  const sv=$('sv-line'),W_=sv.clientWidth||600,H=380,ml=30,mr=W_<520?64:104,mt=14,mb=30;
  const all=[...Q,NQ,...QF],n=all.length,xs=i=>ml+(W_-ml-mr)*i/(n-1),ys=v=>mt+(H-mt-mb)*(1-v/100);
  const F=fc(S.sc),iN=Q.length,iF=iN+1,o=D.O;
- const pth=(pts)=>pts.map(([i,v],j)=>(j?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join('');
+ const pth=pts=>pts.map(([i,v],j)=>(j?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join('');
  let s='',lo=0;
  LV.forEach(([t,,hex])=>{const hi=Math.min(t,100);s+=`<rect x="${ml}" y="${ys(hi)}" width="${W_-ml-mr}" height="${ys(lo)-ys(hi)}" fill="${hex}" opacity=".07"/>`;lo=hi});
  [20,40,60,80].forEach(t=>{s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-6}" y="${ys(t)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${t}</text>`});
  s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--mut)"/>`;
  s+=`<line x1="${xs(L)}" x2="${xs(L)}" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" stroke-dasharray="3 3"/><text x="${xs(L)+6}" y="${H-mb-8}" font-size="11" fill="var(--mut)">Prévision</text>`;
  all.forEach((q,i)=>{if(q.endsWith('T1'))s+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${q.slice(0,4)}</text>`});
- const band=(lk,uk,op)=>{const up=[[iN,clamp(IRN+(lk==='l80'?1.28:1.96)*S0)],...F.map((f,h)=>[iF+h,f[uk]])],dn=[[iN,clamp(IRN-(lk==='l80'?1.28:1.96)*S0)],...F.map((f,h)=>[iF+h,f[lk]])];return `<path d="${pth([[L,IR[L]],...up])}L${[...dn].reverse().map(([i,v])=>xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join('L')}L${xs(L)} ${ys(IR[L])}Z" fill="var(--s1)" opacity="${op}"/>`};
- s+=band('l95','u95',.13)+band('l80','u80',.26);
+ const band=(z,lk,uk,op)=>{const up=[[iN,clamp(IRN+z*S0)],...F.map((f,h)=>[iF+h,f[uk]])],dn=[[iN,clamp(IRN-z*S0)],...F.map((f,h)=>[iF+h,f[lk]])];return `<path d="${pth([[L,IR[L]],...up])}L${[...dn].reverse().map(([i,v])=>xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join('L')}L${xs(L)} ${ys(IR[L])}Z" fill="var(--s1)" opacity="${op}"/>`};
+ s+=band(1.96,'l95','u95',.13)+band(1.28,'l80','u80',.26);
+ if(S.exp){const ep=Q.map((q,i)=>[i,EXPV[EXPQ.indexOf(q)]]).filter(p=>p[1]!=null);s+=`<path d="${pth(ep)}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>`}
  s+=`<path d="${pth(o.map((v,i)=>[i,v]))}" fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-linejoin="round"/>`;
  s+=`<path d="${pth([[L,o[L]],[iN,NOW.O],...F.map((f,h)=>[iF+h,f.o])])}" fill="none" stroke="var(--s2)" stroke-width="2.5" stroke-dasharray="5 4"/>`;
  s+=`<path d="${pth(IR.map((v,i)=>[i,v]))}" fill="none" stroke="var(--s1)" stroke-width="3" stroke-linejoin="round"/>`;
  s+=`<path d="${pth([[L,IR[L]],[iN,IRN],...F.map((f,h)=>[iF+h,f.v])])}" fill="none" stroke="var(--s1)" stroke-width="3" stroke-dasharray="5 4"/>`;
  s+=`<circle cx="${xs(iN)}" cy="${ys(IRN)}" r="5" fill="var(--card)" stroke="var(--s1)" stroke-width="2.5"/>`;
- EVT.forEach(([i],j)=>{const y=ys(i<=L?IR[i]:IRN)-(i===iN?16:0);s+=`<circle cx="${xs(i)}" cy="${y}" r="9" fill="var(--g8)" stroke="var(--card)" stroke-width="2"/><text x="${xs(i)}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${j+1}</text>`});
+ EVT.forEach(([i],j)=>{const y=ys(i<=L?IR[i]:IRN)-(i===iN?16:0);s+=`<circle cx="${xs(i)}" cy="${Math.max(10,y)}" r="9" fill="var(--g8)" stroke="var(--card)" stroke-width="2"/><text x="${xs(i)}" y="${Math.max(10,y)+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${j+1}</text>`});
  const e=F[3],ly1=ys(e.v),ly2=ys(e.o),sep=Math.abs(ly1-ly2)<18?(ly1<ly2?-9:9):0;
  s+=`<text x="${xs(n-1)+8}" y="${ly1+4+sep}" font-size="12" font-weight="600" fill="var(--ink)">IRNP ${f1(e.v)}</text><text x="${xs(n-1)+8}" y="${ly2+4-sep}" font-size="12" font-weight="600" fill="var(--ink)">Opp. ${f1(e.o)}</text>`;
  s+=`<line id="xh" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/><rect id="hit" x="${ml}" y="0" width="${W_-ml-mr}" height="${H}" fill="transparent"/>`;
@@ -452,8 +512,8 @@ function drawLine(){
  const tip=$('tip-line'),xh=$('xh');
  const mv=ev=>{const b=sv.getBoundingClientRect(),x=ev.clientX-b.left,i=Math.max(0,Math.min(n-1,Math.round((x-ml)/((W_-ml-mr)/(n-1)))));
   let h;const e2=EVT.findIndex(e=>e[0]===i);
-  if(i<=L)h=`<b>${all[i]}${i===L?' (estimé)':''}</b><br>IRNP ${f1(IR[i])} · ${lev(IR[i])[1]}<br>Opportunité ${f1(o[i])} · ratio ${f2(IR[i]/Math.max(o[i],1))}`;
-  else if(i===iN)h=`<b>${NQ} (provisoire)</b><br>IRNP ${f1(IRN)} · ${lev(IRN)[1]}<br>Opportunité ${f1(NOW.O)}`;
+  if(i<=L){const ei=EXPQ.indexOf(all[i]);h=`<b>${all[i]}</b><br>IRNP ${f1(IR[i])} · ${lev(IR[i])[1]}<br>Opportunité ${f1(o[i])}<br>${(DATA.quarters.find(x=>x.q===all[i])||{}).articles??'—'} articles analysés`+(S.exp&&ei>=0?`<br>Indice à dire d'expert : ${f1(EXPV[ei])}`:'')}
+  else if(i===iN)h=`<b>${NQ} (en cours)</b><br>IRNP ${f1(IRN)} · ${lev(IRN)[1]}<br>Opportunité ${f1(NOW.O)}`;
   else{const f=F[i-iF];h=`<b>${f.q} · scénario ${SC[S.sc].n.toLowerCase()}</b><br>IRNP ${f1(f.v)} · ${lev(f.v)[1]}<br>80 % : ${f1(f.l80)} – ${f1(f.u80)}<br>95 % : ${f1(f.l95)} – ${f1(f.u95)}<br>Opportunité ${f1(f.o)}`}
   if(e2>=0)h+=`<br><span style="white-space:normal;display:block;max-width:230px">${e2+1}. ${esc(EVT[e2][1])}</span>`;
   xh.setAttribute('x1',xs(i));xh.setAttribute('x2',xs(i));xh.setAttribute('visibility','visible');
@@ -463,17 +523,74 @@ function drawLine(){
 }
 
 function renderIndex(){
- const cur=IR[L],o=D.O[L],ratio=cur/Math.max(o,1),F=fc(S.sc);
- drawGauge(cur);
- $('k1').textContent=sg(cur-IR[L-4]);$('k2').textContent=f1(IRN);$('k3').textContent=f1(F[3].v);
- $('headline').textContent=`Le récit de risque est ${f1(ratio).replace(',0','')} fois plus visible que le récit d'opportunité`;
- $('eyebrow').textContent=`Un produit Impact ON × Cabinet GAC · données au ${Q[L]}, estimation provisoire ${NQ}`;
- $('evlist').innerHTML=EVT.map(([i,t],j)=>`<li><b>${j+1}</b><span><strong>${i<=L?Q[i]:NQ}</strong> · ${esc(t)}</span></li>`).join('');
- $('dumb').innerHTML=[...K,'O'].map(k=>{const a=D[k][0],b=D[k][L],lo=Math.min(a,b),hi=Math.max(a,b),col=k==='O'?'var(--s2)':'var(--s1)';return `<div><span>${CN[k]}</span><span class="tr"><i style="left:${lo}%;width:${hi-lo}%"></i><s style="left:${a}%;background:var(--mut)"></s><s style="left:${b}%;background:${col}"></s></span><b>${a} → ${b}</b></div>`}).join('')+'<p class="m sm" style="margin-top:8px"><span class="dot" style="background:var(--mut)"></span>2022T1 <span class="dot" style="background:var(--s1);margin-left:12px"></span>2026T3, risque <span class="dot" style="background:var(--s2);margin-left:12px"></span>2026T3, opportunité</p>';
+ const F=fc(S.sc),yago=Q.length>=4?IR[Q.length-4]:IR[0],tot=DATA.quarters.reduce((a,x)=>a+(x.articles||0),0);
+ drawGauge(IRN,`IRNP ${NQ} à date`);
+ $('k1').textContent=sg(IRN-yago);$('k2').textContent=f1(IR[L]);$('k2l').textContent=`${Q[L]}, trimestre clos`;$('k3').textContent=f1(F[3].v);$('k3l').textContent=`prévision ${QF[3]}`;
+ const HL={Critique:'Le récit de risque domine la couverture de l\'économie sénégalaise','Très élevé':'Le récit de risque domine la couverture de l\'économie sénégalaise','Élevé':'Le récit de risque pèse lourdement sur l\'image économique du Sénégal','Modéré':'Le récit sur l\'économie sénégalaise reste partagé','Faible':'Le récit sur l\'économie sénégalaise est plutôt favorable'};
+ $('headline').textContent=HL[lev(IRN)[1]];
+ $('eyebrow').textContent=`Un produit Impact ON × Cabinet GAC · scan du ${new Date(DATA.generated).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`;
+ $('scaninfo').textContent=`Recalculé chaque jour à partir de ${tot.toLocaleString('fr-FR')} articles de presse internationale publiés depuis 2022 (base GDELT).`;
+ $('evlist').innerHTML=EVT.map(([i,t,q],j)=>`<li><b>${j+1}</b><span><strong>${q}</strong> · ${esc(t)}</span></li>`).join('');
+ $('dbh').textContent=`Diagnostic par composante : ${Q[0]} → ${Q[L]}`;
+ $('dumb').innerHTML=[...K,'O'].map(k=>{const a=D[k][0],b=D[k][L],lo=Math.min(a,b),hi=Math.max(a,b),col=k==='O'?'var(--s2)':'var(--s1)';return `<div><span>${CN[k]}</span><span class="tr"><i style="left:${lo}%;width:${hi-lo}%"></i><s style="left:${a}%;background:var(--mut)"></s><s style="left:${b}%;background:${col}"></s></span><b>${f1(a)} → ${f1(b)}</b></div>`}).join('')+`<p class="m sm" style="margin-top:8px"><span class="dot" style="background:var(--mut)"></span>${Q[0]} <span class="dot" style="background:var(--s1);margin-left:12px"></span>${Q[L]}, risque <span class="dot" style="background:var(--s2);margin-left:12px"></span>${Q[L]}, opportunité</p>`;
  document.querySelectorAll('[data-sc]').forEach(b=>b.classList.toggle('on',b.dataset.sc===S.sc));
  $('sc-desc').innerHTML=`<p>${esc(SC[S.sc].d)}</p>`;
- $('ftab').innerHTML=`<thead><tr><th>Trimestre</th><th>IRNP</th><th>Intervalle 80 %</th><th>Intervalle 95 %</th></tr></thead><tbody><tr><td>${NQ} <span class="m sm">provisoire</span></td><td><b>${f1(IRN)}</b></td><td>${f1(clamp(IRN-1.28*S0))} – ${f1(clamp(IRN+1.28*S0))}</td><td>${f1(clamp(IRN-1.96*S0))} – ${f1(clamp(IRN+1.96*S0))}</td></tr>`+F.map(f=>`<tr><td>${f.q}</td><td><b>${f1(f.v)}</b> <span class="dot" style="background:${lev(f.v)[2]};margin:0 0 0 4px"></span></td><td>${f1(f.l80)} – ${f1(f.u80)}</td><td>${f1(f.l95)} – ${f1(f.u95)}</td></tr>`).join('')+'</tbody>';
+ $('ftab').innerHTML=`<thead><tr><th>Trimestre</th><th>IRNP</th><th>Intervalle 80 %</th><th>Intervalle 95 %</th></tr></thead><tbody><tr><td>${NQ} <span class="m sm">en cours</span></td><td><b>${f1(IRN)}</b></td><td>${f1(clamp(IRN-1.28*S0))} – ${f1(clamp(IRN+1.28*S0))}</td><td>${f1(clamp(IRN-1.96*S0))} – ${f1(clamp(IRN+1.96*S0))}</td></tr>`+F.map(f=>`<tr><td>${f.q}</td><td><b>${f1(f.v)}</b> <span class="dot" style="background:${lev(f.v)[2]};margin:0 0 0 4px"></span></td><td>${f1(f.l80)} – ${f1(f.u80)}</td><td>${f1(f.l95)} – ${f1(f.u95)}</td></tr>`).join('')+'</tbody>';
  drawLine();
+}
+
+/* veille */
+const frameOf=t=>{const s=' '+String(t||'').toLowerCase()+' ';return Object.keys(FKW).filter(f=>FKW[f].some(k=>s.includes(k)))};
+function natureLabel(fr,tone){
+ const sh=Object.fromEntries(fr.map(f=>[f.name,f.share])),risk=(sh['Dette et restructuration']||0)+(sh['FMI et bailleurs']||0)+(sh['Notation et marchés']||0)+(sh['Budget et fiscalité']||0),opp=(sh['Hydrocarbures et énergie']||0)+(sh['Investissement et croissance']||0),top=[...fr].sort((a,b)=>b.share-a.share)[0];
+ if(risk>=50&&(tone??0)<-1)return ['Récit de crise de la dette et de crédibilité financière',risk,opp];
+ if(top&&top.name==='Politique et institutions')return ['Récit d\'instabilité politique aux effets économiques',risk,opp];
+ if(opp>=40&&(tone??0)>0)return ['Récit d\'opportunité et de potentiel économique',risk,opp];
+ if(risk>=40)return ['Récit de vigilance financière',risk,opp];
+ return ['Récit mixte, sans thème dominant',risk,opp];
+}
+function renderVeille(){
+ const N=DATA.narrative,fr=N.frames||[],tl=N.tone_last30,tp=N.tone_prev30,[lab,risk,opp]=natureLabel(fr,tl),srt=[...fr].sort((a,b)=>b.share-a.share);
+ $('upd').textContent=`Dernier scan : ${new Date(DATA.generated).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})} (GMT). Mise à jour automatique chaque jour.`;
+ const tr=tl!=null&&tp!=null?(tl<tp-0.15?'plus négatif':tl>tp+0.15?'moins négatif':'stable'):null;
+ $('nat').innerHTML=`<div class="lab">Nature du récit · 30 derniers jours</div><h3>${esc(lab)}</h3><p>${srt.slice(0,3).map(f=>`<b>${esc(f.name.toLowerCase())}</b> (${f1(f.share)} %)`).join(', ').replace(/^./,c=>c.toUpperCase())} dominent la couverture. Les thèmes de risque financier pèsent ${f1(risk)} % des articles, ceux d'opportunité ${f1(opp)} %.${tl!=null?` Ton moyen : ${f2(tl)}${tr?`, ${tr} que les 30 jours précédents (${f2(tp)})`:''}.`:''}${N.titles_last30?` Thèmes établis sur ${N.titles_last30} titres d'articles.`:''}</p>`;
+ const mx=Math.max(...fr.map(f=>Math.max(f.share,f.share_prev)),1);
+ $('frames').innerHTML=srt.map(f=>`<div><span>${esc(f.name)}</span><span class="tr" title="30 jours : ${f1(f.share)} % ; 30 jours précédents : ${f1(f.share_prev)} %"><i style="width:${f.share/mx*100}%;${['Hydrocarbures et énergie','Investissement et croissance'].includes(f.name)?'background:var(--s2)':['Politique et institutions','Social et emploi'].includes(f.name)?'background:var(--mut)':''}"></i><s style="left:${f.share_prev/mx*100}%"></s></span><b>${f1(f.share)} %${f.tone!=null?` <span class="m" style="font-weight:400">(${f2(f.tone)})</span>`:''}</b></div>`).join('');
+ drawWeeks();renderArts();
+ const inv=DATA.articles_investors||[];
+ $('artsinv').innerHTML=inv.length?inv.slice(0,12).map(a=>`<li><a href="${/^https?:/.test(a.url)?esc(a.url):'#'}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="mt">${esc(a.domain)} · ${fdate(a.date)}</div></li>`).join(''):'<li class="m">Aucun article indexé sur la période. GDELT référence mal les sites payants (Reuters, Bloomberg, Financial Times) : cette rubrique et la dimension « exposition aux médias des investisseurs » sont donc sous-estimées.</li>';
+}
+function renderArts(){
+ const all=[...LIVE,...(DATA.articles||[])],seen=new Set(),arts=all.filter(a=>a.url&&!seen.has(a.url)&&seen.add(a.url)).map(a=>({...a,fr:frameOf(a.title)}));
+ const cnt={};arts.forEach(a=>a.fr.forEach(f=>cnt[f]=(cnt[f]||0)+1));
+ const keys=['Tous',...Object.keys(FKW).filter(f=>cnt[f])];
+ $('chips').innerHTML=keys.map(k=>`<button data-fk="${esc(k)}" class="${(S.fk||'Tous')===k?'on':''}">${esc(k)}${k==='Tous'?` (${arts.length})`:` (${cnt[k]})`}</button>`).join('');
+ const list=(S.fk&&S.fk!=='Tous')?arts.filter(a=>a.fr.includes(S.fk)):arts;
+ $('arts').innerHTML=list.slice(0,40).map(a=>`<li><a href="${/^https?:/.test(a.url)?esc(a.url):'#'}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="mt">${a.fr.slice(0,2).map(f=>`<span class="ft">${esc(f)}</span>`).join('')}${esc(a.domain)} · ${fdate(a.date)}${a.lang?` · ${esc(a.lang)}`:''}</div></li>`).join('')||'<li class="m">Aucun article.</li>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;S.fk=b.dataset.fk;save();renderArts()});
+function drawWeeks(){
+ const W=DATA.weeks||[],sv=$('sv-wk');if(!W.length){sv.innerHTML='';return}
+ const Wd=sv.clientWidth||500,H=230,ml=28,mr=14,mt=10,mb=26,n=W.length,xs=i=>ml+(Wd-ml-mr)*i/Math.max(n-1,1),ys=v=>mt+(H-mt-mb)*(1-v/100);
+ const ma=W.map((w,i)=>{const s=W.slice(Math.max(0,i-3),i+1);return s.reduce((a,x)=>a+x.IRNP,0)/s.length});
+ let s='',lo=0;LV.forEach(([t,,hex])=>{const hi=Math.min(t,100);s+=`<rect x="${ml}" y="${ys(hi)}" width="${Wd-ml-mr}" height="${ys(lo)-ys(hi)}" fill="${hex}" opacity=".07"/>`;lo=hi});
+ [20,40,60,80].forEach(t=>s+=`<text x="${ml-6}" y="${ys(t)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${t}</text>`);
+ W.forEach((w,i)=>{if(i%4===0)s+=`<text x="${xs(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">${w.week.slice(8,10)}/${w.week.slice(5,7)}</text>`});
+ s+=`<path d="${W.map((w,i)=>(i?'L':'M')+xs(i)+' '+ys(w.IRNP)).join('')}" fill="none" stroke="var(--s1)" stroke-width="1.5" opacity=".5"/>`;
+ s+=`<path d="${ma.map((v,i)=>(i?'L':'M')+xs(i)+' '+ys(v)).join('')}" fill="none" stroke="var(--s1)" stroke-width="3"/>`;
+ W.forEach((w,i)=>s+=`<circle cx="${xs(i)}" cy="${ys(w.IRNP)}" r="3" fill="var(--s1)"/>`);
+ s+=`<text x="${Wd-mr}" y="12" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">Moyenne sur 4 semaines : ${f1(ma[n-1])}</text>`;
+ s+=`<rect id="hitw" x="${ml}" y="0" width="${Wd-ml-mr}" height="${H}" fill="transparent"/>`;
+ sv.innerHTML=s;const tip=$('tip-wk');
+ const mv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-b.left-ml)/((Wd-ml-mr)/Math.max(n-1,1))))),w=W[i];tip.innerHTML=`<b>Semaine du ${w.week.slice(8,10)}/${w.week.slice(5,7)}</b><br>IRNP ${f1(w.IRNP)} · moyenne 4 sem. ${f1(ma[i])}<br>${w.articles} articles`;tip.style.display='block';const tw=tip.offsetWidth;let lx=xs(i)+10;if(lx+tw>Wd)lx=xs(i)-tw-10;tip.style.left=Math.max(0,lx)+'px';tip.style.top='10px'};
+ const h=$('hitw');h.addEventListener('pointermove',mv);h.addEventListener('pointerdown',mv);h.addEventListener('pointerleave',()=>tip.style.display='none');
+}
+async function liveScan(){
+ const msg=$('livemsg');msg.textContent='Interrogation de GDELT en cours…';
+ try{const q=encodeURIComponent(DATA.queries.base);const r=await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=artlist&format=json&timespan=24h&maxrecords=75&sort=datedesc`);const j=await r.json();
+  LIVE=(j.articles||[]).map(a=>({title:a.title,url:a.url,domain:a.domain,date:a.seendate,lang:a.language}));
+  msg.textContent=`${LIVE.length} articles des dernières 24 heures ajoutés en tête de liste (${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}).`;renderArts();
+ }catch(e){msg.textContent='Le scan direct n\'a pas abouti depuis ce navigateur (GDELT limite parfois les requêtes). La liste ci-dessous vient du scan quotidien.'}
 }
 
 /* sectors */
@@ -486,15 +603,14 @@ const CLn={F:'Faible',I:'Intermédiaire',Fo:'Fort',C:'Critique'},CLi={F:1,I:2,Fo
 const clsV=(s,ir)=>MXc[tc(thrV(s,ir))][vc(V(s))];
 const cls=(s,i)=>clsV(s,IR[i]);
 const firstC=s=>{const j=Q.findIndex((_,k)=>cls(s,k)==='C');return j<0?null:Q[j]};
-const IR22=IR.slice(0,4).reduce((a,b)=>a+b,0)/4;
 const imp=(s,ir)=>-KAPPA*V(s)/100*(thrV(s,ir)-thrV(s,IR22))/10;
 function renderFiche(){
  const i=+S.q,s=EX.find(x=>x.n===S.sel)||EX[0],c=cls(s,i);
  const parts=s.c.map((x,j)=>[j,100*CW[j]*x/5]).sort((a,b)=>b[1]-a[1]),mx=Math.max(...parts.map(p=>p[1]),1),top=parts.filter(p=>p[1]>0).slice(0,2);
  $('fiche').innerHTML=`<div class="fh"><div><div class="lab">Fiche sectorielle · ${Q[i]}</div><h3 style="font-size:28px;margin:4px 0 0">${esc(s.n)}</h3></div><span class="tag k-${c}" style="width:auto;padding:4px 10px;font-size:14px">${CLi[c]} · Risque ${CLn[c].toLowerCase()}</span></div>
- <div class="fk"><div><b>${f1(thr(s,i))}</b><span>Menace narrative (sur 100)</span></div><div><b>${Math.round(V(s))}</b><span>Vulnérabilité structurelle</span></div><div><b>${sg(imp(s,IR[i]))}</b><span>Impact estimé, pts de croissance</span></div><div><b>${firstC(s)||'—'}</b><span>Entrée en zone critique</span></div></div>
+ <div class="fk"><div><b>${f1(thr(s,i))}</b><span>Menace narrative (sur 100)</span></div><div><b>${Math.round(V(s))}</b><span>Vulnérabilité structurelle</span></div><div><b>${(x=>(x<0?'−':'+')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}))(imp(s,IR[i]))}</b><span>Impact estimé, pts de croissance</span></div><div><b>${firstC(s)||'—'}</b><span>Entrée en zone critique</span></div></div>
  <div class="g2" style="gap:24px"><div><div class="lab" style="margin-bottom:6px">Ce qui expose le secteur (points de vulnérabilité par canal)</div><div class="chb">${parts.map(([j,v])=>`<div><span>${CH[j]}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><b>${Math.round(v)}</b></div>`).join('')}</div></div>
- <div><div class="lab">Pistes d'action</div><ul class="lev">${top.map(([j])=>`<li>${LEV[j]}</li>`).join('')}<li>Suivre l'IRNP chaque trimestre et préparer des messages chiffrés avant les échéances sensibles (FMI, budget, notation).</li></ul></div></div>`;
+ <div><div class="lab">Pistes d'action</div><ul class="lev">${top.map(([j])=>`<li>${LEV[j]}</li>`).join('')}<li>Suivre l'IRNP chaque semaine et préparer des messages chiffrés avant les échéances sensibles (FMI, budget, notation).</li></ul></div></div>`;
 }
 function renderSectors(){
  const i=+S.q;
@@ -508,49 +624,48 @@ function renderSectors(){
  sorted.forEach(s=>{hm+=`<tr><td>${esc(s.n)}</td>`+Q.map((q,j)=>{const c=cls(s,j);return `<td class="k-${c}" title="${esc(s.n)} · ${q} : ${CLn[c]} (menace ${f1(thr(s,j))}, vulnérabilité ${Math.round(V(s))})"${j===i?' style="outline:2px solid var(--ink);outline-offset:-2px"':''}>${CLi[c]}</td>`}).join('')+'</tr>'});
  $('hm').innerHTML=hm+'</tbody>';
  const crit=sorted.filter(s=>cls(s,i)==='C'),fort=sorted.filter(s=>cls(s,i)==='Fo');
- $('sec-read').innerHTML=`<b>Lecture ${Q[i]}.</b> `+(crit.length?`${crit.length} secteur${crit.length>1?'s':''} en zone critique : ${crit.map(s=>esc(s.n)+(firstC(s)?` (depuis ${firstC(s)})`:'')).join(', ')}. `:'Aucun secteur en zone critique. ')+(fort.length?`Risque fort pour ${fort.map(s=>esc(s.n)).join(', ')}. `:'')+`Les secteurs critiques cumulent une forte visibilité auprès des investisseurs et une dépendance aux financements extérieurs, à la commande publique ou au bilan de l'État.`;
+ $('sec-read').innerHTML=`<b>Lecture ${Q[i]}.</b> `+(crit.length?`${crit.length} secteur${crit.length>1?'s':''} en zone critique : ${crit.map(s=>esc(s.n)+(firstC(s)?` (depuis ${firstC(s)})`:'')).join(', ')}. `:'Aucun secteur en zone critique. ')+(fort.length?`Risque fort pour ${fort.map(s=>esc(s.n)).join(', ')}. `:'')+`Les secteurs les plus exposés cumulent une forte visibilité auprès des investisseurs et une dépendance aux financements extérieurs, à la commande publique ou au bilan de l'État.`;
  renderFiche();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b)return;S.sel=b.dataset.sel;save();renderSectors();if(innerWidth<920)$('fiche').scrollIntoView({behavior:'smooth',block:'start'})});
 
-/* impact */
 function renderImpact(){
- const F=fc(S.sc),ir27=F[3].v,rows=EX.map(s=>({s,now:imp(s,IR[L]),fut:imp(s,ir27),c:cls(s,L),cf:clsV(s,ir27),v:V(s)})).sort((a,b)=>a.now-b.now);
- const mx=Math.max(...rows.map(r=>Math.max(-r.now,-r.fut)),.1);
+ const F=fc(S.sc),ir27=F[3].v,rows=EX.map(s=>({s,now:imp(s,IR[L]),fut:imp(s,ir27),c:cls(s,L),v:V(s)})).sort((a,b)=>a.now-b.now);
+ const mx=Math.max(...rows.map(r=>Math.max(-r.now,-r.fut,0)),.05);
+ const sg2=x=>(x>0?'+':x<0?'−':'')+Math.abs(x).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
  $('ib-sc').textContent=SC[S.sc].n.toLowerCase();
- $('ibars').innerHTML=rows.map(r=>`<div><span>${esc(r.s.n)}</span><span class="tr" title="2026T3 : ${sg(r.now)} pt ; 2027T4 : ${sg(r.fut)} pt"><i style="width:${-r.now/mx*100}%"></i><s style="right:${-r.fut/mx*100}%"></s></span><b>${sg(r.now)} → ${sg(r.fut)}</b></div>`).join('');
- const p1=rows.filter(r=>r.c==='C'&&r.now<=-1),p2=rows.filter(r=>!p1.includes(r)&&(r.c==='C'||r.c==='Fo'||r.now<=-0.8)),p3=rows.filter(r=>!p1.includes(r)&&!p2.includes(r));
- const why=r=>{const t=r.s.c.map((x,j)=>[j,CW[j]*x]).sort((a,b)=>b[1]-a[1])[0][0];return `${esc(r.s.n)} <span class="m">· ${sg(r.now)} pt · canal principal : ${CH[t].charAt(0).toLowerCase()+CH[t].slice(1)}</span>`};
- $('watch').innerHTML=[['p1','Surveillance prioritaire','Risque critique et impact supérieur à 1 point',p1],['p2','Vigilance','Risque fort ou critique, ou impact supérieur à 0,8 point',p2],['p3','Suivi courant','Exposition limitée au récit financier',p3]].map(([c,t,n,a])=>`<div class="${c}"><h4>${t}</h4><div class="n">${n}</div><ul>${a.length?a.map(r=>`<li>${why(r)}</li>`).join(''):'<li class="m">Aucun secteur</li>'}</ul></div>`).join('');
+ $('ibars').innerHTML=rows.map(r=>`<div><span>${esc(r.s.n)}</span><span class="tr" title="${Q[L]} : ${sg(r.now)} pt ; ${QF[3]} : ${sg(r.fut)} pt"><i style="width:${Math.max(0,-r.now)/mx*100}%"></i><s style="right:${Math.max(0,-r.fut)/mx*100}%"></s></span><b>${sg2(r.now)} → ${sg2(r.fut)}</b></div>`).join('');
+ rows.forEach((r,k)=>r.rk=k);
+ const p1=rows.filter(r=>r.c==='C'||(r.c==='Fo'&&r.rk<4)),p2=rows.filter(r=>!p1.includes(r)&&(r.c==='Fo'||r.rk<6)),p3=rows.filter(r=>!p1.includes(r)&&!p2.includes(r));
+ const why=r=>{const t=r.s.c.map((x,j)=>[j,CW[j]*x]).sort((a,b)=>b[1]-a[1])[0][0];return `${esc(r.s.n)} <span class="m">· ${sg2(r.now)} pt · canal principal : ${CH[t].charAt(0).toLowerCase()+CH[t].slice(1)}</span>`};
+ $('watch').innerHTML=[['p1','Surveillance prioritaire','Risque critique, ou risque fort avec l\'un des quatre impacts les plus élevés',p1],['p2','Vigilance','Risque fort, ou parmi les six impacts les plus élevés',p2],['p3','Suivi courant','Exposition plus limitée au récit financier',p3]].map(([c,t,n,a])=>`<div class="${c}"><h4>${t}</h4><div class="n">${n}</div><ul>${a.length?a.map(r=>`<li>${why(r)}</li>`).join(''):'<li class="m">Aucun secteur</li>'}</ul></div>`).join('');
  const avg=rows.reduce((a,r)=>a+r.now,0)/rows.length,avgF=rows.reduce((a,r)=>a+r.fut,0)/rows.length,worst=rows.slice(0,3);
- $('global').innerHTML=`<h3>Lecture globale · ${Q[L]}</h3><p>Avec un IRNP de ${f1(IR[L])}, le récit de risque retrancherait en moyenne <b>${f1(-avg)} point</b> à la croissance annuelle des ${rows.length} secteurs suivis, et jusqu'à ${f1(-worst[0].now)} point pour ${esc(worst[0].s.n)}. Les plus touchés — ${worst.map(r=>esc(r.s.n)).join(', ')} — dépendent des financements extérieurs, de la commande publique ou du bilan de l'État : ce sont eux que la restructuration de la dette et la crise budgétaire exposent le plus.</p><p>Dans le scénario ${SC[S.sc].n.toLowerCase()}, l'impact moyen ${avgF>avg?`se réduirait à ${f1(-avgF)} point fin 2027`:`atteindrait ${f1(-avgF)} point fin 2027`}. ${p1.length} secteur${p1.length>1?'s':''} relève${p1.length>1?'nt':''} d'une surveillance prioritaire.</p>`;
+ $('global').innerHTML=`<h3>Lecture globale · ${Q[L]}</h3><p>Avec un IRNP de ${f1(IR[L])}, contre ${f1(IR22)} pour un récit apaisé (moyenne des quatre trimestres les plus calmes depuis ${Q[0].slice(0,4)}), le récit de risque retrancherait en moyenne <b>${f2(Math.max(0,-avg))} point</b> à la croissance annuelle des ${rows.length} secteurs suivis, et jusqu'à ${f2(Math.max(0,-worst[0].now))} point pour ${esc(worst[0].s.n)}. Les plus touchés — ${worst.map(r=>esc(r.s.n)).join(', ')} — dépendent des financements extérieurs, de la commande publique ou du bilan de l'État.</p><p>Dans le scénario ${SC[S.sc].n.toLowerCase()}, l'impact moyen ${avgF>avg?`se réduirait à ${f2(Math.max(0,-avgF))} point`:`atteindrait ${f2(-avgF)} point`} en ${QF[3]}. ${p1.length?`${p1.length} secteur${p1.length>1?'s':''} relève${p1.length>1?'nt':''} d'une surveillance prioritaire.`:`Aucun secteur ne relève d'une surveillance prioritaire ; ${p2.length} appelle${p2.length>1?'nt':''} une vigilance.`}</p>`;
  $('ctx').innerHTML=`l'ANSD a mesuré une hausse du PIB réel de seulement 0,1 % au T2 2026 par rapport au trimestre précédent (<a href="https://ansd.sn/?Itemid=211&option=com_ansd&view=publications">ANSD</a>), signe d'un net ralentissement de l'activité.`;
 }
 
-/* media */
 function renderMedia(){
- const cur=IR[L],o=D.O[L],ratio=cur/Math.max(o,1),crit=EX.filter(s=>cls(s,L)==='C');
- $('quote').textContent=`Au ${Q[L]}, l'Indice de Risque Narratif du Sénégal est estimé à ${f1(cur)} sur 100 (${lev(cur)[1].toLowerCase()}), contre ${f1(IR[0])} début 2022 : le récit de risque est ${f1(ratio)} fois plus visible que le récit d'opportunité.`;
- $('cite').textContent=`Impact ON × Cabinet GAC (2026), Baromètre du risque narratif — Sénégal, conception O. Ndoye, données ${Q[L]}.`;
- $('facts').innerHTML=[[f1(cur),`IRNP ${Q[L]} (estimé), niveau ${lev(cur)[1].toLowerCase()}`],[sg(cur-IR[0]),'points depuis 2022T1'],[f1(IRN),`estimation provisoire ${NQ}`],[`${crit.length} / ${EX.length}`,'secteurs en zone critique']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
- $('tl').innerHTML=EVT.map(([i,t])=>`<li><span class="q">${i<=L?Q[i]:NQ}</span><span class="v">IRNP ${f1(i<=L?IR[i]:IRN)}${i>L?' (provisoire)':''}</span><br>${esc(t)}</li>`).join('');
+ const crit=EX.filter(s=>cls(s,L)==='C'),[lab]=natureLabel(DATA.narrative.frames||[],DATA.narrative.tone_last30);
+ $('quote').textContent=`Au ${Q[L]}, l'Indice de Risque Narratif du Sénégal, calculé sur la presse internationale, s'établit à ${f1(IR[L])} sur 100 (${lev(IR[L])[1].toLowerCase()}), contre ${f1(IR[0])} début ${Q[0].slice(0,4)}. Sur les 30 derniers jours domine un ${lab.charAt(0).toLowerCase()+lab.slice(1)}.`;
+ $('cite').textContent=`Impact ON × Cabinet GAC (${DATA.generated.slice(0,4)}), Baromètre du risque narratif — Sénégal, conception O. Ndoye, scan GDELT du ${fdate(DATA.generated.replace(/-/g,''))}.`;
+ $('facts').innerHTML=[[f1(IR[L]),`IRNP ${Q[L]}, niveau ${lev(IR[L])[1].toLowerCase()}`],[sg(IR[L]-IR[0]),`points depuis ${Q[0]}`],[f1(IRN),`${NQ} à date`],[`${crit.length} / ${EX.length}`,'secteurs en zone critique']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ $('tl').innerHTML=EVT.map(([i,t,q])=>`<li><span class="q">${q}</span><span class="v">IRNP ${f1(i<=L?IR[i]:IRN)}${i>L?' (à date)':''}</span><br>${esc(t)}</li>`).join('');
 }
 
-/* about */
 function renderAbout(){
- $('sig').textContent=f1(SIG);
- $('srcs').innerHTML=SRC.map(([d,t,u])=>`<tr><td>${esc(d)}</td><td style="text-align:left"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></td></tr>`).join('');
- $('est').innerHTML=EST.map(([k,n,a,b,t,src])=>`<div class="es"><div class="h">${n}<span>2026T2 ${D[k][L-1]} → 2026T3 <b>${a}</b> → 2026T4 ${b}</span></div><p>${esc(t)} ${src.map(x=>`<a href="${esc(SRC[x][2])}" target="_blank" rel="noopener">[${x+1}]</a>`).join(' ')}</p></div>`).join('')+`<div class="es"><div class="h">IRNP (pondération 30/25/20/15/10)<span>2026T2 ${f1(IR[L-1])} → 2026T3 <b>${f1(IR[L])}</b> → 2026T4 ${f1(IRN)}</span></div></div>`;
- $('srcs').innerHTML=SRC.map(([d,t,u],x)=>`<tr><td>[${x+1}] ${esc(d)}</td><td style="text-align:left"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></td></tr>`).join('');
+ $('sig').textContent=`${f1(SIG)} points, avec un coefficient de persistance de ${f2(PHI)}`;
+ const qd=DATA.queries||{},b=DATA.bounds||{};
+ const rows=[['Base (Sénégal et économie)',qd.base],['Concentration sur le risque',qd.risk],['Crédibilité institutionnelle',qd.cred],['Médias des investisseurs',qd.inv],['Réaction de marché',qd.mkt],['Récit d\'opportunité',qd.opp]];
+ $('est').innerHTML=rows.map(([n,q])=>`<div class="es"><div class="h">${esc(n)}</div><p><code>${esc(q)}</code></p></div>`).join('')+`<p class="m sm" style="margin-top:10px">Source : ${esc(DATA.source)}. Dernier scan : ${esc(DATA.generated)}.</p>`;
+ $('srcs').innerHTML=SRC.map(([d,t,u],x)=>`<tr><td>${esc(d)}</td><td style="text-align:left"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></td></tr>`).join('');
 }
-const csv=()=>{const F=fc(S.sc);return 'Trimestre;Statut;T;C;I;E;M;Opportunite;IRNP;IC80_bas;IC80_haut;IC95_bas;IC95_haut\n'+Q.map((q,i)=>[q,i===L?'estime':'observe_proxy',...K.map(k=>D[k][i]),D.O[i],f1(IR[i]),'','','',''].join(';')).join('\n')+'\n'+[NQ,'provisoire',...K.map(k=>NOW[k]),NOW.O,f1(IRN),f1(IRN-1.28*S0),f1(IRN+1.28*S0),f1(IRN-1.96*S0),f1(IRN+1.96*S0)].join(';')+'\n'+F.map(f=>[f.q,'prevision_'+S.sc,'','','','','',f.o,f1(f.v),f1(f.l80),f1(f.u80),f1(f.l95),f1(f.u95)].join(';')).join('\n')};
+const csv=()=>{const F=fc(S.sc);return 'Trimestre;Statut;Articles;Tonalite_GDELT;T;C;I;E;M;Opportunite;IRNP;IC80_bas;IC80_haut;IC95_bas;IC95_haut\n'+DATA.quarters.map(x=>[x.q,x.partial?'en_cours':'clos',x.articles,x.tone,x.T,x.C,x.I,x.E,x.M,x.O,x.IRNP,'','','',''].join(';')).join('\n')+'\n'+F.map(f=>[f.q,'prevision_'+S.sc,'','','','','','','',f1(f.o),f1(f.v),f1(f.l80),f1(f.u80),f1(f.l95),f1(f.u95)].join(';')).join('\n')};
 async function copy(txt,btn){const o=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copié'}catch(e){btn.textContent='Copie refusée'}setTimeout(()=>btn.textContent=o,1600)}
 
-/* wiring */
-function renderAll(){renderIndex();renderSectors();renderImpact();renderMedia();renderAbout()}
-function save(){try{localStorage.setItem('irnp-sn-v3',JSON.stringify(S))}catch(e){}}
-const TABS=['indice','secteurs','impact','medias','offre','apropos'];
-function tab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(t==='indice')drawLine()}
+function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
+function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
+const TABS=['indice','veille','secteurs','impact','medias','offre','apropos'];
+function tab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice')drawLine();if(t==='veille')drawWeeks()}}
 function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.t)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
@@ -561,19 +676,31 @@ $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
 $('b-copy').addEventListener('click',e=>copy(csv(),e.currentTarget));
 $('b-dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='irnp_senegal.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
-const roLine=new ResizeObserver(()=>{if(!$('tab-indice').hidden)drawLine()});roLine.observe($('c-line'));
+$('b-live').addEventListener('click',liveScan);
+$('cb-exp').addEventListener('change',e=>{S.exp=e.target.checked;save();drawLine()});
+const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden)drawLine()});roLine.observe($('c-line'));
+const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()});roWk.observe($('c-wk'));
 
 function start(d){
- let st=d&&d.sc?d:null;if(!st){try{st=JSON.parse(localStorage.getItem('irnp-sn-v3'))}catch(e){}}
- S={sc:'central',q:L,sel:'Banques & assurances'};
- if(st&&SC[st.sc])Object.assign(S,{sc:st.sc,q:Math.min(+st.q||L,L),sel:st.sel||S.sel});
- $('selq').innerHTML=Q.map((q,i)=>`<option value="${i}">${q}${i===L?' (estimé)':''}</option>`).join('');$('selq').value=S.q;
+ let st=d&&d.sc?d:null;if(!st){try{st=JSON.parse(localStorage.getItem('irnp-sn-v4'))}catch(e){}}
+ S={sc:'central',q:L,sel:'Banques & assurances',fk:'Tous'};
+ if(st&&SC[st.sc])Object.assign(S,{sc:st.sc,q:Math.min(st.q??L,L),sel:st.sel||S.sel,fk:st.fk||'Tous',exp:!!st.exp});
+ $('cb-exp').checked=!!S.exp;
+ $('selq').innerHTML=Q.map((q,i)=>`<option value="${i}">${q}</option>`).join('');$('selq').value=S.q;
  renderAll();
  const h=location.hash.slice(1);if(TABS.includes(h))tab(h);
  window.claude?.hot?.snapshot?.(()=>S);
 }
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+async function boot(d){
+ let data=null;
+ try{const r=await fetch('../data/irnp_scan.json?v='+Date.now(),{cache:'no-store'});if(r.ok)data=await r.json()}catch(e){}
+ if(!data||!data.quarters){try{data=JSON.parse($('snap').textContent)}catch(e){}}
+ if(!data||!data.quarters){$('headline').textContent='Données momentanément indisponibles';return}
+ init(data);start(d);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }
 </script>
+
 </body>
 </html>

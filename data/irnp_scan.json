@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T20:40Z",
+ "generated": "2026-12-18T20:41Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -47,7 +47,9 @@
    ],
    "Politique et institutions": [
     "sonko",
-    "faye",
+    "diomaye",
+    "président faye",
+    "president faye",
     "assemblée",
     "assembly",
     "dissolution",
@@ -105,28 +107,28 @@
  },
  "bounds": {
   "C": {
-   "p10": 0.22502059547963793,
-   "p90": 0.34357632700990737
+   "mean": 0.27652815082507326,
+   "sd": 0.052991445871429774
   },
   "I": {
-   "p10": 0.1849386642111385,
-   "p90": 0.3489920183611948
+   "mean": 0.2668425584741269,
+   "sd": 0.08815634229652339
   },
   "E": {
-   "p10": 0.12464335446427705,
-   "p90": 2.4850723415877045
+   "mean": 0.8780277695649115,
+   "sd": 0.9637433689628387
   },
   "M": {
-   "p10": 0.13987089176110687,
-   "p90": 0.21139077205972676
+   "mean": 0.17383726294547713,
+   "sd": 0.03382665895476455
   },
   "O": {
-   "p10": 0.1923354475851931,
-   "p90": 0.2936856189298673
+   "mean": 0.2452658079649245,
+   "sd": 0.05282645853361235
   },
   "T": {
-   "p10": -0.5144968060536371,
-   "p90": 0.2829798376364164
+   "mean": -0.09824309067207673,
+   "sd": 0.431323809588095
   }
  },
  "quarters": [
@@ -135,693 +137,630 @@
    "partial": false,
    "articles": 7942,
    "tone": -0.13,
-   "C": 3.6,
-   "I": 17.7,
-   "E": 32.5,
-   "M": 69.2,
-   "O": 12.8,
-   "T": 75.0,
-   "IRNP": 38.7
+   "C": 32.7,
+   "I": 38.7,
+   "E": 48.6,
+   "M": 58.4,
+   "O": 36.0,
+   "T": 58.0,
+   "IRNP": 46.4
   },
   {
    "q": "2022T2",
    "partial": false,
    "articles": 11225,
    "tone": -0.54,
-   "C": 25.6,
-   "I": 0.0,
-   "E": 31.0,
-   "M": 11.9,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 42.2
+   "C": 42.0,
+   "I": 27.1,
+   "E": 47.9,
+   "M": 35.7,
+   "O": 30.9,
+   "T": 72.1,
+   "IRNP": 48.3
   },
   {
    "q": "2022T3",
    "partial": false,
    "articles": 6352,
    "tone": -0.0,
-   "C": 15.3,
-   "I": 13.9,
-   "E": 23.5,
-   "M": 14.7,
-   "O": 32.3,
-   "T": 61.9,
-   "IRNP": 30.2
+   "C": 37.6,
+   "I": 37.4,
+   "E": 44.5,
+   "M": 36.8,
+   "O": 43.0,
+   "T": 53.5,
+   "IRNP": 43.3
   },
   {
    "q": "2022T4",
    "partial": false,
    "articles": 9730,
    "tone": 0.5,
-   "C": 31.9,
-   "I": 3.5,
-   "E": 49.2,
-   "M": 21.8,
-   "O": 70.6,
-   "T": 11.8,
-   "IRNP": 21.8
+   "C": 44.6,
+   "I": 33.8,
+   "E": 56.3,
+   "M": 39.6,
+   "O": 56.8,
+   "T": 36.1,
+   "IRNP": 41.1
   },
   {
    "q": "2023T1",
    "partial": false,
    "articles": 11726,
    "tone": -0.89,
-   "C": 100.0,
-   "I": 50.5,
-   "E": 39.9,
-   "M": 100.0,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 81.1
+   "C": 91.0,
+   "I": 50.2,
+   "E": 52.0,
+   "M": 77.6,
+   "O": 25.3,
+   "T": 84.5,
+   "IRNP": 73.7
   },
   {
    "q": "2023T2",
    "partial": false,
    "articles": 5079,
    "tone": -0.02,
-   "C": 52.1,
-   "I": 40.8,
-   "E": 100.0,
-   "M": 54.2,
-   "O": 24.9,
-   "T": 63.1,
-   "IRNP": 60.5
+   "C": 53.1,
+   "I": 46.8,
+   "E": 83.1,
+   "M": 52.5,
+   "O": 40.3,
+   "T": 53.9,
+   "IRNP": 56.5
   },
   {
    "q": "2023T3",
    "partial": false,
    "articles": 5187,
    "tone": 0.33,
-   "C": 30.1,
-   "I": 28.2,
-   "E": 100.0,
-   "M": 34.7,
-   "O": 90.9,
-   "T": 28.5,
-   "IRNP": 40.2
+   "C": 43.9,
+   "I": 42.4,
+   "E": 83.3,
+   "M": 44.7,
+   "O": 64.1,
+   "T": 41.9,
+   "IRNP": 49.0
   },
   {
    "q": "2023T4",
    "partial": false,
    "articles": 4342,
    "tone": 0.59,
-   "C": 26.3,
-   "I": 23.6,
-   "E": 85.6,
-   "M": 2.4,
-   "O": 89.8,
-   "T": 2.8,
-   "IRNP": 25.2
+   "C": 42.3,
+   "I": 40.8,
+   "E": 73.0,
+   "M": 31.9,
+   "O": 63.7,
+   "T": 33.0,
+   "IRNP": 42.8
   },
   {
    "q": "2024T1",
    "partial": false,
    "articles": 3924,
    "tone": -0.05,
-   "C": 4.2,
-   "I": 100.0,
-   "E": 63.7,
-   "M": 34.8,
-   "O": 22.1,
-   "T": 66.6,
-   "IRNP": 54.1
+   "C": 33.0,
+   "I": 94.5,
+   "E": 62.9,
+   "M": 44.8,
+   "O": 39.3,
+   "T": 55.1,
+   "IRNP": 57.6
   },
   {
    "q": "2024T2",
    "partial": false,
    "articles": 3649,
    "tone": 0.29,
-   "C": 11.5,
-   "I": 88.7,
-   "E": 14.7,
-   "M": 21.5,
-   "O": 62.0,
-   "T": 32.4,
-   "IRNP": 34.7
+   "C": 36.0,
+   "I": 63.5,
+   "E": 40.4,
+   "M": 39.5,
+   "O": 53.7,
+   "T": 43.3,
+   "IRNP": 44.7
   },
   {
    "q": "2024T3",
    "partial": false,
    "articles": 4902,
    "tone": 1.11,
-   "C": 41.4,
-   "I": 11.6,
-   "E": 5.8,
-   "M": 0.0,
-   "O": 100.0,
-   "T": 0.0,
-   "IRNP": 13.5
+   "C": 48.6,
+   "I": 36.6,
+   "E": 36.3,
+   "M": 27.5,
+   "O": 90.3,
+   "T": 14.7,
+   "IRNP": 32.1
   },
   {
    "q": "2024T4",
    "partial": false,
    "articles": 3966,
    "tone": 0.02,
-   "C": 52.1,
-   "I": 54.3,
-   "E": 17.2,
-   "M": 41.9,
-   "O": 47.9,
-   "T": 59.9,
-   "IRNP": 48.6
+   "C": 53.1,
+   "I": 51.5,
+   "E": 41.6,
+   "M": 47.6,
+   "O": 48.6,
+   "T": 52.8,
+   "IRNP": 50.4
   },
   {
    "q": "2025T1",
    "partial": false,
    "articles": 3198,
    "tone": 0.33,
-   "C": 62.0,
-   "I": 66.0,
-   "E": 13.2,
-   "M": 65.9,
-   "O": 73.7,
-   "T": 28.8,
-   "IRNP": 45.9
+   "C": 57.2,
+   "I": 55.6,
+   "E": 39.7,
+   "M": 57.1,
+   "O": 57.9,
+   "T": 42.0,
+   "IRNP": 49.7
   },
   {
    "q": "2025T2",
    "partial": false,
    "articles": 2989,
    "tone": 0.47,
-   "C": 23.0,
-   "I": 62.9,
-   "E": 14.2,
-   "M": 50.4,
-   "O": 73.4,
-   "T": 14.4,
-   "IRNP": 29.8
+   "C": 40.9,
+   "I": 54.5,
+   "E": 40.2,
+   "M": 50.9,
+   "O": 57.8,
+   "T": 37.0,
+   "IRNP": 43.3
   },
   {
    "q": "2025T3",
    "partial": false,
    "articles": 4601,
    "tone": -0.07,
-   "C": 21.2,
-   "I": 41.6,
-   "E": 17.0,
-   "M": 22.8,
-   "O": 71.3,
-   "T": 68.2,
-   "IRNP": 38.9
+   "C": 40.1,
+   "I": 47.1,
+   "E": 41.5,
+   "M": 40.0,
+   "O": 57.0,
+   "T": 55.7,
+   "IRNP": 46.4
   },
   {
    "q": "2025T4",
    "partial": false,
    "articles": 4736,
    "tone": 0.12,
-   "C": 52.8,
-   "I": 95.1,
-   "E": 19.2,
-   "M": 63.5,
-   "O": 82.2,
-   "T": 49.2,
-   "IRNP": 56.2
+   "C": 53.4,
+   "I": 65.7,
+   "E": 42.5,
+   "M": 56.2,
+   "O": 60.9,
+   "T": 49.1,
+   "IRNP": 53.2
   },
   {
    "q": "2026T1",
    "partial": false,
    "articles": 3378,
    "tone": 0.06,
-   "C": 100.0,
-   "I": 87.6,
-   "E": 11.1,
-   "M": 100.0,
-   "O": 42.5,
-   "T": 55.5,
-   "IRNP": 70.8
+   "C": 74.3,
+   "I": 63.1,
+   "E": 38.8,
+   "M": 85.2,
+   "O": 46.7,
+   "T": 51.3,
+   "IRNP": 60.9
   },
   {
    "q": "2026T2",
    "partial": false,
    "articles": 4804,
    "tone": -0.22,
-   "C": 86.8,
-   "I": 51.3,
-   "E": 16.0,
-   "M": 83.1,
-   "O": 25.0,
-   "T": 83.6,
-   "IRNP": 67.8
+   "C": 67.7,
+   "I": 50.5,
+   "E": 41.0,
+   "M": 63.9,
+   "O": 40.4,
+   "T": 61.0,
+   "IRNP": 57.9
   },
   {
    "q": "2026T3",
    "partial": false,
    "articles": 3739,
    "tone": -0.03,
-   "C": 65.3,
+   "C": 58.6,
    "I": 50.0,
-   "E": 5.8,
-   "M": 73.7,
-   "O": 17.1,
-   "T": 64.9,
-   "IRNP": 54.0
+   "E": 36.3,
+   "M": 60.2,
+   "O": 37.5,
+   "T": 54.6,
+   "IRNP": 52.5
   },
   {
    "q": "2026T4",
    "partial": true,
    "articles": 887,
    "tone": -0.33,
-   "C": 100.0,
-   "I": 25.9,
-   "E": 5.8,
-   "M": 74.2,
-   "O": 0.0,
-   "T": 95.1,
-   "IRNP": 67.0
+   "C": 76.1,
+   "I": 41.6,
+   "E": 36.3,
+   "M": 60.4,
+   "O": 23.3,
+   "T": 65.0,
+   "IRNP": 58.3
   }
  ],
  "weeks": [
   {
    "week": "2026-06-01",
    "articles": 400,
-   "C": 100.0,
-   "I": 12.5,
-   "E": 37.3,
-   "M": 40.9,
-   "O": 29.9,
-   "T": 9.5,
-   "IRNP": 40.0
+   "C": 81.4,
+   "I": 36.9,
+   "E": 50.8,
+   "M": 47.2,
+   "O": 42.1,
+   "T": 35.4,
+   "IRNP": 50.7
   },
   {
    "week": "2026-06-08",
    "articles": 482,
-   "C": 100.0,
-   "I": 73.6,
-   "E": 5.8,
-   "M": 100.0,
-   "O": 0.0,
-   "T": 57.1,
-   "IRNP": 67.7
+   "C": 89.2,
+   "I": 58.3,
+   "E": 36.3,
+   "M": 92.5,
+   "O": 22.8,
+   "T": 51.8,
+   "IRNP": 64.2
   },
   {
    "week": "2026-06-15",
    "articles": 437,
-   "C": 100.0,
-   "I": 44.8,
-   "E": 5.8,
-   "M": 81.4,
-   "O": 22.6,
-   "T": 69.5,
-   "IRNP": 63.8
+   "C": 76.0,
+   "I": 48.2,
+   "E": 36.3,
+   "M": 63.2,
+   "O": 39.5,
+   "T": 56.2,
+   "IRNP": 57.3
   },
   {
    "week": "2026-06-22",
    "articles": 346,
-   "C": 100.0,
-   "I": 39.6,
-   "E": 5.8,
+   "C": 75.6,
+   "I": 46.4,
+   "E": 36.3,
    "M": 100.0,
-   "O": 97.7,
-   "T": 13.4,
-   "IRNP": 47.8
+   "O": 66.5,
+   "T": 36.7,
+   "IRNP": 54.6
   },
   {
    "week": "2026-06-29",
    "articles": 126,
-   "C": 72.4,
-   "I": 0.0,
-   "E": 5.8,
-   "M": 66.6,
-   "O": 71.2,
-   "T": 32.5,
-   "IRNP": 35.4
+   "C": 61.6,
+   "I": 24.9,
+   "E": 36.3,
+   "M": 57.4,
+   "O": 57.0,
+   "T": 43.3,
+   "IRNP": 44.6
   },
   {
    "week": "2026-07-06",
    "articles": 425,
-   "C": 0.0,
-   "I": 15.0,
-   "E": 5.8,
+   "C": 25.0,
+   "I": 37.8,
+   "E": 36.3,
    "M": 100.0,
-   "O": 0.0,
-   "T": 52.9,
-   "IRNP": 29.7
+   "O": 25.1,
+   "T": 50.4,
+   "IRNP": 44.4
   },
   {
    "week": "2026-07-13",
    "articles": 411,
-   "C": 68.3,
-   "I": 56.3,
-   "E": 5.8,
-   "M": 27.7,
-   "O": 29.1,
-   "T": 29.1,
-   "IRNP": 40.7
+   "C": 59.9,
+   "I": 52.2,
+   "E": 36.3,
+   "M": 42.0,
+   "O": 41.8,
+   "T": 42.1,
+   "IRNP": 47.7
   },
   {
    "week": "2026-07-20",
    "articles": 334,
-   "C": 52.1,
-   "I": 76.0,
-   "E": 5.8,
-   "M": 0.0,
-   "O": 16.5,
-   "T": 23.8,
-   "IRNP": 36.2
+   "C": 53.1,
+   "I": 59.1,
+   "E": 36.3,
+   "M": 30.0,
+   "O": 37.3,
+   "T": 40.3,
+   "IRNP": 45.6
   },
   {
    "week": "2026-07-27",
    "articles": 399,
-   "C": 67.9,
-   "I": 89.7,
-   "E": 5.8,
-   "M": 35.8,
-   "O": 32.3,
-   "T": 73.6,
-   "IRNP": 61.4
+   "C": 59.7,
+   "I": 63.9,
+   "E": 36.3,
+   "M": 45.2,
+   "O": 43.0,
+   "T": 57.6,
+   "IRNP": 55.0
   },
   {
    "week": "2026-08-03",
    "articles": 296,
-   "C": 26.9,
-   "I": 51.6,
-   "E": 5.8,
-   "M": 100.0,
-   "O": 74.2,
-   "T": 5.5,
-   "IRNP": 29.6
+   "C": 42.5,
+   "I": 50.6,
+   "E": 36.3,
+   "M": 95.8,
+   "O": 58.1,
+   "T": 33.9,
+   "IRNP": 45.9
   },
   {
    "week": "2026-08-10",
    "articles": 258,
-   "C": 36.0,
-   "I": 65.4,
-   "E": 5.8,
-   "M": 66.0,
-   "O": 100.0,
-   "T": 5.0,
-   "IRNP": 31.1
+   "C": 46.3,
+   "I": 55.4,
+   "E": 36.3,
+   "M": 57.1,
+   "O": 68.4,
+   "T": 33.8,
+   "IRNP": 43.9
   },
   {
    "week": "2026-08-17",
    "articles": 328,
-   "C": 88.6,
-   "I": 100.0,
-   "E": 5.8,
-   "M": 37.7,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 76.8
+   "C": 68.4,
+   "I": 84.0,
+   "E": 36.3,
+   "M": 45.9,
+   "O": 19.3,
+   "T": 85.2,
+   "IRNP": 69.5
   },
   {
    "week": "2026-08-24",
    "articles": 231,
-   "C": 27.6,
-   "I": 42.3,
-   "E": 5.8,
-   "M": 100.0,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 56.2
+   "C": 42.8,
+   "I": 47.3,
+   "E": 36.3,
+   "M": 74.7,
+   "O": 24.6,
+   "T": 68.0,
+   "IRNP": 53.5
   },
   {
    "week": "2026-08-31",
    "articles": 358,
    "C": 100.0,
-   "I": 9.7,
-   "E": 5.8,
-   "M": 56.6,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 63.5
+   "I": 36.0,
+   "E": 36.3,
+   "M": 53.4,
+   "O": 13.7,
+   "T": 91.5,
+   "IRNP": 70.4
   },
   {
    "week": "2026-09-07",
    "articles": 268,
-   "C": 100.0,
-   "I": 3.5,
-   "E": 5.8,
-   "M": 100.0,
-   "O": 40.8,
-   "T": 76.6,
-   "IRNP": 59.5
+   "C": 81.6,
+   "I": 33.8,
+   "E": 36.3,
+   "M": 73.8,
+   "O": 46.0,
+   "T": 58.6,
+   "IRNP": 57.6
   },
   {
    "week": "2026-09-14",
    "articles": 40,
-   "C": 77.5,
-   "I": 66.1,
-   "E": 5.8,
-   "M": 0.0,
-   "O": 0.0,
-   "T": 75.0,
-   "IRNP": 56.0
+   "C": 63.7,
+   "I": 55.6,
+   "E": 36.3,
+   "M": 6.2,
+   "O": 15.9,
+   "T": 58.1,
+   "IRNP": 50.5
   },
   {
    "week": "2026-09-21",
    "articles": 257,
-   "C": 52.5,
-   "I": 0.0,
-   "E": 5.8,
-   "M": 1.5,
-   "O": 45.5,
-   "T": 22.3,
-   "IRNP": 20.8
+   "C": 53.2,
+   "I": 29.8,
+   "E": 36.3,
+   "M": 31.6,
+   "O": 47.8,
+   "T": 39.8,
+   "IRNP": 39.8
   },
   {
    "week": "2026-09-28",
    "articles": 153,
-   "C": 0.0,
-   "I": 37.7,
-   "E": 5.8,
-   "M": 0.0,
-   "O": 85.2,
-   "T": 0.0,
-   "IRNP": 8.4
+   "C": 30.9,
+   "I": 45.7,
+   "E": 36.3,
+   "M": 30.9,
+   "O": 62.0,
+   "T": 26.9,
+   "IRNP": 33.5
   },
   {
    "week": "2026-10-12",
    "articles": 135,
    "C": 100.0,
-   "I": 60.7,
-   "E": 5.8,
-   "M": 100.0,
-   "O": 0.0,
-   "T": 75.5,
-   "IRNP": 70.7
+   "I": 53.8,
+   "E": 36.3,
+   "M": 81.3,
+   "O": 16.1,
+   "T": 58.2,
+   "IRNP": 66.8
   },
   {
    "week": "2026-10-19",
    "articles": 384,
-   "C": 100.0,
-   "I": 23.9,
-   "E": 5.8,
-   "M": 98.2,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 70.5
+   "C": 78.6,
+   "I": 40.9,
+   "E": 36.3,
+   "M": 69.9,
+   "O": 15.1,
+   "T": 69.7,
+   "IRNP": 61.2
   },
   {
    "week": "2026-11-02",
    "articles": 45,
-   "C": 100.0,
-   "I": 49.9,
-   "E": 5.8,
-   "M": 52.4,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 71.1
+   "C": 97.5,
+   "I": 50.0,
+   "E": 36.3,
+   "M": 51.7,
+   "O": 18.2,
+   "T": 89.4,
+   "IRNP": 71.8
   },
   {
    "week": "2026-11-09",
    "articles": 22,
-   "C": 72.9,
-   "I": 0.0,
-   "E": 5.8,
-   "M": 0.0,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 49.1
+   "C": 61.8,
+   "I": 27.8,
+   "E": 36.3,
+   "M": 13.2,
+   "O": 6.2,
+   "T": 88.8,
+   "IRNP": 54.4
   },
   {
    "week": "2026-11-16",
    "articles": 26,
-   "C": 100.0,
-   "I": 0.0,
-   "E": 5.8,
+   "C": 80.6,
+   "I": 17.7,
+   "E": 36.3,
    "M": 100.0,
-   "O": 0.0,
-   "T": 21.5,
-   "IRNP": 42.3
+   "O": 24.0,
+   "T": 39.5,
+   "IRNP": 51.0
   },
   {
    "week": "2026-11-23",
    "articles": 151,
-   "C": 81.6,
-   "I": 16.7,
-   "E": 5.8,
-   "M": 0.0,
-   "O": 0.0,
-   "T": 100.0,
-   "IRNP": 54.6
+   "C": 65.5,
+   "I": 38.4,
+   "E": 36.3,
+   "M": 28.7,
+   "O": 14.2,
+   "T": 79.6,
+   "IRNP": 56.2
   },
   {
    "week": "2026-11-30",
    "articles": 41,
-   "C": 100.0,
-   "I": 3.1,
-   "E": 5.8,
+   "C": 82.2,
+   "I": 33.6,
+   "E": 36.3,
    "M": 100.0,
-   "O": 50.7,
-   "T": 100.0,
-   "IRNP": 66.5
+   "O": 49.6,
+   "T": 72.8,
+   "IRNP": 64.6
   },
   {
    "week": "2026-12-07",
    "articles": 12,
-   "C": 0.0,
-   "I": 1.1,
-   "E": 5.8,
-   "M": 40.0,
-   "O": 55.5,
-   "T": 0.0,
-   "IRNP": 5.1
+   "C": 18.9,
+   "I": 33.0,
+   "E": 36.3,
+   "M": 46.8,
+   "O": 51.3,
+   "T": 29.7,
+   "IRNP": 30.4
   }
  ],
  "narrative": {
   "frames": [
    {
     "name": "Dette et restructuration",
-    "last30": 4,
+    "last30": 2,
     "prev30": 6,
     "tone": null,
-    "share": 4.3,
-    "share_prev": 5.9
+    "share": 3.9,
+    "share_prev": 11.1
    },
    {
     "name": "FMI et bailleurs",
     "last30": 2,
     "prev30": 1,
     "tone": null,
-    "share": 2.2,
-    "share_prev": 1.0
+    "share": 3.9,
+    "share_prev": 1.9
    },
    {
     "name": "Notation et marchés",
-    "last30": 1,
-    "prev30": 4,
+    "last30": 0,
+    "prev30": 1,
     "tone": null,
-    "share": 1.1,
-    "share_prev": 4.0
+    "share": 0.0,
+    "share_prev": 1.9
    },
    {
     "name": "Politique et institutions",
-    "last30": 42,
-    "prev30": 37,
+    "last30": 35,
+    "prev30": 31,
     "tone": null,
-    "share": 45.7,
-    "share_prev": 36.6
+    "share": 68.6,
+    "share_prev": 57.4
    },
    {
     "name": "Budget et fiscalité",
-    "last30": 8,
-    "prev30": 12,
+    "last30": 5,
+    "prev30": 6,
     "tone": null,
-    "share": 8.7,
-    "share_prev": 11.9
+    "share": 9.8,
+    "share_prev": 11.1
    },
    {
     "name": "Hydrocarbures et énergie",
-    "last30": 3,
-    "prev30": 5,
+    "last30": 1,
+    "prev30": 1,
     "tone": null,
-    "share": 3.3,
-    "share_prev": 5.0
+    "share": 2.0,
+    "share_prev": 1.9
    },
    {
     "name": "Investissement et croissance",
-    "last30": 7,
-    "prev30": 22,
+    "last30": 3,
+    "prev30": 3,
     "tone": null,
-    "share": 7.6,
-    "share_prev": 21.8
+    "share": 5.9,
+    "share_prev": 5.6
    },
    {
     "name": "Social et emploi",
-    "last30": 25,
-    "prev30": 14,
+    "last30": 3,
+    "prev30": 5,
     "tone": null,
-    "share": 27.2,
-    "share_prev": 13.9
+    "share": 5.9,
+    "share_prev": 9.3
    }
   ],
   "tone_last30": 0.21,
   "tone_prev30": -0.1,
   "volume_last30": 239,
-  "titles_last30": 237,
-  "titles_prev30": 250
+  "titles_last30": 76,
+  "titles_prev30": 75
  },
  "articles": [
-  {
-   "title": "Code minier : les députés réagissent positivement au nouvel avant - projet présenté à Saly",
-   "url": "https://www.leral.net/Code-minier-les-deputes-reagissent-positivement-au-nouvel-avant-projet-presente-a-Saly_a413470.html",
-   "domain": "leral.net",
-   "date": "20261216T211500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Diourbel : l  État annonce 1 , 7 milliard de FCfa pour achever la réhabilitation de lhôtel Baobab",
-   "url": "https://www.leral.net/Diourbel-l-Etat-annonce-17-milliard-de-FCfa-pour-achever-la-rehabilitation-de-l-hotel-Baobab_a413453.html",
-   "domain": "leral.net",
-   "date": "20261216T211500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Polska w G20 . Prestiż zamiast realnego wpływu",
-   "url": "https://krytykapolityczna.pl/kraj/polskie-g20-w-polu/",
-   "domain": "krytykapolityczna.pl",
-   "date": "20261216T073000Z",
-   "lang": "Polish"
-  },
-  {
-   "title": "Create seats in Parliament for diaspora Ghanaians – DREC – Ghanamma . com",
-   "url": "https://www.ghanamma.com/2026/12/16/create-seats-in-parliament-for-diaspora-ghanaians-drec-41/",
-   "domain": "ghanamma.com",
-   "date": "20261216T073000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Create seats in Parliament for diaspora Ghanaians – DREC – Ghanamma . com",
-   "url": "https://www.ghanamma.com/2026/12/16/create-seats-in-parliament-for-diaspora-ghanaians-drec-33/",
-   "domain": "ghanamma.com",
-   "date": "20261216T053000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Autoridades cabo - verdianas e angolanas confiantes no sucesso da retoma dos voos da TAAG entre Luanda e Praia – A Nao – Jornal Independente",
-   "url": "https://www.anacao.cv/noticia/2026/12/16/autoridades-cabo-verdianas-e-angolanas-confiantes-no-sucesso-da-retoma-dos-voos-da-taag-entre-luanda-e-praia/",
-   "domain": "anacao.cv",
-   "date": "20261216T053000Z",
-   "lang": "Portuguese"
-  },
-  {
-   "title": "Cazaquistão aprova estratégia nacional para armazenar e economizar 10 bilhões de metros cúbicos de água até 2030",
-   "url": "https://www.brasil247.com/tv-brics/cazaquistao-aprova-estrategia-nacional-para-armazenar-e-economizar-10-bilhoes-de-metros-cubicos-de-agua-ate-2030/",
-   "domain": "brasil247.com",
-   "date": "20261215T043000Z",
-   "lang": "Portuguese"
-  },
   {
    "title": "Sénégal : Nouveau Code général des impôts - Elargir subtilement lassiette",
    "url": "https://fr.allafrica.com/stories/202612140641.html",
    "domain": "fr.allafrica.com",
    "date": "20261214T174500Z",
    "lang": "French"
-  },
-  {
-   "title": "Marocco , imprese sarde alla ricerca di opportunità tra infrastrutture e industria",
-   "url": "https://www.ilsole24ore.com/art/marocco-imprese-sarde-ricerca-opportunita-infrastrutture-e-industria-AJgGcVlC",
-   "domain": "ilsole24ore.com",
-   "date": "20261214T174500Z",
-   "lang": "Italian"
-  },
-  {
-   "title": "同舟共济 破浪前行 _ 今日关注 _ 天津政务网",
-   "url": "https://www.tj.gov.cn/sy/jrgz/202612/t20261212_7686480.html",
-   "domain": "tj.gov.cn",
-   "date": "20261212T013000Z",
-   "lang": "Chinese"
   },
   {
    "title": "Sénégal : Le FMI conditionne son prêt de 2 , 2 milliards de dollars à ladoption du budget 2027",
@@ -845,20 +784,6 @@
    "lang": "French"
   },
   {
-   "title": "Somalia : Khaled Bin Mohamed Bin Zayed Opens 2026 United Nations Water Conference in Abu Dhabi",
-   "url": "https://allafrica.com/stories/202612090113.html",
-   "domain": "allafrica.com",
-   "date": "20261209T063000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Un quart de la planète privée deau potable : à Abou Dabi , lONU appelle à laction",
-   "url": "https://www.lenouvelliste.com/article/274705/un-quart-de-la-planete-privee-deau-potable-a-abou-dabi-lonu-appelle-a-laction",
-   "domain": "lenouvelliste.com",
-   "date": "20261209T063000Z",
-   "lang": "French"
-  },
-  {
    "title": "Senegal meter maker eyes West African growth - Shafaqna English | International Shia News & Fatwas",
    "url": "https://en.shafaqna.com/498208/senegal-meter-maker-eyes-west-african-growth/",
    "domain": "en.shafaqna.com",
@@ -873,13 +798,6 @@
    "lang": "French"
   },
   {
-   "title": "Merck Foundation marks decade of impact , brings together 11 First Ladies",
-   "url": "https://ghanaiantimes.com.gh/merck-foundation-marks-decade-of-impact-brings-together-11-first-ladies/",
-   "domain": "ghanaiantimes.com.gh",
-   "date": "20261208T171500Z",
-   "lang": "English"
-  },
-  {
    "title": "Lutte sénégalaise : la fédération suspend les face - à - face après les incidents entre Siteu et Sa Thiès",
    "url": "https://xalimasn.com/2026/12/08/lutte-senegalaise-la-federation-suspend-les-face-a-face-apres-les-incidents-entre-siteu-et-sa-thies/",
    "domain": "xalimasn.com",
@@ -887,60 +805,11 @@
    "lang": "French"
   },
   {
-   "title": "Quei fondi Pnrr finiti agli islamici . Schlein e compagni cercano voti",
-   "url": "https://www.ilgiornale.it/news/politica-internazionale/quei-fondi-pnrr-finiti-agli-islamici-schlein-e-compagni-cercano-voti/",
-   "domain": "ilgiornale.it",
-   "date": "20261207T114500Z",
-   "lang": "Italian"
-  },
-  {
-   "title": "Water security emerges as Africa next economic challenge",
-   "url": "https://weekendpost.co.bw/water-security-emerges-as-africas-next-economic-challenge/",
-   "domain": "weekendpost.co.bw",
-   "date": "20261207T114500Z",
-   "lang": "English"
-  },
-  {
-   "title": "AXIAN targets triple mobile money capacity with Huawei",
-   "url": "https://www.nyasatimes.com/axian-targets-triple-mobile-money-capacity-with-huawei/",
-   "domain": "nyasatimes.com",
-   "date": "20261206T160000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Banaras - Made Locomotives Reach 11 Countries - TeluguPeople . com News",
-   "url": "https://www.telugupeople.com/news/news.asp?newsId=109761",
-   "domain": "telugupeople.com",
-   "date": "20261204T110000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Why African Rice Struggles to Compete with Imports : A Value Chain Perspective",
-   "url": "https://www.downtoearth.org.in/africa/is-africas-homegrown-rice-less-competitive-than-whats-imported",
-   "domain": "downtoearth.org.in",
-   "date": "20261204T110000Z",
-   "lang": "English"
-  },
-  {
    "title": "Bruised hearts and resignation as residents of Senegalese town await survivors of deadly shipwreck – Winnipeg Free Press",
    "url": "https://www.winnipegfreepress.com/world/2026/12/04/bruised-hearts-and-resignation-as-residents-of-senegalese-town-await-survivors-of-deadly-shipwreck",
    "domain": "winnipegfreepress.com",
    "date": "20261204T063000Z",
    "lang": "English"
-  },
-  {
-   "title": "المغرب يتصدر دول إفريقيا في الشعور بالأمان عند كشف ممارسات الفساد",
-   "url": "https://www.hespress.com/%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D9%8A%D8%AA%D8%B5%D8%AF%D8%B1-%D8%AF%D9%88%D9%84-%D8%A5%D9%81%D8%B1%D9%8A%D9%82%D9%8A%D8%A7-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B9%D9%88%D8%B1-%D8%A8%D8%A7%D9%84-1849995.html",
-   "domain": "hespress.com",
-   "date": "20261204T043000Z",
-   "lang": "Arabic"
-  },
-  {
-   "title": "24hod . sk - Zo zahraničia",
-   "url": "https://www.24hod.sk/2026-12-04/3/zo-zahranicia/",
-   "domain": "24hod.sk",
-   "date": "20261204T033000Z",
-   "lang": "Slovak"
   },
   {
    "title": "Hydrocarbures : le groupe Energean affiche ses ambitions dinvestissement au Sénégal",
@@ -964,52 +833,10 @@
    "lang": "French"
   },
   {
-   "title": "Émigration Irrégulière : Le PDS Demande Une Loi Sanctionnant Lincitation Au Départ Et Les Réseaux De Passeurs",
-   "url": "https://www.rewmi.com/emigration-irreguliere-le-pds-demande-une-loi-sanctionnant-lincitation-au-depart-et-les-reseaux-de-passeurs/",
-   "domain": "rewmi.com",
-   "date": "20261203T213000Z",
-   "lang": "French"
-  },
-  {
    "title": "Traitement de la dette sénégalaise : La Chine et la France prennent les choses en main",
    "url": "https://www.senenews.com/actualites/economie/traitement-de-la-dette-senegalaise-la-chine-et-la-france-prennent-les-choses-en-main_608450.html",
    "domain": "senenews.com",
    "date": "20261203T023000Z",
-   "lang": "French"
-  },
-  {
-   "title": "ABDULLA BALALAA | Fostering water resilience for Africa next generation",
-   "url": "https://www.businessday.co.za/opinion/2026-12-02-abdulla-balalaa-fostering-water-resilience-for-africas-next-generation/",
-   "domain": "businessday.co.za",
-   "date": "20261202T053000Z",
-   "lang": "English"
-  },
-  {
-   "title": "MESSAGE H . E . Salem Mohamed Al Zaabi The Ambassador of the United Arab Emirates Islamabad - Pakistan",
-   "url": "https://pakobserver.net/message-h-e-salem-mohamed-al-zaabi-the-ambassador-of-the-united-arab-emirates-islamabad-pakistan/",
-   "domain": "pakobserver.net",
-   "date": "20261202T043000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Dialogue , inclusion et cohésion sociale : de nouvelles infrastructures aménagées et équipées pour l  épanouissement des jeunes à Niamey",
-   "url": "https://www.actuniger.com/societe/dialogue-inclusion-et-cohesion-sociale-de-nouvelles-infrastructures-amenagees-et-equipees-pour-lepanouissement-des-jeunes-a-niamey.html",
-   "domain": "actuniger.com",
-   "date": "20261202T033000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Mermoz / Sacré - Cœur : TECNO pose la première pierre dun troisième terrain de mini - foot dans le cadre de son engagement social",
-   "url": "https://www.dakaractu.com/Mermoz-Sacre-Coeur-TECNO-pose-la-premiere-pierre-d-un-troisieme-terrain-de-mini-foot-dans-le-cadre-de-son-engagement_a278765.html",
-   "domain": "dakaractu.com",
-   "date": "20261202T030000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Après lhécatombe , Bargny gronde : Des manifestants pour réclamer le retour des rescapés qui est attendu ce mercredi",
-   "url": "https://www.dakaractu.com/Apres-l-hecatombe-Bargny-gronde-Des-manifestants-pour-reclamer-le-retour-des-rescapes-qui-est-attendu-ce-mercredi_a278767.html",
-   "domain": "dakaractu.com",
-   "date": "20261202T030000Z",
    "lang": "French"
   },
   {
@@ -1018,20 +845,6 @@
    "domain": "senego.com",
    "date": "20261202T023000Z",
    "lang": "French"
-  },
-  {
-   "title": "السفارة الإماراتية في عمان تحتفل بعيد الاتحاد الـ55",
-   "url": "https://alanbatnews.net/article/487290",
-   "domain": "alanbatnews.net",
-   "date": "20261202T023000Z",
-   "lang": "Arabic"
-  },
-  {
-   "title": "السفارة الإماراتية في عمان تحتفل بعيد الاتحاد الـ55",
-   "url": "https://maqar.com/archives/779082",
-   "domain": "maqar.com",
-   "date": "20261202T003000Z",
-   "lang": "Arabic"
   },
   {
    "title": "Diomaye Faye nexclut pas de dissoudre lAssemblée , malgré sa rupture avec Sonko",
@@ -1048,20 +861,6 @@
    "lang": "French"
   },
   {
-   "title": " « Nous navons aucune intimité » : le combat pour des toilettes dignes à Bargny et Rufisque",
-   "url": "https://www.senenews.com/actualites/nous-navons-aucune-intimite-quand-aller-aux-toilettes-devient-un-defi-a-bargny-et-rufisque_608254.html",
-   "domain": "senenews.com",
-   "date": "20261201T113000Z",
-   "lang": "French"
-  },
-  {
-   "title": "وفد من وزارة الطاقة يشارك في مؤتمر الحوض الساحلي لدول غرب إفريقيا",
-   "url": "https://www.alakhbar.info/6b0ea67d43e3f40001c902b8/",
-   "domain": "alakhbar.info",
-   "date": "20261201T113000Z",
-   "lang": "Arabic"
-  },
-  {
    "title": "Décret sur la LFR 2026 : pourquoi Amadou Ba donne raison à Diomaye Faye",
    "url": "http://seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-pourquoi-amadou-ba-donne-raison-a-diomaye-faye_n_999005155.html",
    "domain": "seneweb.com",
@@ -1076,32 +875,11 @@
    "lang": "French"
   },
   {
-   "title": "Esqueça as tendências : a nova inspirao para casamentos está na história de cada casal",
-   "url": "https://www.estadao.com.br/emais/comportamento/esqueca-as-tendencias-a-nova-inspiracao-para-casamentos-esta-na-historia-de-cada-casal/",
-   "domain": "estadao.com.br",
-   "date": "20261130T223000Z",
-   "lang": "Portuguese"
-  },
-  {
-   "title": "They migrated to New York for work . Now theyre fighting to climate - proof it",
-   "url": "https://enewscourier.com/syndicated/they-migrated-to-new-york-for-work-now-theyre-fighting-to-climate-proof-it",
-   "domain": "enewscourier.com",
-   "date": "20261130T214500Z",
-   "lang": "English"
-  },
-  {
    "title": "Senegal President threatens to dissolve parliament amid budget deadlock and IMF talks",
    "url": "https://kenya-today.com/report-senegal-president-threatens-to-dissolve-parliament-amid-budget-deadlock-and-imf-talks-35722/",
    "domain": "kenya-today.com",
    "date": "20261130T214500Z",
    "lang": "English"
-  },
-  {
-   "title": "Beta enerji kampüsünde iş ortaklarıyla küresel hedeflere odaklandı",
-   "url": "http://www.haberport.com/haber/beta-enerji-kampusunde-is-ortaklariyla-kuresel-hedeflere-odaklandi/79732",
-   "domain": "haberport.com",
-   "date": "20261130T113000Z",
-   "lang": "Turkish"
   },
   {
    "title": "Senegal parliament adopts resolution opposing president decision to implement budget",
@@ -1123,20 +901,6 @@
    "domain": "seneweb.com",
    "date": "20261130T024500Z",
    "lang": "French"
-  },
-  {
-   "title": "Every drop counts : Why the world is gathering in Abu Dhabi to talk about water",
-   "url": "https://www.manilatimes.net/2026/11/30/world/un-news/every-drop-counts-why-the-world-is-gathering-in-abu-dhabi-to-talk-about-water/2479718",
-   "domain": "manilatimes.net",
-   "date": "20261130T023000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Juan Carlos Viloria : Kunta Kinte , el tornaviaje",
-   "url": "https://www.hoy.es/opinion/juan-carlos-viloria-kunta-kinte-tornaviaje-20261130000302-ntrc.html",
-   "domain": "hoy.es",
-   "date": "20261130T014500Z",
-   "lang": "Spanish"
   },
   {
    "title": " « Nous navons pas besoin de bavarder » : Diomaye Faye assume le décret sur la LFR",
@@ -1174,13 +938,6 @@
    "lang": "French"
   },
   {
-   "title": "Juan Carlos Viloria : Kunta Kinte , el tornaviaje",
-   "url": "https://www.diariosur.es/opinion/juan-carlos-viloria-kunta-kinte-tornaviaje-20261130000302-ntrc.html",
-   "domain": "diariosur.es",
-   "date": "20261130T004500Z",
-   "lang": "Spanish"
-  },
-  {
    "title": "Dissolution : Bassirou Diomaye Faye entretient le suspense",
    "url": "http://www.seneweb.com/fr/news/Politique/dissolution-bassirou-diomaye-faye-entretient-le-suspense_n_999005041.html",
    "domain": "seneweb.com",
@@ -1202,20 +959,6 @@
    "lang": "French"
   },
   {
-   "title": "News – IslamicFinance . de",
-   "url": "https://islamicfinance.de/news/",
-   "domain": "islamicfinance.de",
-   "date": "20261129T213000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Rui Borges sur le banc ou pas , le mercato dhiver de Rennes sannonce dingue",
-   "url": "https://www.topmercato.com/2159514-rui-borges-sur-le-banc-ou-pas-le-mercato-dhiver-de-rennes-sannonce-dingue/",
-   "domain": "topmercato.com",
-   "date": "20261129T213000Z",
-   "lang": "French"
-  },
-  {
    "title": "​ Blocage Parlementaire : La FNCL Appelle Diomaye Faye à Dissoudre LAssemblée",
    "url": "https://www.rewmi.com/blocage-parlementaire-la-fncl-appelle-diomaye-faye-a-dissoudre-lassemblee/",
    "domain": "rewmi.com",
@@ -1223,108 +966,10 @@
    "lang": "French"
   },
   {
-   "title": "Route Fatick - Kaolack : Macky réceptionne enfin le tronçon – Lequotidien – Journal dinformation Générale",
-   "url": "https://lequotidien.sn/route-fatick-kaolack-macky-receptionne-enfin-le-troncon/",
-   "domain": "lequotidien.sn",
-   "date": "20261129T193000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Excision : quand linterdit légal reste un devoir social ( Par Sobel Aziz Ngom ) ",
-   "url": "https://www.seneweb.com/fr/news/Contribution/excision-quand-linterdit-legal-reste-un-devoir-social-par-sobel-aziz-ngom_n_999005009.html",
-   "domain": "seneweb.com",
-   "date": "20261129T191500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Boroffice wins legendary Space Innovator award at ASEICC 2026",
-   "url": "https://promptnewsonline.com/boroffice-wins-legendary-space-innovators-award-at-aseicc-2026/",
-   "domain": "promptnewsonline.com",
-   "date": "20261129T184500Z",
-   "lang": "English"
-  },
-  {
    "title": "​ Blocage parlementaire : la FNCL appelle Diomaye Faye à dissoudre lAssemblée",
    "url": "https://www.pressafrik.com/%E2%80%8B-Blocage-parlementaire-la-FNCL-appelle-Diomaye-Faye-a-dissoudre-l-Assemblee_a315261.html",
    "domain": "pressafrik.com",
    "date": "20261129T174500Z",
-   "lang": "French"
-  },
-  {
-   "title": "O Ruanda como sintoma da transformao europeia",
-   "url": "https://www.esquerda.net/artigo/o-ruanda-como-sintoma-da-transformacao-europeia/99577",
-   "domain": "esquerda.net",
-   "date": "20261129T163000Z",
-   "lang": "Portuguese"
-  },
-  {
-   "title": "Milan , Cardinale sarà allUnipol Domus : Mendy è losservato speciale , Camarda può entrare nellaffare",
-   "url": "https://www.calciomercato.com/notizie/milan-cardinale-sara-all-unipol-domus-mendy-e-l-osservato-speciale-camarda-puo-entrare-nell-affare/blt04b8f119fad2e189",
-   "domain": "calciomercato.com",
-   "date": "20261129T161500Z",
-   "lang": "Italian"
-  },
-  {
-   "title": "México golea 4 - 2 a Haití y avanza a Mundial femenino por 1ra vez desde 2015",
-   "url": "https://elnacional.com.do/deportes/mexico-golea-4-2-haiti-avanza-mundial-femenino-1ra-vez-2015_587471.html",
-   "domain": "elnacional.com.do",
-   "date": "20261129T131500Z",
-   "lang": "Spanish"
-  },
-  {
-   "title": "Штаты вводят войска в Африку , чтобы начать войну против Эбола » Информационное агентство МАНГАЗЕЯ",
-   "url": "https://www.mngz.ru/medicine/718622-shtaty-vvodyat-voyska-v-afriku-chtoby-nachat-voynu-protiv-ebola.html",
-   "domain": "mngz.ru",
-   "date": "20261129T124500Z",
-   "lang": "Russian"
-  },
-  {
-   "title": "塞内加尔总统 ： 塞中合作助力改善农村供水条件",
-   "url": "https://world.qianlong.com/2026/1129/8756936.shtml",
-   "domain": "world.qianlong.com",
-   "date": "20261129T123000Z",
-   "lang": "Chinese"
-  },
-  {
-   "title": "Kallar sig miljövän – men storsatsar fossilt",
-   "url": "https://nyheter24.se/nyheter/ekonomi/naringsliv/1534830-kallar-sig-miljovan-men-storsatsar-fossilt",
-   "domain": "nyheter24.se",
-   "date": "20261129T123000Z",
-   "lang": "Swedish"
-  },
-  {
-   "title": "the slosh in the cesspool of history .... ",
-   "url": "https://www.yourdemocracy.net.au/drupal/node/62026",
-   "domain": "yourdemocracy.net.au",
-   "date": "20261129T103000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Kallar sig miljövän – men storsatsar fossilt",
-   "url": "https://www.svd.se/a/KLyyzG/kallar-sig-miljovan-men-storsatsar-fossilt",
-   "domain": "svd.se",
-   "date": "20261129T103000Z",
-   "lang": "Swedish"
-  },
-  {
-   "title": "España dirime su futuro : Sánchez y su plan  neoconstituyente  o un viraje a la derecha constitucional",
-   "url": "https://www.vozpopuli.com/espana/politica/espana-dirime-su-futuro-sanchez-y-su-plan-neoconstituyente-o-un-viraje-a-la-derecha-constitucional.html",
-   "domain": "vozpopuli.com",
-   "date": "20261129T101500Z",
-   "lang": "Spanish"
-  },
-  {
-   "title": "the slosh in the cesspool of history .... ",
-   "url": "https://yourdemocracy.net/drupal/node/62026",
-   "domain": "yourdemocracy.net",
-   "date": "20261129T094500Z",
-   "lang": "English"
-  },
-  {
-   "title": "Quatre enquêtes parlementaires pour examiner la gestion de l  ère Macky Sall",
-   "url": "https://senego.com/quatre-enquetes-parlementaires-pour-examiner-la-gestion-de-lere-macky-sall_2029254.html",
-   "domain": "senego.com",
-   "date": "20261129T071500Z",
    "lang": "French"
   },
   {
@@ -1335,74 +980,11 @@
    "lang": "Catalan"
   },
   {
-   "title": "Tax hikes on mobile money risk slowing Africa digital finance push , study finds",
-   "url": "https://kenya-today.com/report-tax-hikes-on-mobile-money-risk-slowing-africas-digital-finance-push-study-finds-35018/",
-   "domain": "kenya-today.com",
-   "date": "20261129T054500Z",
-   "lang": "English"
-  },
-  {
-   "title": "Espanha pode levar extrema direita ao governo pela 1ª vez desde Franco",
-   "url": "https://g1.globo.com/mundo/noticia/2026/11/29/espanha-temor-com-imigracao-pode-levar-extrema-direita-ao-governo-pela-1a-vez-desde-a-ditadura-de-franco.ghtml",
-   "domain": "g1.globo.com",
-   "date": "20261129T041500Z",
-   "lang": "Portuguese"
-  },
-  {
-   "title": "Curiosa forma de viajar",
-   "url": "https://diariodeavisos.elespanol.com/2026/11/curiosa-forma-de-viajar/",
-   "domain": "diariodeavisos.elespanol.com",
-   "date": "20261129T023000Z",
-   "lang": "Spanish"
-  },
-  {
-   "title": "Qui sommes - nous",
-   "url": "https://www.ndarinfo.com/Qui-sommes-nous_a47362.html",
-   "domain": "ndarinfo.com",
-   "date": "20261129T011500Z",
-   "lang": "French"
-  },
-  {
    "title": "Senegal Starts Long - Stalled Falémé Iron Mine",
    "url": "https://www.riotimesonline.com/senegal-faleme-iron-project-planet-one-launch-2026/",
    "domain": "riotimesonline.com",
    "date": "20261128T211500Z",
    "lang": "English"
-  },
-  {
-   "title": "World News : Fourteen found dead on migrant boat off Spain Canary Islands",
-   "url": "https://www.gdnonline.com:443/Details/1414242",
-   "domain": "gdnonline.com",
-   "date": "20261128T203000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Fondazione Industriali porta il  lavoro buono nella Pubblica Amministrazione  allANCI nazionale con il Ministero   - Targatocn . it",
-   "url": "https://www.targatocn.it/2026/11/28/leggi-notizia/argomenti/attualita/articolo/fondazione-industriali-porta-il-lavoro-buono-nella-pubblica-amministrazione-allanci-naziona.html",
-   "domain": "targatocn.it",
-   "date": "20261128T194500Z",
-   "lang": "Italian"
-  },
-  {
-   "title": "Côte dIvoire : Lancement de lUFSAO à Abidjan , 500 femmes scientifiques et 7 000 filles au cœur dune ambitieuse vision pour 2030",
-   "url": "https://www.koaci.com/article/2026/11/28/cote-divoire/societe/cote-divoire-lancement-de-lufsao-a-abidjan-500-femmes-scientifiques-et-7-000-filles-au-coeur-dune-ambitieuse-vision-pour-2030_203145.html",
-   "domain": "koaci.com",
-   "date": "20261128T194500Z",
-   "lang": "French"
-  },
-  {
-   "title": "البرلمان السنغالي يمهّد للتحقيق في إدارة الدين العام والصناديق الخاصة",
-   "url": "https://www.aqlame.com/node/44605",
-   "domain": "aqlame.com",
-   "date": "20261128T193000Z",
-   "lang": "Arabic"
-  },
-  {
-   "title": "La foto que no vam fer a la costa de Saint - Louis",
-   "url": "https://www.ara.cat/internacional/africa/foto-no-vam-costa-saint-louis_129_5925441.html",
-   "domain": "ara.cat",
-   "date": "20261128T193000Z",
-   "lang": "Catalan"
   },
   {
    "title": " ¿ Por qué salen ahora tantos jóvenes de Senegal hacia España ? ",
@@ -1433,20 +1015,6 @@
    "lang": "Spanish"
   },
   {
-   "title": "If every day is a sale , Black Friday means nothing",
-   "url": "https://thebftonline.com/article/if",
-   "domain": "thebftonline.com",
-   "date": "20261128T183000Z",
-   "lang": "English"
-  },
-  {
-   "title": "A life in politics , a role in development : Kwasi Amankwaa",
-   "url": "https://thebftonline.com/article/a-life-in-politics-a-role-in-development-kwasi-amankwaa",
-   "domain": "thebftonline.com",
-   "date": "20261128T183000Z",
-   "lang": "English"
-  },
-  {
    "title": "Frontex situará un avión sobre las costas de Senegal para frenar las salidas",
    "url": "https://www.abc.es/espana/canarias/frontex-situara-avion-sobre-costas-senegal-frenar-20261128174526-nt.html",
    "domain": "abc.es",
@@ -1454,46 +1022,11 @@
    "lang": "Spanish"
   },
   {
-   "title": "Emigration irrégulière  : OÙ SONT NOS FILS DISPARUS EN MER ? Boubacar SEYE",
-   "url": "https://senego.com/emigration-irreguliere-ou-sont-nos-fils-disparus-en-mer-boubacar-seye_2029062.html",
-   "domain": "senego.com",
-   "date": "20261128T164500Z",
-   "lang": "French"
-  },
-  {
-   "title": "FAWE Executive Director Calls for Investment in TVET to Boost Liberia Culinary , Tourism Industries | Arts",
-   "url": "https://www.liberianobserver.com/life/arts/fawe-executive-director-calls-for-investment-in-tvet-to-boost-liberia-s-culinary-tourism-industries/article_3165a229-64be-4430-b5e4-a2c46a431dbc.html",
-   "domain": "liberianobserver.com",
-   "date": "20261128T153000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Ny båttragedie ved Kanariøyene to dager før det spanske valget",
-   "url": "https://www.nrk.no/artikkel/ny-battragedie-ved-kanarioyene-to-dager-for-det-spanske-valget-1534248",
-   "domain": "nrk.no",
-   "date": "20261128T153000Z",
-   "lang": "Norwegian"
-  },
-  {
-   "title": "مصر ضمن 11 دولة أفريقية تنفذ إلى أسواق رأس المال",
-   "url": "https://elmawkefalarabi.com/news/masr-aswaq-ras-almal-afriqia",
-   "domain": "elmawkefalarabi.com",
-   "date": "20261128T153000Z",
-   "lang": "Arabic"
-  },
-  {
    "title": "Koumpentoum : Diomaye Faye met en service un nouveau forage pour améliorer laccès à leau potable",
    "url": "https://www.pressafrik.com/Koumpentoum-Diomaye-Faye-met-en-service-un-nouveau-forage-pour-ameliorer-l-acces-a-l-eau-potable_a315224.html",
    "domain": "pressafrik.com",
    "date": "20261128T151500Z",
    "lang": "French"
-  },
-  {
-   "title": "المغرب يدشن ثالث أكبر منجم ذهب في السنغال بـ464 مليون دولار ! ",
-   "url": "https://www.akhbarona.com/economy/436562.html",
-   "domain": "akhbarona.com",
-   "date": "20261128T151500Z",
-   "lang": "Arabic"
   },
   {
    "title": "Sahara : Saint - Vincent , Sainte - Lucia e Senegal confermano sostegno a Marocco",
@@ -1517,41 +1050,6 @@
    "lang": "French"
   },
   {
-   "title": "AIpha Dialogue collaborating and training African media personalities",
-   "url": "https://thebftonline.com/article/aipha-dialogue-collaborating-and-training-african-media-personalities",
-   "domain": "thebftonline.com",
-   "date": "20261128T134500Z",
-   "lang": "English"
-  },
-  {
-   "title": "Le PUMA construit six nouvelles salles de classe à Pata ( Kolda ) pour renforcer les infrastructures scolaires",
-   "url": "https://www.seneweb.com/fr/news/Infrastructures/le-puma-construit-six-nouvelles-salles-de-classe-a-pata-kolda-pour-renforcer-les-infrastructures-scolaires_n_999004921.html",
-   "domain": "seneweb.com",
-   "date": "20261128T133000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Dette , fonds spéciaux , inondations et prêts de Santander , les quatre dossiers que le Bureau de lAssemblée veut ouvrir",
-   "url": "https://www.dakaractu.com/Dette-fonds-speciaux-inondations-et-prets-de-Santander-les-quatre-dossiers-que-le-Bureau-de-l-Assemblee-veut-ouvrir_a278671.html",
-   "domain": "dakaractu.com",
-   "date": "20261128T133000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Everton on backfoot in Paul Mendy chase , January deal unlikely",
-   "url": "https://thehardtackle.com/transfer-news/2026/11/28/everton-on-backfoot-in-paul-mendy-chase-january-deal-unlikely/",
-   "domain": "thehardtackle.com",
-   "date": "20261128T104500Z",
-   "lang": "English"
-  },
-  {
-   "title": "Fourteen found dead on migrant boat off Spain Canary Islands",
-   "url": "https://cyprus-mail.com/2026/11/28/fourteen-found-dead-on-migrant-boat-off-spains-canary-islands",
-   "domain": "cyprus-mail.com",
-   "date": "20261128T104500Z",
-   "lang": "English"
-  },
-  {
    "title": "Sénégal : Ousmane Sonko appelle à dissoudre lAssemblée",
    "url": "https://libnanews.com/senegal-ousmane-sonko-appelle-a-dissoudre-lassemblee/",
    "domain": "libnanews.com",
@@ -1566,32 +1064,228 @@
    "lang": "French"
   },
   {
-   "title": "14 found dead on migrant boat off Spain Canary Islands",
-   "url": "https://tribune.com.pk/story/2642792/14-found-dead-on-migrant-boat-off-spains-canary-islands",
-   "domain": "tribune.com.pk",
-   "date": "20261128T094500Z",
-   "lang": "English"
+   "title": "Dakar accueille la première Assemblée générale des alumni de lENA et de lINSP en Afrique de lOuest",
+   "url": "https://www.dakaractu.com/Dakar-accueille-la-premiere-Assemblee-generale-des-alumni-de-l-ENA-et-de-l-INSP-en-Afrique-de-l-Ouest_a278665.html",
+   "domain": "dakaractu.com",
+   "date": "20261128T044500Z",
+   "lang": "French"
   },
   {
-   "title": "Kanarya Adaları  nda Gmen Teknesinde 14 Öl Bulundu",
-   "url": "https://www.haberaktuel.com/kanarya-adalarinda-gocmen-teknesinde-14-olu-bulundu-3535373",
-   "domain": "haberaktuel.com",
-   "date": "20261128T081500Z",
-   "lang": "Turkish"
+   "title": "Assemblée : Ousmane Sonko repasse à lattaque avec 4 commissions denquête parlementaires",
+   "url": "https://www.senenews.com/actualites/assemblee-ousmane-sonko-repasse-a-lattaque-avec-4-commissions-denquete-parlementaires_607866.html",
+   "domain": "senenews.com",
+   "date": "20261127T234500Z",
+   "lang": "French"
   },
   {
-   "title": "  Si no fuera por la inmigración , el campo habría muerto : la paradoja que Vox no puede resolver en Murcia",
-   "url": "https://www.eldiario.es/murcia/politica/si-no-fuera-inmigracion-campo-habria-muerto-paradoja-vox-no-resolver-murcia_1_13698588.html",
-   "domain": "eldiario.es",
-   "date": "20261128T071500Z",
+   "title": "Sénégal : Ousmane Sonko demande à Bassirou Diomaye Faye de dissoudre lAssemblée",
+   "url": "https://www.mediacongo.net/article-actualite-170026_senegal_ousmane_sonko_demande_a_bassirou_diomaye_faye_de_dissoudre_l_assemblee.html",
+   "domain": "mediacongo.net",
+   "date": "20261127T224500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Frontex vigilancia aérea Senegal Canarias",
+   "url": "https://www.heraldo.es/noticias/internacional/2026/11/27/frontex-vigilancia-aerea-senegal-canarias-peticion-espana-2072721.html",
+   "domain": "heraldo.es",
+   "date": "20261127T224500Z",
    "lang": "Spanish"
   },
   {
-   "title": "Fourteen found dead on migrant boat off Spain Canary Islands",
-   "url": "https://dunyanews.tv/en/World/985287-fourteen-found-dead-on-migrant-boat-off-spains-canary-islands",
-   "domain": "dunyanews.tv",
-   "date": "20261128T051500Z",
+   "title": "Senegal Speaker Urges Parliament Dissolution",
+   "url": "https://www.riotimesonline.com/sonko-says-senegal-elections-2027-dissolve-assembly/",
+   "domain": "riotimesonline.com",
+   "date": "20261127T063000Z",
    "lang": "English"
+  },
+  {
+   "title": "  No future here : Why Senegal young people risk their lives to reach Europe",
+   "url": "https://mymotherlode.com/news/world/11342967/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe.html",
+   "domain": "mymotherlode.com",
+   "date": "20261127T053000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Kédougou : Diomaye Faye inaugure la troisième mine industrielle dor du Sénégal",
+   "url": "https://xalimasn.com/2026/11/27/kedougou-diomaye-faye-inaugure-la-troisieme-mine-industrielle-dor-du-senegal/",
+   "domain": "xalimasn.com",
+   "date": "20261127T021500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Crise institutionnelle : Ousmane Sonko évoque la démission de Diomaye Faye ou la dissolution de lAssemblée nationale",
+   "url": "https://xalimasn.com/2026/11/27/crise-institutionnelle-ousmane-sonko-evoque-la-demission-de-diomaye-faye-ou-la-dissolution-de-lassemblee-nationale/",
+   "domain": "xalimasn.com",
+   "date": "20261127T021500Z",
+   "lang": "French"
+  },
+  {
+   "title": "  No future , little hope : Why Senegal youth are risking their lives to reach Europe",
+   "url": "https://www.hindustantimes.com/world-news/no-future-little-hope-why-senegal-s-youth-are-risking-their-lives-to-reach-europe-101795743538045.html",
+   "domain": "hindustantimes.com",
+   "date": "20261127T021500Z",
+   "lang": "English"
+  },
+  {
+   "title": "  No future here : Why Senegal young people risk their lives to reach Europe | World News",
+   "url": "https://www.2news.com/news/world/no-future-here-why-senegal-s-young-people-risk-their-lives-to-reach-europe/article_8fb24b61-a78f-57e1-a9fa-ddbb989743b6.html",
+   "domain": "2news.com",
+   "date": "20261127T021500Z",
+   "lang": "English"
+  },
+  {
+   "title": "  No future here : Why Senegal young people risk their lives to reach Europe – Winnipeg Free Press",
+   "url": "https://www.winnipegfreepress.com/world/2026/11/26/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe",
+   "domain": "winnipegfreepress.com",
+   "date": "20261127T014500Z",
+   "lang": "English"
+  },
+  {
+   "title": "  No future here : Why Senegal young people risk their lives to reach Europe | Health",
+   "url": "http://www.goskagit.com/community/health/no-future-here-why-senegal-s-young-people-risk-their-lives-to-reach-europe/article_2dd84a34-0d89-5f8a-b6fa-ef41c35aeaab.html",
+   "domain": "goskagit.com",
+   "date": "20261127T014500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Fer de la Falémé : Diomaye Faye pose la première pierre dun projet de 530 milliards FCFA",
+   "url": "https://www.leral.net/Fer-de-la-Faleme-Diomaye-Faye-pose-la-premiere-pierre-d-un-projet-de-530-milliards-FCFA_a412284.html",
+   "domain": "leral.net",
+   "date": "20261127T003000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Finance islamique : Le ministre Cheikh Diba annonce une nouvelle émission de soukouk du Sénégal",
+   "url": "https://www.dakaractu.com/Finance-islamique-Le-ministre-Cheikh-Diba-annonce-une-nouvelle-emission-de-soukouk-du-Senegal_a278615.html",
+   "domain": "dakaractu.com",
+   "date": "20261127T001500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Duel au sommet : Comment Bassirou Diomaye Faye a repris la main devant le Pastef",
+   "url": "https://www.senenews.com/premium/duel-au-sommet-comment-bassirou-diomaye-faye-a-repris-la-main-devant-le-pastef_607742.html",
+   "domain": "senenews.com",
+   "date": "20261126T234500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Mine dor de Boto : Bassirou Diomaye Faye inaugure un investissement de 270 milliards de FCFA à Kédougou",
+   "url": "https://www.seneweb.com/fr/news/Energie/mine-dor-de-boto-bassirou-diomaye-faye-inaugure-un-investissement-de-270-milliards-de-fcfa-a-kedougou_n_999004773.html",
+   "domain": "seneweb.com",
+   "date": "20261126T221500Z",
+   "lang": "French"
+  },
+  {
+   "title": "La nouvelle ambassadrice de lUE au Sénégal sur la migration irrégulière :  Les retours sont indispensables  ",
+   "url": "http://www.seneweb.com/fr/news/Diplomatie/la-nouvelle-ambassadrice-de-lue-au-senegal-sur-la-migration-irreguliere-les-retours-sont-indispensables_n_999004754.html",
+   "domain": "seneweb.com",
+   "date": "20261126T221500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Diomaye Faye place le désenclavement au cœur de sa tournée du 26 au 30 novembre",
+   "url": "https://senego.com/diomaye-faye-place-le-desenclavement-au-coeur-de-sa-tournee-du-26-au-30-novembre_2028094.html",
+   "domain": "senego.com",
+   "date": "20261126T061500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Trois organisations panafricaines demandent à Diomaye et Sonko de renouer le dialogue",
+   "url": "https://senego.com/trois-organisations-panafricaines-demandent-a-diomaye-et-sonko-de-renouer-le-dialogue_2028152.html",
+   "domain": "senego.com",
+   "date": "20261126T061500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Dame Mbodj et Mame Birame Wathie limogés : Diomaye Faye recompose les centres de pouvoir de l  État",
+   "url": "https://xalimasn.com/2026/11/26/dame-mbodj-et-mame-birame-wathie-limoges-diomaye-faye-recompose-les-centres-de-pouvoir-de-letat/",
+   "domain": "xalimasn.com",
+   "date": "20261126T030000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal 2050 : Diomaye Faye veut renforcer le rôle économique et social de la diaspora",
+   "url": "https://xalimasn.com/2026/11/25/senegal-2050-diomaye-faye-veut-renforcer-le-role-economique-et-social-de-la-diaspora/",
+   "domain": "xalimasn.com",
+   "date": "20261126T030000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Diomaye Faye face à la majorité parlementaire : la Constitution à l  épreuve du pouvoir",
+   "url": "https://xalimasn.com/2026/11/25/diomaye-faye-face-a-la-majorite-parlementaire-la-constitution-a-lepreuve-du-pouvoir/",
+   "domain": "xalimasn.com",
+   "date": "20261126T030000Z",
+   "lang": "French"
+  },
+  {
+   "title": "UN water conferences to be held every 3 years under UAE - Senegal resolution",
+   "url": "https://www.tag911.ae/news/local-news/un-water-conferences-to-be-held-every-3-years-under-landmark-uae-senegal-resolution/",
+   "domain": "tag911.ae",
+   "date": "20261124T061500Z",
+   "lang": "English"
+  },
+  {
+   "title": "COP31 : le Sénégal appelle lAfrique à prendre en main son avenir écologique",
+   "url": "https://sixactualites.fr/actualites/cop31-le-senegal-appelle-lafrique-a-prendre-en-main-son-avenir-ecologique/134339/",
+   "domain": "sixactualites.fr",
+   "date": "20261123T023000Z",
+   "lang": "French"
+  },
+  {
+   "title": "JOJ Dakar 2026 : Comment lAPR revendique la paternité du succès de l  événement",
+   "url": "https://www.seneweb.com/fr/news/Politique/joj-dakar-2026-comment-lapr-revendique-la-paternite-du-succes-de-levenement_n_999004320.html",
+   "domain": "seneweb.com",
+   "date": "20261122T103000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Surfers in Senegal seeking to reclaim the waves | Northwest Arkansas Democrat - Gazette",
+   "url": "https://www.nwaonline.com/news/2026/nov/22/surfers-in-senegal-seeking-to-reclaim-the-waves/",
+   "domain": "nwaonline.com",
+   "date": "20261122T103000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Décret sur la LFR 2026 : les maires de Kiiraay font bloc autour de Diomaye Faye et chargent PASTEF",
+   "url": "http://www.seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-les-maires-de-kiiraay-font-bloc-autour-de-diomaye-faye-et-chargent-pastef_n_999004319.html",
+   "domain": "seneweb.com",
+   "date": "20261122T103000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Décret sur la LFR 2026 : les maires de Kiiraay font bloc autour de Diomaye Faye et chargent PASTEF",
+   "url": "https://www.seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-les-maires-de-kiiraay-font-bloc-autour-de-diomaye-faye-et-chargent-pastef_n_999004319.html",
+   "domain": "seneweb.com",
+   "date": "20261122T103000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Face à la confirmation de Diomaye , révélations sur la contre - offensive de Ousmane Sonko",
+   "url": "https://www.senenews.com/actualites/face-a-la-confirmation-de-diomaye-revelations-sur-la-contre-offensive-de-ousmane-sonko_607125.html",
+   "domain": "senenews.com",
+   "date": "20261121T123000Z",
+   "lang": "French"
+  },
+  {
+   "title": "At Dakar Biennale , African artists explore how to turn fragility into power",
+   "url": "https://www.wsls.com/entertainment/2026/11/20/at-dakars-biennale-african-artists-explore-how-to-turn-fragility-into-power/",
+   "domain": "wsls.com",
+   "date": "20261121T003000Z",
+   "lang": "English"
+  },
+  {
+   "title": "At Dakar Biennale , African artists explore how to turn fragility into power",
+   "url": "https://www.pentictonherald.ca/entertainment/national_entertainment/article_cb3b32c9-ba49-5fc6-b6a6-0b40dc763800.html",
+   "domain": "pentictonherald.ca",
+   "date": "20261120T214500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Continuité budgétaire , mécanismes constitutionnels et gouvernance financière : au Sénégal , le chef de l  État active par décret la loi de finances rectificative 2026 ! – Mali Actu",
+   "url": "https://maliactu.net/continuite-budgetaire-mecanismes-constitutionnels-et-gouvernance-financiere-au-senegal-le-chef-de-letat-active-par-decret-la-loi-de-finances-rectificative-2026/",
+   "domain": "maliactu.net",
+   "date": "20261119T193000Z",
+   "lang": "French"
   }
  ],
  "articles_investors": []

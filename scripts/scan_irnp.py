@@ -44,12 +44,21 @@ FKW = {
     "Dette et restructuration": ["debt", "dette", "restructur", "default", "défaut", "arriér", "arrear"],
     "FMI et bailleurs": ["imf", "fmi", "world bank", "banque mondiale", "monetary fund", "monétaire"],
     "Notation et marchés": ["moody", "fitch", "s&p", "rating", "notation", "eurobond", "bond", "obligat", "yield", "rendement"],
-    "Politique et institutions": ["sonko", "faye", "assemblée", "assembly", "dissolution", "opposition", "élection", "election", "législativ", "pastef"],
+    "Politique et institutions": ["sonko", "diomaye", "président faye", "president faye", "assemblée", "assembly", "dissolution", "opposition", "élection", "election", "législativ", "pastef"],
     "Budget et fiscalité": ["budget", "tax", "impôt", "fiscal", "subvention", "subsid", "loi de finances"],
     "Hydrocarbures et énergie": ["gas", "gaz", "oil", "pétrole", "sangomar", "énergie", "energy", "électricit", "electricit", "senelec"],
     "Investissement et croissance": ["invest", "growth", "croissance", "infrastructure", "startup", "export", "pib", "gdp"],
     "Social et emploi": ["job", "emploi", "chômage", "unemploy", "youth", "jeune", "migra", "prix", "price", "grève", "strike"],
 }
+
+
+# Un titre est retenu s'il porte explicitement sur le Sénégal.
+REL = ["senegal", "sénégal", "senegalese", "sénégalais", "dakar", "sonko", "diomaye", "faye", "senelec", "petrosen", "sonatel", "thiès", "saint-louis", "ziguinchor", "touba", "sangomar"]
+
+
+def relevant(title):
+    t = (title or "").lower()
+    return any(k in t for k in REL)
 
 
 def now():
@@ -241,7 +250,7 @@ def cmd_build():
 
     def titles(key):
         js = load(key) or {}
-        return [(a.get("title") or "").lower() for a in js.get("articles", [])]
+        return [(a.get("title") or "").lower() for a in js.get("articles", []) if relevant(a.get("title"))]
 
     def counts(tt):
         c = {f: 0 for f in FKW}
@@ -267,7 +276,7 @@ def cmd_build():
     def arts(key, n):
         js = load(key) or {}
         return [{"title": (a.get("title") or "")[:220], "url": a.get("url"), "domain": a.get("domain"), "date": a.get("seendate"),
-                 "lang": a.get("language")} for a in js.get("articles", [])[:n] if a.get("url")]
+                 "lang": a.get("language")} for a in js.get("articles", []) if a.get("url") and relevant(a.get("title"))][:n]
 
     out = {"generated": now().strftime("%Y-%m-%dT%H:%MZ"),
            "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
