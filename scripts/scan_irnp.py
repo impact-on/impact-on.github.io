@@ -219,12 +219,14 @@ def cmd_build():
     qr = ratios(qkey)
     cur = qkey(now().strftime("%Y%m%d"))
     done = [q for q in sorted(qr) if q != cur]
+    # Échelle : 50 = moyenne des trimestres clos depuis 2022 ; chaque écart-type ajoute ou retire 15 points.
     bounds, sc = {}, {}
     for dim in ["C", "I", "E", "M", "O", "T"]:
         vals = [(-(qr[q]["tone"] or 0) if dim == "T" else qr[q][dim]) for q in done]
-        lo, hi = pct(vals, 0.10), pct(vals, 0.90)
-        bounds[dim] = {"p10": lo, "p90": hi}
-        sc[dim] = (lambda lo, sp: (lambda x: max(0.0, min(100.0, 10 + 80 * (x - lo) / sp))))(lo, (hi - lo) or 1.0)
+        mu = sum(vals) / len(vals)
+        sd = (sum((v - mu) ** 2 for v in vals) / max(len(vals) - 1, 1)) ** 0.5 or 1.0
+        bounds[dim] = {"mean": mu, "sd": sd}
+        sc[dim] = (lambda mu, sd: (lambda x: max(0.0, min(100.0, 50 + 15 * (x - mu) / sd))))(mu, sd)
 
     def score(r):
         s = {d: round(sc[d](r[d]), 1) for d in ["C", "I", "E", "M", "O"]}
