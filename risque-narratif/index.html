@@ -108,6 +108,24 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
 .ddm button:hover,.ddm button.on{background:var(--pg)}
 .ddm button.on{color:var(--g6)}
 </style>
+<style>
+.ctr{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px 8px;position:relative;max-width:560px}
+.ctr-h{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.72)}
+.live{width:8px;height:8px;border-radius:50%;background:#8FDDB8;box-shadow:0 0 0 0 rgba(143,221,184,.7);animation:livep 2s infinite;flex:none}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(143,221,184,.7)}70%{box-shadow:0 0 0 8px rgba(143,221,184,0)}100%{box-shadow:0 0 0 0 rgba(143,221,184,0)}}
+.ctr-k{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin:8px 0 6px}
+.ck{display:flex;flex-direction:column;min-width:0}
+.ck b{font-family:var(--cond);font-size:28px;font-weight:500;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.ck.big b{font-size:36px;color:#8FDDB8}
+.ck span{font-size:12px;color:rgba(255,255,255,.75);line-height:1.3}
+.ck em{font-style:normal;font-size:11.5px;color:rgba(255,255,255,.6)}
+.ctr-bars{display:block;width:100%;height:64px}
+.ctr-bars rect{transform-box:fill-box;transform-origin:50% 100%;animation:barg .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barg{from{transform:scaleY(0)}}
+.ctr-tip{position:absolute;pointer-events:none;background:#fff;color:#123;font-size:12px;padding:5px 8px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap;transform:translate(-50%,-110%)}
+@media(max-width:600px){.ctr-k{grid-template-columns:1fr 1fr}.ck.big{grid-column:1/-1}.ck b{font-size:24px}.ck.big b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.live,.ctr-bars rect{animation:none}}
+</style>
 <div class="top"><div class="w"><a class="brand" href="https://impact-on.github.io/"><span class="bm" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64">
       <defs><linearGradient id="ilg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B7A58"/><stop offset="1" stop-color="#0A3A2A"/></linearGradient>
       <clipPath id="ilc"><circle cx="32" cy="32" r="29"/></clipPath></defs>
@@ -148,7 +166,16 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
    <div class="eyebrow" id="eyebrow">Baromètre du risque narratif · Sénégal · mise à jour trimestrielle</div>
    <h1 id="headline">Le récit de risque domine l'image du Sénégal auprès des investisseurs</h1>
    <p>L'Indice de Risque Narratif Pays (IRNP) mesure, sur 100, la pression que le récit médiatique international exerce sur la crédibilité financière du pays, et ce qu'elle coûte en croissance à ses secteurs.</p>
-   <p class="sm" id="scaninfo" style="color:rgba(255,255,255,.75)">Recalculé chaque jour à partir de la presse mondiale (base GDELT).</p>
+   <div class="ctr" id="ctr" aria-label="Articles de presse analysés">
+    <div class="ctr-h"><span class="live" aria-hidden="true"></span><span id="ctr-upd">Scan quotidien de la presse mondiale (base GDELT)</span></div>
+    <div class="ctr-k">
+     <div class="ck big"><b data-n="0" id="ck-tot">0</b><span>articles analysés depuis 2022</span></div>
+     <div class="ck"><b data-n="0" id="ck-q">0</b><span id="ck-ql">dernier trimestre clos</span><em id="ck-qv"></em></div>
+     <div class="ck"><b data-n="0" id="ck-c">0</b><span id="ck-cl">trimestre en cours</span><em id="ck-cv"></em></div>
+    </div>
+    <svg class="ctr-bars" id="ctr-bars" role="img" aria-label="Articles analysés par trimestre"></svg>
+    <div class="ctr-tip" id="ctr-tip" hidden></div>
+   </div>
   </div>
   <div class="gauge" aria-label="Jauge de l'IRNP au dernier trimestre estimé">
    <svg id="gauge" viewBox="0 0 320 190" role="img"></svg>
@@ -758,7 +785,7 @@ function renderIndex(){
  const HL={Critique:'Le récit de risque domine la couverture de l\'économie sénégalaise','Très élevé':'Le récit de risque domine la couverture de l\'économie sénégalaise','Élevé':'Le récit de risque pèse lourdement sur l\'image économique du Sénégal','Modéré':'Le récit sur l\'économie sénégalaise reste partagé','Faible':'Le récit sur l\'économie sénégalaise est plutôt favorable'};
  $('headline').textContent=HL[lev(IRN)[1]];
  $('eyebrow').textContent=`Un produit Impact ON × Cabinet GAC · scan du ${new Date(DATA.generated).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`;
- $('scaninfo').textContent=`Recalculé chaque jour à partir de ${tot.toLocaleString('fr-FR')} articles de presse internationale publiés depuis 2022 (base GDELT).`;
+ renderCounter();
  const nRecent=allArts().length,nCur=(DATA.quarters.find(x=>x.partial)||{}).articles;
  $('artstat').innerHTML=`<span><b>${tot.toLocaleString('fr-FR')}</b> articles analysés depuis ${Q[0].slice(0,4)}</span><span><b>${(nCur||0).toLocaleString('fr-FR')}</b> au trimestre en cours</span><span><b>${nRecent}</b> titres consultables sur 30 jours</span><a href="#veille" id="go-arts">Voir les articles →</a>`;
  $('go-arts').onclick=e=>{e.preventDefault();go('veille');setTimeout(()=>$('art-card').scrollIntoView({behavior:'smooth',block:'start'}),60)};
@@ -954,6 +981,33 @@ function anaMedia(){
 if(navigator.share){nv.hidden=false;nv.addEventListener('click',()=>navigator.share({title:'Baromètre du risque narratif — Sénégal',text:"L'indice qui mesure chaque jour le récit médiatique sur l'économie sénégalaise",url:U}).catch(()=>{}))}
 cp.addEventListener('click',async()=>{const sp=cp.querySelector('span'),o=sp.textContent;let ok=false;try{await navigator.clipboard.writeText(U);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=U;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}sp.textContent=ok?'Lien copié':U;cp.title=ok?'Lien copié':U;sp.style.display='inline';setTimeout(()=>{sp.textContent=o;sp.style.display=''},2500)});}
 const toContent=()=>{const h=document.querySelector('.hero');window.scrollTo({top:h&&!h.hidden?Math.max(0,h.getBoundingClientRect().bottom+scrollY-document.querySelector('nav.tabs').offsetHeight):0,behavior:'smooth'})};
+
+/* compteur d'articles */
+const nfmt=n=>Math.round(n).toLocaleString('fr-FR');
+function countUp(el,to){if(!el)return;const from=+el.dataset.n||0;el.dataset.n=to;if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=nfmt(to);return}
+ const t0=performance.now(),d=1400;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=nfmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function renderCounter(){
+ const qs=DATA.quarters,tot=qs.reduce((a,x)=>a+(x.articles||0),0),cl=qs.filter(x=>!x.partial),lq=cl[cl.length-1],pq=cl[cl.length-2],cur=qs.find(x=>x.partial);
+ const avg=cl.reduce((a,x)=>a+x.articles,0)/cl.length;
+ $('ctr-upd').textContent=`Scan quotidien de la presse mondiale (GDELT) · mis à jour le ${new Date(DATA.generated).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`;
+ countUp($('ck-tot'),tot);countUp($('ck-q'),lq.articles);
+ $('ck-ql').textContent=`articles au ${lq.q}, dernier trimestre clos`;
+ const v=pq?100*(lq.articles-pq.articles)/pq.articles:0;
+ $('ck-qv').textContent=pq?`${v>=0?'+':'−'}${f1(Math.abs(v))} % sur un trimestre`:'';
+ if(cur){countUp($('ck-c'),cur.articles);$('ck-cl').textContent=`articles au ${cur.q} (en cours)`;
+  const d0=new Date(+cur.q.slice(0,4),3*(+cur.q.slice(5)-1),1),d1=new Date(+cur.q.slice(0,4),3*(+cur.q.slice(5)),1),now=new Date(DATA.generated),fr=Math.max(.05,Math.min(1,(now-d0)/(d1-d0)));
+  $('ck-cv').textContent=`${Math.round(fr*100)} % du trimestre écoulé`}
+ else $('ck-c').parentElement.hidden=true;
+ const sv=$('ctr-bars'),W=sv.clientWidth||520,H=64,n=qs.length,g=3,bw=(W-g*(n-1))/n,mx=Math.max(...qs.map(x=>x.articles));
+ let h='';qs.forEach((x,i)=>{const bh=Math.max(2,(H-12)*x.articles/mx),X=i*(bw+g),Y=H-bh,c=x.partial?'rgba(143,221,184,.35)':x.q===lq.q?'#8FDDB8':'rgba(255,255,255,.32)';
+  h+=`<rect data-i="${i}" x="${X}" y="${Y}" width="${bw}" height="${bh}" rx="2" fill="${c}"${x.partial?' stroke="#8FDDB8" stroke-dasharray="3 2"':''} style="animation-delay:${i*35}ms"/>`;
+  if(x.q.endsWith('T1'))h+=`<text x="${X}" y="9" font-size="9.5" fill="rgba(255,255,255,.5)">${x.q.slice(0,4)}</text>`});
+ const ay=H-(H-12)*avg/mx;h+=`<line x1="0" x2="${W}" y1="${ay}" y2="${ay}" stroke="rgba(255,255,255,.45)" stroke-dasharray="2 3"/>`;h+=`<title>Ligne pointillée : moyenne trimestrielle (${nfmt(avg)} articles)</title>`;
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.innerHTML=h;
+ const tip=$('ctr-tip'),box=$('ctr');
+ sv.onpointermove=e=>{const r=e.target.closest('rect');if(!r){tip.hidden=true;return}const x=qs[+r.dataset.i],b=box.getBoundingClientRect(),rr=r.getBoundingClientRect();tip.hidden=false;tip.innerHTML=`<b>${x.q}</b> · ${nfmt(x.articles)} articles${x.partial?' (à date)':''}`;tip.style.left=(rr.left+rr.width/2-b.left)+'px';tip.style.top=(rr.top-b.top)+'px'};
+ sv.onpointerleave=()=>tip.hidden=true;
+}
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
 const TABS=['indice','veille','secteurs','impact','medias','publications','offre','apropos'];
