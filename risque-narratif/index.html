@@ -63,7 +63,38 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
 .gk div{background:var(--g9);padding:10px 12px}.gk b{display:block;font-family:var(--cond);font-size:24px;font-weight:500}.gk span{font-size:12px;color:rgba(255,255,255,.72)}
 @media(max-width:860px){.hg{grid-template-columns:1fr}}
 </style>
+<style>
+.audb{padding:44px 0 48px;border-top:1px solid var(--ln);margin-top:40px}.audb h2{margin-bottom:6px}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:18px}
+.aud .ill{display:block;margin:-18px -18px 8px;border-radius:13px 13px 0 0;overflow:hidden;line-height:0}.aud .ill svg{width:100%;height:auto;display:block}
+.aud button{overflow:hidden}
+.aud button{text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px 18px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(10,58,42,.08);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s,border-color .15s}
+.aud button:hover{border-color:var(--g6);transform:translateY(-2px)}
+.aud .who{font-family:var(--cond);font-size:20px;color:var(--g8)}:root[data-theme=dark] .aud .who{color:var(--g3)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .aud .who{color:var(--g3)}}
+.aud .q{font-size:14.5px;line-height:1.45}.aud .go{font-size:13px;color:var(--g6);font-weight:600;margin-top:auto}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--pg);border-bottom:1px solid var(--ln);margin-top:0}
+nav.tabs .w{display:flex;gap:4px;overflow-x:auto}
+[id]{scroll-margin-top:64px}
+nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;min-height:52px;padding:0 14px;color:var(--mut);flex:none;cursor:pointer;font-weight:600;font-size:15px}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
+.ddm{position:fixed;z-index:20;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:6px;min-width:280px;display:flex;flex-direction:column}
+.ddm[hidden]{display:none}
+.ddm button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font-size:15.5px;font-weight:600;cursor:pointer;min-height:48px}
+.ddm button span{font-size:12.5px;font-weight:400;color:var(--mut)}
+.ddm button:hover,.ddm button.on{background:var(--pg)}
+.ddm button.on{color:var(--g6)}
+</style>
 <div class="top"><div class="w"><a class="brand" href="https://impact-on.github.io/">Impact <span>ON</span> <small style="font-family:var(--sans);font-size:13px;opacity:.8;margin-left:6px">× Cabinet GAC</small></a><a href="https://impact-on.github.io/">← Retour au carnet de recherche</a></div></div>
+<nav class="tabs" role="tablist" aria-label="Sections"><div class="w">
+ <button role="tab" data-t="indice" aria-selected="true">Indice et prévisions</button>
+ <button role="tab" data-t="veille">Veille en direct</button>
+ <button role="tab" data-t="secteurs">Secteurs</button>
+ <button role="tab" data-t="impact">Impact sur la croissance</button>
+ <button role="tab" data-t="medias">Chiffres clés</button>
+ <button role="tab" data-t="publications" data-dd aria-haspopup="menu" aria-expanded="false" id="b-pubs">Publications ▾</button>
+ <button role="tab" data-t="offre">Offre</button>
+ <button role="tab" data-t="apropos">À propos</button>
+</div></nav>
 <header class="hero">
  <div class="w hg">
   <div>
@@ -84,36 +115,6 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
  </div>
 </header>
 
-<style>
-.audb{padding:44px 0 48px;border-top:1px solid var(--ln);margin-top:40px}.audb h2{margin-bottom:6px}
-.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:18px}
-.aud .ill{display:block;margin:-18px -18px 8px;border-radius:13px 13px 0 0;overflow:hidden;line-height:0}.aud .ill svg{width:100%;height:auto;display:block}
-.aud button{overflow:hidden}
-.aud button{text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px 18px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(10,58,42,.08);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s,border-color .15s}
-.aud button:hover{border-color:var(--g6);transform:translateY(-2px)}
-.aud .who{font-family:var(--cond);font-size:20px;color:var(--g8)}:root[data-theme=dark] .aud .who{color:var(--g3)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .aud .who{color:var(--g3)}}
-.aud .q{font-size:14.5px;line-height:1.45}.aud .go{font-size:13px;color:var(--g6);font-weight:600;margin-top:auto}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--pg);border-bottom:1px solid var(--ln);margin-top:0}
-nav.tabs .w{display:flex;gap:4px;overflow-x:auto}
-nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;min-height:52px;padding:0 14px;color:var(--mut);flex:none;cursor:pointer;font-weight:600;font-size:15px}
-nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
-.ddm{position:fixed;z-index:20;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:6px;min-width:280px;display:flex;flex-direction:column}
-.ddm[hidden]{display:none}
-.ddm button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font-size:15.5px;font-weight:600;cursor:pointer;min-height:48px}
-.ddm button span{font-size:12.5px;font-weight:400;color:var(--mut)}
-.ddm button:hover,.ddm button.on{background:var(--pg)}
-.ddm button.on{color:var(--g6)}
-</style>
-<nav class="tabs" role="tablist" aria-label="Sections"><div class="w">
- <button role="tab" data-t="indice" aria-selected="true">Indice et prévisions</button>
- <button role="tab" data-t="veille">Veille en direct</button>
- <button role="tab" data-t="secteurs">Secteurs</button>
- <button role="tab" data-t="impact">Impact sur la croissance</button>
- <button role="tab" data-t="medias">Chiffres clés</button>
- <button role="tab" data-t="publications" data-dd aria-haspopup="menu" aria-expanded="false" id="b-pubs">Publications ▾</button>
- <button role="tab" data-t="offre">Offre</button>
- <button role="tab" data-t="apropos">À propos</button>
-</div></nav>
 <div class="ddm" id="ddm" role="menu" hidden>
  <button role="menuitem" data-rub="rub-notes">Analyse du risque narratif<span>Notes trimestrielles</span></button>
  <button role="menuitem" data-rub="rub-approfondies">Analyses approfondies<span>Études et notes longues</span></button>
@@ -905,6 +906,7 @@ function anaMedia(){
 {const U='https://impact-on.github.io/risque-narratif/',cp=$('sh-copy'),nv=$('sh-native');
 if(navigator.share){nv.hidden=false;nv.addEventListener('click',()=>navigator.share({title:'Baromètre du risque narratif — Sénégal',text:"L'indice qui mesure chaque jour le récit médiatique sur l'économie sénégalaise",url:U}).catch(()=>{}))}
 cp.addEventListener('click',async()=>{const sp=cp.querySelector('span'),o=sp.textContent;let ok=false;try{await navigator.clipboard.writeText(U);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=U;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}sp.textContent=ok?'Lien copié':U;cp.title=ok?'Lien copié':U;sp.style.display='inline';setTimeout(()=>{sp.textContent=o;sp.style.display=''},2500)});}
+const toContent=()=>window.scrollTo({top:Math.max(0,document.querySelector('.hero').getBoundingClientRect().bottom+scrollY-document.querySelector('nav.tabs').offsetHeight),behavior:'smooth'});
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
 const TABS=['indice','veille','secteurs','impact','medias','publications','offre','apropos'];
@@ -920,14 +922,14 @@ function closeDD(){$('ddm').hidden=true;$('b-pubs').setAttribute('aria-expanded'
 function openDD(){const m=$('ddm');m.hidden=false;placeDD();$('b-pubs').setAttribute('aria-expanded','true');m.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.rub===(S&&S.rub||'rub-notes')));m.querySelector('button').focus()}
 function showRub(id){if(!RUBS.includes(id))id='rub-notes';if(S)S.rub=id;RUBS.forEach(r=>{const el=$(r);el.classList.toggle('cur',r===id);el.open=true});tab('publications');try{history.replaceState(null,'','#'+id)}catch(e){}}
 $('b-pubs').addEventListener('click',e=>{e.stopPropagation();$('ddm').hidden?openDD():closeDD()});
-document.querySelectorAll('[data-rub]').forEach(b=>b.addEventListener('click',()=>{closeDD();showRub(b.dataset.rub);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('[data-rub]').forEach(b=>b.addEventListener('click',()=>{closeDD();showRub(b.dataset.rub);toContent()}));
 document.addEventListener('click',e=>{if(!$('ddm').hidden&&!e.target.closest('#ddm'))closeDD()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ddm').hidden){closeDD();$('b-pubs').focus()}});
 function placeDD(){const r=$('b-pubs').getBoundingClientRect(),m=$('ddm'),w=m.offsetWidth;m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'}
 addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});addEventListener('resize',()=>{if(!$('ddm').hidden)placeDD()});
 document.querySelector('nav.tabs .w').addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);window.scrollTo({top:document.querySelector('.hero').getBoundingClientRect().bottom+scrollY,behavior:'smooth'})}));
-document.querySelectorAll('[data-go-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.goLink);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);toContent()}));
+document.querySelectorAll('[data-go-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.goLink);toContent()}));
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='publications')showRub(S.rub);else if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h);else if(RUBS.includes(h))showRub(h)});
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{S.sc=b.dataset.sc;save();renderIndex();renderImpact()}));
 $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors()});
