@@ -73,6 +73,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
   @media (prefers-reduced-motion:reduce){.bm svg *{animation:none!important}}
 .top .w{min-height:64px}
 @media(max-width:600px){.brand{font-size:22px}.bm{width:36px;height:36px}.brand small{display:none}}
+.hero[hidden]{display:none}
 .hero{background:linear-gradient(160deg,var(--g9) 0%,var(--g8) 70%,#13573f 100%);color:#fff;padding:22px 0 26px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(143,221,184,.16),transparent);pointer-events:none}
 .hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;position:relative;z-index:1}
@@ -952,7 +953,7 @@ function anaMedia(){
 {const U='https://impact-on.github.io/risque-narratif/',cp=$('sh-copy'),nv=$('sh-native');
 if(navigator.share){nv.hidden=false;nv.addEventListener('click',()=>navigator.share({title:'Baromètre du risque narratif — Sénégal',text:"L'indice qui mesure chaque jour le récit médiatique sur l'économie sénégalaise",url:U}).catch(()=>{}))}
 cp.addEventListener('click',async()=>{const sp=cp.querySelector('span'),o=sp.textContent;let ok=false;try{await navigator.clipboard.writeText(U);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=U;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}sp.textContent=ok?'Lien copié':U;cp.title=ok?'Lien copié':U;sp.style.display='inline';setTimeout(()=>{sp.textContent=o;sp.style.display=''},2500)});}
-const toContent=()=>window.scrollTo({top:Math.max(0,document.querySelector('.hero').getBoundingClientRect().bottom+scrollY-document.querySelector('nav.tabs').offsetHeight),behavior:'smooth'});
+const toContent=()=>{const h=document.querySelector('.hero');window.scrollTo({top:h&&!h.hidden?Math.max(0,h.getBoundingClientRect().bottom+scrollY-document.querySelector('nav.tabs').offsetHeight):0,behavior:'smooth'})};
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
 const TABS=['indice','veille','secteurs','impact','medias','publications','offre','apropos'];
@@ -960,7 +961,7 @@ function openNote(id){const n=$(id);if(!n)return;showRub('rub-notes');n.open=tru
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',e=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;copy(u,e.currentTarget)}));
 document.querySelectorAll('.note').forEach(n=>n.addEventListener('toggle',()=>{if(n.open){try{history.replaceState(null,'','#'+n.id)}catch(e){}}}));
-function tab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice')drawLine();if(t==='veille')drawWeeks()}}
+function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice')drawLine();if(t==='veille')drawWeeks()}}
 function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
 document.querySelectorAll('nav.tabs button:not([data-dd])').forEach(b=>b.addEventListener('click',()=>{closeDD();go(b.dataset.t)}));
 const RUBS=['rub-notes','rub-approfondies','rub-articles','rub-autres'];
