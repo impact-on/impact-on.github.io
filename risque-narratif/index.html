@@ -871,7 +871,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ddm').hidden){closeDD();
 function placeDD(){const r=$('b-pubs').getBoundingClientRect(),m=$('ddm'),w=m.offsetWidth;m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'}
 addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});addEventListener('resize',()=>{if(!$('ddm').hidden)placeDD()});
 document.querySelector('nav.tabs .w').addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}));
 document.querySelectorAll('[data-go-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.goLink);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='publications')showRub(S.rub);else if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h);else if(RUBS.includes(h))showRub(h)});
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{S.sc=b.dataset.sc;save();renderIndex();renderImpact()}));
