@@ -37,15 +37,11 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script data-goatcounter="https://impact-on.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
-.howto{margin:14px 0 4px;border:1px solid var(--ln);border-left:4px solid var(--g6);border-radius:10px;background:var(--bg,#f6f8f7);font-size:14.5px}
-.howto>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:600;color:var(--g6);display:flex;align-items:center;gap:8px;min-height:44px}
-.howto>summary::-webkit-details-marker{display:none}
-.howto>summary::before{content:"?";flex:none;width:20px;height:20px;border-radius:50%;background:var(--g6);color:#fff;font-size:13px;display:grid;place-items:center}
-.howto>summary::after{content:"+";margin-left:auto;font-size:20px}
-.howto[open]>summary::after{content:"−"}
-.howto ul{margin:0;padding:0 16px 12px 34px}.howto li{margin:0 0 6px;line-height:1.45}
-.hero .howto{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);border-left-color:var(--g3);color:#fff}
-.hero .howto>summary{color:#fff}.hero .howto>summary::before{background:var(--g3);color:var(--g9)}
+.ana{margin:14px 0 4px;border-left:4px solid var(--g6);border-radius:0 10px 10px 0;background:var(--pg);padding:11px 14px 11px 14px;font-size:14.5px;line-height:1.5}
+.ana:empty{display:none}
+.ana .al{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g6);margin-bottom:3px}
+.ana p{margin:0}
+.hero .ana{background:rgba(255,255,255,.08);border-left-color:var(--g3);color:rgba(255,255,255,.92)}.hero .ana .al{color:var(--g3)}
 </style>
 </head>
 <body>
@@ -83,7 +79,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:9px 10px;
     <div><b id="k2">—</b><span id="k2l">dernier trimestre clos</span></div>
     <div><b id="k3">—</b><span id="k3l">prévision</span></div>
    </div>
-   <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>L'aiguille indique l'IRNP du dernier trimestre estimé, sur 100 : vert = faible, jaune = modéré, orange = élevé, rouge à brun = très élevé à critique.</li><li>Les trois chiffres donnent la variation sur un an, la valeur du dernier trimestre clos et la prévision pour le prochain trimestre.</li></ul></details>
+   <div class="ana" id="ana-g" aria-live="polite"></div>
   </div>
  </div>
 </header>
@@ -152,12 +148,12 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <p class="m sm">Trait plein : indice calculé sur la presse jusqu'au dernier trimestre clos. Point creux : trimestre en cours, à date. Pointillés : prévision selon le scénario choisi, avec ses intervalles d'erreur à 80 % et 95 %. Les numéros renvoient aux événements listés dessous.</p>
     <div class="leg"><span><i style="background:var(--s1)"></i>IRNP</span><span><i style="background:var(--s2)"></i>Récit d'opportunité</span><span><u style="background:var(--s1);opacity:.32"></u>Intervalle 80 %</span><span><u style="background:var(--s1);opacity:.14"></u>Intervalle 95 %</span></div>
     <div class="chart" id="c-line"><svg id="sv-line" height="380" role="img" aria-label="Évolution et prévision de l'IRNP"></svg><div class="tip" id="tip-line"></div></div>
-    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>L'IRNP est une note de 0 à 100. <b>50 correspond à un trimestre moyen</b> depuis 2022 ; plus l'indice monte, plus le récit médiatique sur le Sénégal est tendu pour les investisseurs.</li><li>Les bandes de couleur en fond donnent le niveau : faible (moins de 20), modéré, élevé, très élevé, critique (80 et plus).</li><li><b>Trait orange</b> : le risque. <b>Trait vert</b> : le récit d'opportunité (gaz, investissement, croissance). Le bon signal, c'est l'orange qui baisse pendant que le vert monte.</li><li>À droite, les <b>pointillés</b> montrent la prévision du scénario choisi. Les zones ombrées indiquent où l'indice a 80 % puis 95 % de chances de se trouver : plus elles s'élargissent, plus l'incertitude est grande.</li><li>Survolez un point pour lire la valeur ; les numéros renvoient aux événements listés sous le graphique.</li></ul></details>
+    <div class="ana" id="ana-line" aria-live="polite"></div>
     <div class="artstat" id="artstat"></div>
     <ol class="ev" id="evlist"></ol>
     <h3 style="margin-top:28px" id="dbh">Diagnostic par composante</h3>
     <div class="db" id="dumb"></div>
-    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque ligne est une composante de l'indice, notée de 0 à 100.</li><li>Le <b>point gris</b> donne la valeur du premier trimestre de la série, le <b>point coloré</b> celle du dernier trimestre clos. La barre entre les deux montre le chemin parcouru.</li><li>Pour les composantes de risque, un point coloré à droite de 50 signifie que cette dimension pousse l'indice vers le haut. Pour le récit d'opportunité, c'est l'inverse : plus il est à droite, mieux c'est.</li></ul></details>
+    <div class="ana" id="ana-comp" aria-live="polite"></div>
    </div>
    <div>
     <div class="card scen">
@@ -166,7 +162,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
      <div class="row" id="sc-btns"><button class="btn" data-sc="central">Central</button><button class="btn" data-sc="fav">Favorable</button><button class="btn" data-sc="defav">Défavorable</button></div>
      <div id="sc-desc"></div>
      <div class="scroll" style="margin-top:12px"><table class="ft" id="ftab"></table></div>
-     <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque ligne donne l'IRNP prévu pour un trimestre de 2027 selon le scénario sélectionné.</li><li>La <b>valeur centrale</b> est la trajectoire la plus probable ; l'intervalle donne la fourchette dans laquelle l'indice devrait se trouver 8 fois sur 10 (80 %) ou 19 fois sur 20 (95 %).</li><li>Comparez les scénarios : l'écart entre favorable et défavorable mesure ce que l'issue des négociations avec le FMI et les créanciers change pour le récit.</li></ul></details>
+     <div class="ana" id="ana-fc" aria-live="polite"></div>
      <p class="m sm">Méthode détaillée dans l'onglet <a href="#apropos" data-go-link="apropos">À propos</a>.</p>
     </div>
    </div>
@@ -237,13 +233,13 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <h3>Les thèmes du récit, 30 derniers jours</h3>
     <p class="m sm">Part de chaque thème dans les titres d'articles. Barre : 30 derniers jours (orange : risque financier, vert : opportunité, gris : contexte). Trait noir : 30 jours précédents.</p>
     <div class="fr" id="frames"></div>
-    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque barre indique quelle part des titres d'articles parle de ce thème sur les 30 derniers jours.</li><li><b>Orange</b> : thèmes de risque financier (dette, défaut, notation…). <b>Vert</b> : thèmes d'opportunité. <b>Gris</b> : contexte (politique, social…).</li><li>Le <b>trait noir</b> donne la part du même thème le mois précédent : si la barre dépasse le trait, le thème gagne du terrain dans la presse.</li><li>Un article peut toucher plusieurs thèmes : les parts ne totalisent donc pas 100 %.</li></ul></details>
+    <div class="ana" id="ana-fr" aria-live="polite"></div>
    </div>
    <div class="card">
     <h3>IRNP semaine par semaine</h3>
     <p class="m sm">26 dernières semaines, sur la même échelle que l'indice trimestriel. Une semaine compte peu d'articles : lisez plutôt la moyenne sur 4 semaines (trait épais).</p>
     <div class="chart" id="c-wk"><svg id="sv-wk" height="230" role="img" aria-label="IRNP hebdomadaire"></svg><div class="tip" id="tip-wk"></div></div>
-    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Même échelle que l'indice trimestriel : 50 = niveau moyen depuis 2022.</li><li>Le <b>trait fin</b> donne la valeur de chaque semaine ; il bouge beaucoup car une semaine compte peu d'articles.</li><li>Le <b>trait épais</b> (moyenne sur 4 semaines) donne la vraie tendance : c'est lui qu'il faut suivre.</li><li>Un pic isolé signale en général un événement précis (décision d'agence de notation, annonce du FMI…). Survolez la courbe pour voir la date.</li></ul></details>
+    <div class="ana" id="ana-wk" aria-live="polite"></div>
    </div>
   </div>
   <div class="g2" style="margin-top:20px">
@@ -276,12 +272,12 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <h3>Matrice menace × vulnérabilité</h3>
     <div class="mx" id="mx"></div>
     <div class="leg" style="margin-top:12px"><span><span class="dot" style="background:var(--ok)"></span>1 Faible</span><span><span class="dot" style="background:var(--wa)"></span>2 Intermédiaire</span><span><span class="dot" style="background:var(--se)"></span>3 Fort</span><span><span class="dot" style="background:var(--cr)"></span>4 Critique</span></div>
-    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque case croise la <b>menace</b> (lignes : à quel point le récit actuel vise le secteur) et la <b>vulnérabilité</b> (colonnes : à quel point le secteur y est sensible).</li><li>Plus on va <b>vers le haut et vers la droite</b>, plus le risque est élevé : la case en haut à droite (menace forte, vulnérabilité haute) est la zone critique.</li><li>Un secteur peut changer de ligne d'un trimestre à l'autre quand le récit évolue ; sa colonne, elle, est structurelle et bouge peu.</li><li>Changez le trimestre analysé avec le menu ci-dessus, et cliquez sur un secteur pour ouvrir sa fiche.</li></ul></details>
+    <div class="ana" id="ana-mx" aria-live="polite"></div>
    </div>
    <div class="card">
     <h3>Vulnérabilité structurelle (0–100)</h3>
     <div class="rk" id="vbars"></div>
-    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>La vulnérabilité mesure, sur 100, à quel point un secteur est sensible au récit de risque, indépendamment de l'actualité.</li><li>Elle combine six canaux : dépendance aux financements extérieurs, à l'investissement étranger, aux banques, à la dépense publique, aux exportations et à l'image du pays.</li><li>Plus la barre est longue, plus un récit négatif se transmet vite au secteur. L'étiquette de couleur rappelle son niveau de risque dans la matrice.</li><li>Cliquez sur un secteur pour ouvrir sa fiche détaillée.</li></ul></details>
+    <div class="ana" id="ana-vb" aria-live="polite"></div>
    </div>
   </div>
   <div class="card fiche" id="fiche" style="margin-top:20px"></div>
@@ -289,7 +285,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    <h3>Trajectoire du niveau de risque, 2022–2026</h3>
    <p class="m sm">1 Faible · 2 Intermédiaire · 3 Fort · 4 Critique. Survolez une case pour le détail.</p>
    <div class="scroll"><table class="hm" id="hm"></table></div>
-   <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Une ligne par secteur, une colonne par trimestre. La couleur et le chiffre donnent le niveau de risque : 1 faible (vert) à 4 critique (rouge).</li><li>Lisez une ligne de gauche à droite pour voir quand un secteur est entré ou sorti de la zone critique.</li><li>Lisez une colonne de haut en bas pour voir combien de secteurs étaient exposés au même moment : une colonne très rouge signale un trimestre de tension générale.</li></ul></details>
+   <div class="ana" id="ana-hm" aria-live="polite"></div>
    <p id="sec-read" style="margin-top:16px"></p>
   </div>
  </div>
@@ -319,7 +315,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <h3>Impact estimé sur la croissance annuelle (points de %)</h3>
     <p class="m sm">Barre : manque à gagner au dernier trimestre clos par rapport à un récit apaisé. Trait noir : impact attendu en 2027T4 dans le scénario <span id="ib-sc">central</span>.</p>
     <div class="ib" id="ibars"></div>
-    <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque barre, qui part de la droite, donne en points de croissance annuelle ce que le récit de risque fait perdre au secteur par rapport à un récit apaisé.</li><li>Exemple : −0,30 signifie qu'un secteur qui aurait crû de 5 % ne croîtrait que d'environ 4,7 %.</li><li>Le <b>trait noir</b> montre l'impact attendu fin 2027 dans le scénario choisi : s'il est plus à droite que le bout de la barre, la perte se réduit ; plus à gauche, elle s'aggrave. Les chiffres à droite donnent les deux valeurs (aujourd'hui → fin 2027).</li><li>Ce sont des ordres de grandeur issus d'un modèle : ils servent à classer les secteurs, pas à prévoir leur croissance exacte.</li></ul></details>
+    <div class="ana" id="ana-ib" aria-live="polite"></div>
    </div>
    <div class="card">
     <h3>Comment lire ces chiffres</h3>
@@ -330,7 +326,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   </div>
   <h3 style="margin-top:28px">Secteurs à surveiller</h3>
   <div class="wl" id="watch"></div>
-  <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Les secteurs sont classés en trois groupes selon leur niveau de risque et l'ampleur de l'impact estimé.</li><li><b>Surveillance prioritaire</b> (rouge) : secteurs où une dégradation du récit se traduirait le plus vite en pertes. <b>Vigilance</b> (orange) : à suivre de près. <b>Suivi courant</b> (vert) : exposition plus limitée.</li></ul></details>
+  <div class="ana" id="ana-wl" aria-live="polite"></div>
  </div>
 </section>
 
@@ -472,7 +468,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   <h2>Chiffres clés et chronologie</h2>
   <div class="quote"><div class="lab" style="color:var(--g3);margin-bottom:10px">Message clé à citer</div><p id="quote"></p><div class="row" style="margin:0"><button class="btn" id="b-quote">Copier avec la source</button></div></div>
   <div class="facts" id="facts"></div>
-  <details class="howto"><summary>Comment lire ce graphique</summary><ul><li>Chaque carte donne un chiffre clé prêt à citer ; la légende sous le chiffre précise le trimestre concerné.</li><li>Les variations sont exprimées en points d'indice (sur 100), pas en pourcentage.</li><li>Pour toute reprise, utilisez le bouton « Copier avec la source » ou la mention de citation en bas de page.</li></ul></details>
+  <div class="ana" id="ana-facts" aria-live="polite"></div>
   <div class="g2">
    <div class="card"><h3>Comment le récit a basculé</h3><ol class="tl" id="tl"></ol></div>
    <div class="card"><h3>Précautions de lecture</h3>
@@ -715,6 +711,7 @@ function renderIndex(){
  $('sc-desc').innerHTML=`<p>${esc(SC[S.sc].d)}</p>`;
  $('ftab').innerHTML=`<thead><tr><th>Trimestre</th><th>IRNP</th><th>Intervalle 80 %</th><th>Intervalle 95 %</th></tr></thead><tbody><tr><td>${NQ} <span class="m sm">en cours</span></td><td><b>${f1(IRN)}</b></td><td>${f1(clamp(IRN-1.28*S0))} – ${f1(clamp(IRN+1.28*S0))}</td><td>${f1(clamp(IRN-1.96*S0))} – ${f1(clamp(IRN+1.96*S0))}</td></tr>`+F.map(f=>`<tr><td>${f.q}</td><td><b>${f1(f.v)}</b> <span class="dot" style="background:${lev(f.v)[2]};margin:0 0 0 4px"></span></td><td>${f1(f.l80)} – ${f1(f.u80)}</td><td>${f1(f.l95)} – ${f1(f.u95)}</td></tr>`).join('')+'</tbody>';
  drawLine();
+ anaIndex();
 }
 
 /* veille */
@@ -737,6 +734,7 @@ function renderVeille(){
  drawWeeks();renderArts();
  const inv=DATA.articles_investors||[];
  $('artsinv').innerHTML=inv.length?inv.slice(0,12).map(a=>`<li><a href="${/^https?:/.test(a.url)?esc(a.url):'#'}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="mt">${esc(a.domain)} · ${fdate(a.date)}</div></li>`).join(''):'<li class="m">Aucun article indexé sur la période. GDELT référence mal les sites payants (Reuters, Bloomberg, Financial Times) : cette rubrique et la dimension « exposition aux médias des investisseurs » sont donc sous-estimées.</li>';
+ anaVeille();
 }
 const adate=a=>{const d=a.date||'';return new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8),+d.slice(9,11)||0,+d.slice(11,13)||0))};
 const iso=d=>d.toISOString().slice(0,10);
@@ -814,6 +812,7 @@ function renderSectors(){
  const crit=sorted.filter(s=>cls(s,i)==='C'),fort=sorted.filter(s=>cls(s,i)==='Fo');
  $('sec-read').innerHTML=`<b>Lecture ${Q[i]}.</b> `+(crit.length?`${crit.length} secteur${crit.length>1?'s':''} en zone critique : ${crit.map(s=>esc(s.n)+(firstC(s)?` (depuis ${firstC(s)})`:'')).join(', ')}. `:'Aucun secteur en zone critique. ')+(fort.length?`Risque fort pour ${fort.map(s=>esc(s.n)).join(', ')}. `:'')+`Les secteurs les plus exposés cumulent une forte visibilité auprès des investisseurs et une dépendance aux financements extérieurs, à la commande publique ou au bilan de l'État.`;
  renderFiche();
+ anaSectors();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b)return;S.sel=b.dataset.sel;save();renderSectors();if(innerWidth<920)$('fiche').scrollIntoView({behavior:'smooth',block:'start'})});
 
@@ -830,6 +829,7 @@ function renderImpact(){
  const avg=rows.reduce((a,r)=>a+r.now,0)/rows.length,avgF=rows.reduce((a,r)=>a+r.fut,0)/rows.length,worst=rows.slice(0,3);
  $('global').innerHTML=`<h3>Lecture globale · ${Q[L]}</h3><p>Avec un IRNP de ${f1(IR[L])}, contre ${f1(IR22)} pour un récit apaisé (moyenne des quatre trimestres les plus calmes depuis ${Q[0].slice(0,4)}), le récit de risque retrancherait en moyenne <b>${f2(Math.max(0,-avg))} point</b> à la croissance annuelle des ${rows.length} secteurs suivis, et jusqu'à ${f2(Math.max(0,-worst[0].now))} point pour ${esc(worst[0].s.n)}. Les plus touchés — ${worst.map(r=>esc(r.s.n)).join(', ')} — dépendent des financements extérieurs, de la commande publique ou du bilan de l'État.</p><p>Dans le scénario ${SC[S.sc].n.toLowerCase()}, l'impact moyen ${avgF>avg?`se réduirait à ${f2(Math.max(0,-avgF))} point`:`atteindrait ${f2(-avgF)} point`} en ${QF[3]}. ${p1.length?`${p1.length} secteur${p1.length>1?'s':''} relève${p1.length>1?'nt':''} d'une surveillance prioritaire.`:`Aucun secteur ne relève d'une surveillance prioritaire ; ${p2.length} appelle${p2.length>1?'nt':''} une vigilance.`}</p>`;
  $('ctx').innerHTML=`l'ANSD a mesuré une hausse du PIB réel de seulement 0,1 % au T2 2026 par rapport au trimestre précédent (<a href="https://ansd.sn/?Itemid=211&option=com_ansd&view=publications">ANSD</a>), signe d'un net ralentissement de l'activité.`;
+ anaImpact(rows,p1,p2,p3);
 }
 
 function renderMedia(){
@@ -838,6 +838,7 @@ function renderMedia(){
  $('cite').textContent=`Impact ON × Cabinet GAC (${DATA.generated.slice(0,4)}), Baromètre du risque narratif — Sénégal, conception O. Ndoye, scan GDELT du ${fdate(DATA.generated.replace(/-/g,''))}.`;
  $('facts').innerHTML=[[f1(IR[L]),`IRNP ${Q[L]}, niveau ${lev(IR[L])[1].toLowerCase()}`],[sg(IR[L]-IR[0]),`points depuis ${Q[0]}`],[f1(IRN),`${NQ} à date`],[`${crit.length} / ${EX.length}`,'secteurs en zone critique']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  $('tl').innerHTML=EVT.map(([i,t,q])=>`<li><span class="q">${q}</span><span class="v">IRNP ${f1(i<=L?IR[i]:IRN)}${i>L?' (à date)':''}</span><br>${esc(t)}</li>`).join('');
+ anaMedia();
 }
 
 function renderAbout(){
@@ -850,6 +851,46 @@ function renderAbout(){
 const csv=()=>{const F=fc(S.sc);return 'Trimestre;Statut;Articles;Tonalite_GDELT;T;C;I;E;M;Opportunite;IRNP;IC80_bas;IC80_haut;IC95_bas;IC95_haut\n'+DATA.quarters.map(x=>[x.q,x.partial?'en_cours':'clos',x.articles,x.tone,x.T,x.C,x.I,x.E,x.M,x.O,x.IRNP,'','','',''].join(';')).join('\n')+'\n'+F.map(f=>[f.q,'prevision_'+S.sc,'','','','','','','',f1(f.o),f1(f.v),f1(f.l80),f1(f.u80),f1(f.l95),f1(f.u95)].join(';')).join('\n')};
 async function copy(txt,btn){const o=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copié'}catch(e){btn.textContent='Copie refusée'}setTimeout(()=>btn.textContent=o,1600)}
 
+
+/* notes d'analyse sous les graphiques */
+const A=(id,txt)=>{const e=$('ana-'+id);if(e)e.innerHTML=`<span class="al">Analyse</span><p>${txt}</p>`};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const pts=x=>`${sg(x)} point${Math.abs(x)>=2?'s':''}`;
+function anaIndex(){
+ const F=fc(S.sc),m=mean(IR),iMx=IR.indexOf(Math.max(...IR)),iMn=IR.indexOf(Math.min(...IR)),yago=IR[Math.max(0,L-4)];
+ const ma=mean(IR.slice(-4)),maP=mean(IR.slice(-8,-4)),o=D.O,mo=mean(o);
+ A('g',`À ${f1(IRN)}, l'indice du trimestre en cours (${NQ}, à date) se situe au niveau ${lev(IRN)[1].toLowerCase()}, soit ${pts(IRN-IR[L])} par rapport au dernier trimestre clos (${Q[L]} : ${f1(IR[L])}) et ${pts(IRN-yago)} sur un an. Le trimestre n'étant pas terminé, cette valeur reste provisoire.`);
+ A('line',`Depuis ${Q[0]}, l'IRNP a varié entre ${f1(IR[iMn])} (${Q[iMn]}) et ${f1(IR[iMx])} (${Q[iMx]}), pour une moyenne de ${f1(m)}. Le dernier trimestre clos (${f1(IR[L])}) est ${IR[L]>=m?'au-dessus':'en dessous'} de cette moyenne et la moyenne des quatre derniers trimestres (${f1(ma)}) est ${ma>maP+1?'en hausse':ma<maP-1?'en baisse':'stable'} par rapport à l'année précédente (${f1(maP)}). Le récit d'opportunité, à ${f1(o[L])}, reste ${o[L]<mo?'en retrait de':'au-dessus de'} sa moyenne (${f1(mo)}) : ${o[L]<mo?"les bonnes nouvelles économiques peinent à équilibrer la couverture":"il fait contrepoids au récit de risque"}. Dans le scénario ${SC[S.sc].n.toLowerCase()}, l'indice atteindrait ${f1(F[3].v)} en ${QF[3]}.`);
+ const ch=K.map(k=>[k,D[k][L]-D[k][0],D[k][L]]).sort((a,b)=>b[1]-a[1]),hi=K.filter(k=>D[k][L]>=60);
+ A('comp',`La plus forte progression depuis ${Q[0]} concerne la ${CN[ch[0][0]].toLowerCase()} (${pts(ch[0][1])}, à ${f1(ch[0][2])}), suivie de la ${CN[ch[1][0]].toLowerCase()} (${pts(ch[1][1])}). ${hi.length?`${hi.length>1?'Les composantes':'La composante'} ${hi.map(k=>CN[k].toLowerCase()).join(' et ')} ${hi.length>1?'dépassent':'dépasse'} 60 en ${Q[L]} et ${hi.length>1?'tirent':'tire'} l'indice vers le haut.`:`Aucune composante ne dépasse 60 en ${Q[L]}.`} Le récit d'opportunité évolue de ${pts(D.O[L]-D.O[0])} sur la période.`);
+ const fv=fc('fav')[3],df=fc('defav')[3],w=F[3].u80-F[3].l80;
+ A('fc',`Dans le scénario ${SC[S.sc].n.toLowerCase()}, l'IRNP passerait de ${f1(F[0].v)} en ${QF[0]} à ${f1(F[3].v)} en ${QF[3]}, soit un niveau ${lev(F[3].v)[1].toLowerCase()}. L'écart entre le scénario favorable (${f1(fv.v)}) et le défavorable (${f1(df.v)}) atteint ${f1(df.v-fv.v)} points fin ${QF[3].slice(0,4)} : l'issue des discussions avec le FMI et les créanciers est le principal facteur de l'évolution du récit. L'intervalle à 80 % couvre ${f1(w)} points à cet horizon, ce qui invite à suivre l'indice trimestre par trimestre.`);
+}
+function anaVeille(){
+ const fr=(DATA.narrative.frames||[]).filter(f=>f.share>0||f.share_prev>0);
+ if(fr.length){const srt=[...fr].sort((a,b)=>b.share-a.share),d=[...fr].sort((a,b)=>(b.share-b.share_prev)-(a.share-a.share_prev)),up=d[0],dn=d[d.length-1];
+ A('fr',`Sur les 30 derniers jours, le thème le plus présent est « ${esc(srt[0].name.toLowerCase())} » (${f1(srt[0].share)} % des titres), devant « ${esc(srt[1].name.toLowerCase())} » (${f1(srt[1].share)} %). ${up.share-up.share_prev>0.5?`« ${esc(up.name)} » gagne le plus de terrain (${sg(up.share-up.share_prev)} point${Math.abs(up.share-up.share_prev)>=2?'s':''} par rapport au mois précédent)`:'Aucun thème ne progresse nettement'}${dn.share-dn.share_prev<-0.5?`, tandis que « ${esc(dn.name.toLowerCase())} » recule (${sg(dn.share-dn.share_prev)} points)`:''}.`)}
+ const W=DATA.weeks||[];if(W.length>=8){const ma=W.map((w,i)=>mean(W.slice(Math.max(0,i-3),i+1).map(x=>x.IRNP))),n=W.length,mx=W.reduce((a,w)=>w.IRNP>a.IRNP?w:a),l4=mean(W.slice(-4).map(x=>x.IRNP)),p4=mean(W.slice(-8,-4).map(x=>x.IRNP));
+ A('wk',`La moyenne sur quatre semaines s'établit à ${f1(ma[n-1])}, niveau ${lev(ma[n-1])[1].toLowerCase()}. Le point le plus haut de la période a été atteint la semaine du ${mx.week.slice(8,10)}/${mx.week.slice(5,7)} (${f1(mx.IRNP)}). Les quatre dernières semaines sont ${l4>p4+2?'plus tendues':l4<p4-2?'plus calmes':'comparables à'} ${Math.abs(l4-p4)>2?'que ':''}les quatre précédentes (${f1(l4)} contre ${f1(p4)}).`)}
+}
+function anaSectors(){
+ const i=+S.q,cnt={F:0,I:0,Fo:0,C:0};EX.forEach(s=>cnt[cls(s,i)]++);
+ const crit=EX.filter(s=>cls(s,i)==='C');
+ A('mx',`En ${Q[i]}, sur ${EX.length} secteurs, on en compte `+[[cnt.C,'en zone critique'],[cnt.Fo,'en risque fort'],[cnt.I,'en risque intermédiaire'],[cnt.F,'en risque faible']].filter(x=>x[0]).map(x=>x.join(' ')).join(', ').replace(/, ([^,]*)$/,' et $1')+`. ${crit.length?`Les secteurs critiques (${crit.map(s=>esc(s.n)).join(', ')}) cumulent une forte vulnérabilité et un récit qui les vise directement : ce sont eux qui ressentent en premier un durcissement du récit.`:'Aucun secteur n\'atteint la zone critique sur ce trimestre.'}`);
+ const sv=[...EX].sort((a,b)=>V(b)-V(a)),vm=mean(EX.map(V));
+ A('vb',`Les secteurs les plus vulnérables sont ${sv.slice(0,3).map(s=>`${esc(s.n)} (${Math.round(V(s))})`).join(', ').replace(/, ([^,]*)$/,' et $1')}, très dépendants des financements extérieurs, de la commande publique ou du risque souverain. Le secteur le moins exposé est ${esc(sv[sv.length-1].n)} (${Math.round(V(sv[sv.length-1]))}). La vulnérabilité moyenne est de ${Math.round(vm)} sur 100 : elle est structurelle et change peu d'un trimestre à l'autre.`);
+ const nc=Q.map((_,j)=>EX.filter(s=>cls(s,j)==='C').length),jm=nc.indexOf(Math.max(...nc)),dur=EX.map(s=>[s,Q.filter((_,j)=>cls(s,j)==='C').length]).sort((a,b)=>b[1]-a[1]);
+ A('hm',`Le nombre de secteurs en zone critique est passé de ${nc[0]} en ${Q[0]} à ${nc[L]} en ${Q[L]}${nc[jm]===nc[L]&&jm!==L?`, un niveau déjà atteint en ${Q[jm]}`:jm===L?', son plus haut niveau':`, après un maximum de ${nc[jm]} en ${Q[jm]}`}. ${dur[0][1]?`${esc(dur[0][0].n)} est le secteur le plus souvent en zone critique (${dur[0][1]} trimestres sur ${Q.length})${dur[1][1]?`, suivi de ${esc(dur[1][0].n)} (${dur[1][1]})`:''}.`:''}`);
+}
+function anaImpact(rows,p1,p2,p3){
+ const tot=mean(rows.map(r=>r.now)),totF=mean(rows.map(r=>r.fut)),w=rows[0],b=rows[rows.length-1];
+ A('ib',`En ${Q[L]}, le manque à gagner le plus élevé touche ${esc(w.s.n)} (${f2(Math.max(0,-w.now))} point de croissance annuelle) et le plus faible ${esc(b.s.n)} (${f2(Math.max(0,-b.now))} point). En moyenne, la perte atteint ${f2(Math.max(0,-tot))} point par secteur. Dans le scénario ${SC[S.sc].n.toLowerCase()}, elle ${totF>tot+0.005?'se réduirait':totF<tot-0.005?"s'aggraverait":'resterait stable'} à ${f2(Math.max(0,-totF))} point fin ${QF[3].slice(0,4)}.`);
+ A('wl',`${p1.length} secteur${p1.length>1?'s':''} ${p1.length>1?'relèvent':'relève'} de la surveillance prioritaire${p1.length?` (${p1.map(r=>esc(r.s.n)).join(', ')})`:''}, ${p2.length} de la vigilance et ${p3.length} du suivi courant. Les secteurs prioritaires sont ceux où un nouveau choc de récit (notation, report d'un accord, tension politique) se traduirait le plus vite en pertes d'activité.`);
+}
+function anaMedia(){
+ const crit=EX.filter(s=>cls(s,L)==='C').length;
+ A('facts',`L'indice a progressé de ${pts(IR[L]-IR[0])} depuis ${Q[0]} et se maintient au niveau ${lev(IR[L])[1].toLowerCase()} au dernier trimestre clos. Avec ${crit} secteur${crit>1?'s':''} sur ${EX.length} en zone critique, le récit de risque n'est pas un sujet d'image seulement : il touche une part importante de l'économie.`);
+}
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
 const TABS=['indice','veille','secteurs','impact','medias','publications','offre','apropos'];
@@ -871,7 +912,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ddm').hidden){closeDD();
 function placeDD(){const r=$('b-pubs').getBoundingClientRect(),m=$('ddm'),w=m.offsetWidth;m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px'}
 addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});addEventListener('resize',()=>{if(!$('ddm').hidden)placeDD()});
 document.querySelector('nav.tabs .w').addEventListener('scroll',()=>{if(!$('ddm').hidden)placeDD()},{passive:true});
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.go);window.scrollTo({top:document.querySelector('.hero').getBoundingClientRect().bottom+scrollY,behavior:'smooth'})}));
 document.querySelectorAll('[data-go-link]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.goLink);document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth'})}));
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='publications')showRub(S.rub);else if(TABS.includes(h))tab(h);else if(h.startsWith('note-'))openNote(h);else if(RUBS.includes(h))showRub(h)});
 document.querySelectorAll('[data-sc]').forEach(b=>b.addEventListener('click',()=>{S.sc=b.dataset.sc;save();renderIndex();renderImpact()}));
