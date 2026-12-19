@@ -1,0 +1,261 @@
+[
+ {
+  "num": "1",
+  "q": "2026T1",
+  "prev": "2025T4",
+  "period": "janvier–mars 2026",
+  "title": "Situation du risque narratif au premier trimestre 2026",
+  "abstract": "L'attention des marchés atteint son plus haut niveau depuis 2022. Le Sénégal honore son échéance de mars, mais le récit reste celui d'un financement sous tension.",
+  "kf": [
+   [
+    "60,9",
+    "IRNP 2026T1, niveau très élevé"
+   ],
+   [
+    "+7,7",
+    "points sur le trimestre"
+   ],
+   [
+    "85,2",
+    "attention des marchés, record depuis 2022"
+   ],
+   [
+    "3 378",
+    "articles analysés"
+   ]
+  ],
+  "bref": [
+   "L'IRNP atteint 60,9, son plus haut niveau depuis début 2023, en hausse de 7,7 points sur le trimestre.",
+   "Deux composantes tirent l'indice : la concentration du récit sur le risque (74,3) et l'attention des marchés (85,2), la plus forte mesurée depuis 2022.",
+   "Le ton reste proche de la moyenne : le discours officiel, qui écarte une restructuration, équilibre une partie de la couverture.",
+   "Cinq secteurs passent en risque critique, avec un manque à gagner estimé de 0,34 à 0,41 point de croissance annuelle."
+  ],
+  "events": [
+   "Le trimestre s'ouvre sur un message de fermeté. En janvier, le Premier ministre affirme que le Sénégal n'aura pas besoin de restructurer sa dette ; en février, le ministre des Finances indique aux députés que des « divergences fondamentales » subsistent avec le FMI.",
+   "Le contexte budgétaire alimente un récit centré sur la soutenabilité : le FMI estimait la dette publique à 132 % du PIB fin 2024 et le service de la dette prévu pour l'année atteint 5 500 milliards de FCFA.",
+   "En mars, le pays rembourse environ 270 milliards de FCFA (près de 460 millions de dollars) de dette extérieure et évite un défaut immédiat. La presse internationale souligne toutefois des coupes budgétaires et des retards de paiement à d'autres créanciers. Le 17 mars, S&P abaisse la note de la dette en monnaie locale à CCC+/C, avec une perspective négative."
+  ],
+  "comp": [
+   "La hausse est presque entièrement financière : la concentration sur le risque gagne 21 points et l'attention des marchés 29 points, alors que la tonalité bouge peu. Le récit est dominé par les échéances, les taux et la question d'une restructuration.",
+   "La crédibilité institutionnelle reste élevée (63,1), héritage de l'affaire de la dette cachée. Le récit d'opportunité perd 14 points : la perspective gazière et l'investissement passent au second plan."
+  ],
+  "sect": [
+   "Hydrocarbures et gaz, banques et assurances, énergie et électricité, BTP et infrastructures, transport et port passent en risque critique. Ce sont les secteurs les plus dépendants des financements extérieurs, de la commande publique ou du bilan de l'État. Leur manque à gagner estimé, de 0,34 à 0,41 point de croissance annuelle, est le plus élevé de l'année."
+  ],
+  "vig": [
+   "L'issue des discussions avec le FMI et la position du gouvernement sur une restructuration.",
+   "Les tensions au sein de l'exécutif, qui commencent à apparaître dans la couverture.",
+   "Le coût de refinancement sur le marché régional, devenu la principale source de financement de l'État."
+  ],
+  "sources": [
+   [
+    "Reuters via CNBC Africa, chronologie de la crise de la dette cachée",
+    "https://www.cnbcafrica.com/2026/senegals-hidden-debt-crisis-and-attempts-to-resolve-it-2"
+   ],
+   [
+    "The Conversation, « Senegal's crisis: why debt restructuring may be the least bad option », 16 mars 2026",
+    "https://theconversation.com/senegals-crisis-why-debt-restructuring-may-be-the-least-bad-option-276663"
+   ],
+   [
+    "Rio Times, « Senegal Debt Crisis and IMF Talks Explained »",
+    "https://www.riotimesonline.com/senegal-debt-crisis-imf-talks-explained-2026/"
+   ],
+   [
+    "Reuters via Polity, « Senegal poised to make key debt payments, but more pain looms », 13 mars 2026",
+    "https://www.polity.org.za/article/senegal-poised-to-make-key-debt-payments-but-more-pain-looms-2026-03-13"
+   ],
+   [
+    "Discursive, « Checking in on Senegal »",
+    "https://www.discursive-etc.com/p/checking-in-on-senegal"
+   ]
+  ],
+  "old_title": "Sans programme du FMI, la dette et les marchés saturent le récit",
+  "prev_txt": [
+   "La sortie de trimestre se fait sans programme du FMI et avec un discours officiel qui écarte toute restructuration. Le principal risque à la hausse vient de la politique : les tensions au sommet de l'exécutif commencent à apparaître dans la couverture et peuvent faire basculer un récit encore centré sur la technique financière.",
+   "À la baisse, la conclusion rapide d'un programme avec le FMI ou un calendrier de financement crédible ramènerait l'attention des marchés vers la moyenne, qui pèse aujourd'hui fortement dans l'indice (85,2)."
+  ]
+ },
+ {
+  "num": "2",
+  "q": "2026T2",
+  "prev": "2026T1",
+  "period": "avril–juin 2026",
+  "title": "Situation du risque narratif au deuxième trimestre 2026",
+  "abstract": "Le limogeage du Premier ministre fait du politique un facteur de risque financier. La tonalité est la plus négative de l'année et la couverture la plus abondante.",
+  "kf": [
+   [
+    "57,9",
+    "IRNP 2026T2, niveau élevé"
+   ],
+   [
+    "−3,0",
+    "points sur le trimestre"
+   ],
+   [
+    "61,0",
+    "tonalité, la plus négative de l'année"
+   ],
+   [
+    "4 804",
+    "articles analysés, le plus haut de 2026"
+   ]
+  ],
+  "bref": [
+   "L'indice recule légèrement (57,9 après 60,9), mais sa composition change : moins centré sur les marchés, plus négatif dans le ton.",
+   "La crise politique devient un facteur de risque financier : la fin de l'équipe gouvernementale est lue par les investisseurs comme un pas vers la restructuration.",
+   "Le récit d'opportunité continue de s'éroder (40,4).",
+   "Les cinq secteurs les plus exposés restent en risque critique, avec un manque à gagner estimé de 0,3 à 0,35 point."
+  ],
+  "events": [
+   "Début mai, le président reconnaît publiquement les divergences avec son Premier ministre. Le 22 mai, le décret n° 2026-1128 met fin aux fonctions d'Ousmane Sonko et, par conséquent, à celles du gouvernement. Ousmane Sonko prend la présidence de l'Assemblée nationale le 26 mai.",
+   "Les marchés réagissent immédiatement. Le 26 mai, les analystes de JPMorgan estiment que les investisseurs anticipent désormais une décote de 15 % et un report d'au moins cinq ans des remboursements, après la nomination d'un Premier ministre technocrate. Début juin, l'eurobond 2031 se négocie autour de 54 % de sa valeur nominale, contre 68 % à la mi-février.",
+   "Sur le marché régional, une émission à 3 ans sort à 8,07 % en mai, au-dessus du taux à 5 ans (7,73 %), signe d'une inquiétude sur le mur de remboursements à court terme."
+  ],
+  "comp": [
+   "La tonalité se dégrade nettement (+9,7 points) : la couverture du limogeage et de ses suites est plus négative que celle, plus technique, du premier trimestre. À l'inverse, la part des articles consacrés aux marchés et à la dette recule, parce que le politique occupe davantage d'espace.",
+   "Les thèmes de crédibilité (dette cachée, audit) reculent aussi (50,5) : le récit ne porte plus sur le passé des comptes publics, mais sur la capacité du nouvel exécutif à gouverner et à négocier."
+  ],
+  "sect": [
+   "Hydrocarbures et gaz, banques et assurances, énergie et électricité, BTP et infrastructures, transport et port restent en risque critique. Leur manque à gagner estimé est d'environ 0,3 à 0,35 point de croissance annuelle. Pour les banques, la presse rapporte un abaissement par Fitch de la note du système bancaire sénégalais à CCC+."
+  ],
+  "vig": [
+   "La reprise des discussions avec le FMI et le choix, ou non, d'une restructuration.",
+   "L'action des agences de notation après la rupture politique.",
+   "La cohabitation entre l'exécutif et une Assemblée nationale présidée par l'ancien Premier ministre."
+  ],
+  "sources": [
+   [
+    "allAfrica, « Limogeage Ousmane Sonko », 24 mai 2026",
+    "https://fr.allafrica.com/stories/202605250179.html"
+   ],
+   [
+    "ACP, « Le président met fin aux fonctions du Premier ministre », 23 mai 2026",
+    "https://acp.cd/diplomatie/senegal-le-president-met-fin-aux-fonctions-du-premier-ministre-ousmane-sonko/"
+   ],
+   [
+    "Wikipédia, « Ousmane Sonko »",
+    "https://fr.wikipedia.org/wiki/Ousmane_Sonko"
+   ],
+   [
+    "Reuters via CNBC Africa, « Markets pricing 15% writedown for Senegal's bonds », 26 mai 2026",
+    "https://www.cnbcafrica.com/2026/markets-pricing-15-writedown-for-senegals-bonds-jpmorgan-warns"
+   ],
+   [
+    "Bloomberg, « Senegal Bonds Go From Emerging-Market Leaders to Laggards », 2 juin 2026",
+    "https://www.bloomberg.com/news/articles/2026-06-02/senegal-bonds-go-from-emerging-market-leaders-to-laggards-as-default-fears-rise"
+   ],
+   [
+    "Discursive, « Checking in on Senegal »",
+    "https://www.discursive-etc.com/p/checking-in-on-senegal"
+   ],
+   [
+    "Capmad, citant Seneweb",
+    "https://www.capmad.com/post/senegals-political-rupture-collides-with-record-debt-and-surging-default-risk"
+   ]
+  ],
+  "old_title": "Rupture au sommet de l'exécutif : le récit glisse vers le risque de défaut",
+  "prev_txt": [
+   "La rupture au sommet de l'exécutif ouvre deux trajectoires. Si le nouveau gouvernement relance rapidement les discussions avec le FMI et clarifie sa stratégie de dette, le récit peut devenir plus technique et la tonalité se détendre. Si la cohabitation avec une Assemblée présidée par l'ancien Premier ministre se durcit, le politique restera le premier moteur du récit de risque.",
+   "Le choix d'une restructuration est désormais l'événement attendu par les investisseurs : il ferait monter la concentration sur le risque à court terme, mais pourrait réduire l'incertitude ensuite."
+  ]
+ },
+ {
+  "num": "3",
+  "q": "2026T3",
+  "prev": "2026T2",
+  "period": "juillet–septembre 2026",
+  "weeks": [
+   "2026-06-29",
+   "2026-09-28",
+   [
+    [
+     "2026-08-24",
+     "Moody's Caa2"
+    ],
+    [
+     "2026-08-31",
+     "Accord FMI"
+    ]
+   ]
+  ],
+  "title": "Situation du risque narratif au troisième trimestre 2026",
+  "abstract": "L'indice recule à 52,5, mais le récit reste centré sur la dette. Les marchés ont intégré la restructuration, le récit d'opportunité ne se redresse pas.",
+  "kf": [
+   [
+    "52,5",
+    "IRNP 2026T3, niveau élevé"
+   ],
+   [
+    "−5,4",
+    "points sur le trimestre"
+   ],
+   [
+    "3 739",
+    "articles analysés"
+   ],
+   [
+    "37,5",
+    "récit d'opportunité, en baisse depuis janvier"
+   ]
+  ],
+  "bref": [
+   "L'IRNP baisse pour le deuxième trimestre consécutif (52,5 après 57,9), sans revenir au niveau d'un récit apaisé (environ 40).",
+   "Le trimestre se joue entre mi-août et début septembre : l'indice hebdomadaire dépasse 69 à deux reprises, la seconde fois la semaine de l'annonce de la restructuration, avant de retomber vers 34 fin septembre.",
+   "Le récit d'opportunité continue de reculer (37,5) : l'accord avec le FMI n'a pas encore changé la manière dont la presse parle de l'économie sénégalaise.",
+   "Le manque à gagner estimé des secteurs les plus exposés se réduit à environ 0,2 point de croissance annuelle."
+  ],
+  "events": [
+   "Le ministère des Finances publie le 14 juillet un bulletin consolidé de la dette. Le 28 août, Moody's abaisse la note souveraine de Caa1 à Caa2, avec une perspective négative.",
+   "Le 1er septembre, le gouvernement présente son plan de traitement de la dette en même temps qu'un accord technique avec le FMI sur un programme de 2,2 milliards de dollars sur 36 mois. La restructuration doit passer par une version renforcée du Cadre commun du G20 et pourrait concerner près de 5 milliards de dollars d'eurobonds.",
+   "Les titres reculent le jour de l'annonce, puis se négocient autour de 50 à 52 % de leur valeur nominale à partir de septembre. Le 15 septembre, le président Faye et la directrice générale du FMI saluent les progrès vers un nouveau programme."
+  ],
+  "comp": [
+   "Le recul vient surtout de la concentration sur le risque (−9,1 points) et de la tonalité (−6,4) : une fois la restructuration annoncée, la couverture devient plus technique (calendrier, créanciers, conditions du FMI) et moins alarmiste.",
+   "L'attention des marchés reste au-dessus de la moyenne (60,2). La crédibilité institutionnelle ne s'améliore pas (50,0) : l'accord du FMI reste suspendu à l'avis de son conseil d'administration et à des assurances de financement."
+  ],
+  "sect": [
+   "Cinq secteurs restent en risque critique : hydrocarbures et gaz, banques et assurances, énergie et électricité, BTP et infrastructures, transport et port. Leur manque à gagner estimé se réduit à environ 0,2 point de croissance annuelle, contre 0,3 à 0,35 au trimestre précédent.",
+   "Pour les banques, l'enjeu devient le traitement des titres publics qu'elles détiennent ; pour le BTP, le rythme de paiement des arriérés dans un budget placé sous programme."
+  ],
+  "vig": [
+   "La réunion avec les créanciers extérieurs et l'avis du conseil d'administration du FMI.",
+   "Une nouvelle action des agences de notation, que la restructuration rend probable.",
+   "La crise entre la présidence et la majorité parlementaire, qui peut faire repasser le récit du technique au politique."
+  ],
+  "sources": [
+   [
+    "Rio Times, « Senegal Debt Crisis and IMF Talks Explained »",
+    "https://www.riotimesonline.com/senegal-debt-crisis-imf-talks-explained-2026/"
+   ],
+   [
+    "West Africa Weekly, « Senegal Starts Countdown to First African Default Since 2023 »",
+    "https://westafricaweekly.com/senegal-starts-countdown-to-first-african-default-since-2023-as-5-billion-bond-restructuring-looms/"
+   ],
+   [
+    "FMI, accord au niveau des services sur une FEC (communiqué)",
+    "https://imf-fmi.africa-newsroom.com/press/international-monetary-fund-imf-reaches-stafflevel-agreement-on-an-extended-credit-facility-arrangement-with-senegal?lang=en"
+   ],
+   [
+    "Credendo, « Senegal: Debt restructuring announced after hidden debt crisis »",
+    "https://credendo.com/en/knowledge-hub/senegal-debt-restructuring-announced-after-hidden-debt-crisis"
+   ],
+   [
+    "Bloomberg, « Senegal to Rework Debt as It Reaches New IMF Deal », 1er septembre 2026",
+    "https://www.bloomberg.com/news/articles/2026-09-01/senegal-imf-reach-staff-agreement-on-2-2-billion-loan-program"
+   ],
+   [
+    "Daba Finance, « Deeper into junk », 10 novembre 2026",
+    "https://dabanextfrontier.substack.com/p/deeper-into-junk"
+   ],
+   [
+    "Reuters via CNBC Africa, 16 septembre 2026",
+    "https://www.cnbcafrica.com/2026/senegals-faye-imf-chief-welcome-progress-in-talks-aim-for-new-support-programme"
+   ]
+  ],
+  "old_title": "Accord avec le FMI et restructuration annoncée : un récit plus technique, toujours tendu",
+  "prev_txt": [
+   "L'annonce de la restructuration a fait passer le récit de l'incertitude à la négociation. Les prochains trimestres dépendront de l'avis du conseil d'administration du FMI, du rythme des discussions avec les créanciers et d'éventuelles nouvelles dégradations de la note, que la restructuration rend probables.",
+   "Le risque principal est politique : une aggravation de la crise entre la présidence et la majorité parlementaire ferait repasser le récit du technique au politique. À la date de publication, l'IRNP de 2026T4 s'établit déjà à 58,3, au-dessus de la trajectoire centrale du modèle."
+  ]
+ }
+]

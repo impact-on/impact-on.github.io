@@ -1,0 +1,106 @@
+[
+ {
+  "num": "1", "q": "2026T1", "prev": "2025T4", "period": "January–March 2026",
+  "title": "Narrative risk in the first quarter of 2026",
+  "abstract": "Market attention reaches its highest level since 2022. Senegal meets its March payment, but the narrative remains one of strained financing.",
+  "kf": [["60.9", "CNRI 2026Q1, very high"], ["+7.7", "points over the quarter"], ["85.2", "market attention, highest since 2022"], ["3,378", "articles analysed"]],
+  "bref": [
+   "The CNRI reaches 60.9, its highest level since early 2023, up 7.7 points over the quarter.",
+   "Two components drive the index: the concentration of the narrative on risk (74.3) and market attention (85.2), the highest measured since 2022.",
+   "Tone remains close to average: the official line, which rules out a restructuring, balances part of the coverage.",
+   "Five sectors move into critical risk, with an estimated growth shortfall of 0.34 to 0.41 point of annual growth."
+  ],
+  "events": [
+   "The quarter opens with a message of firmness. In January, the Prime Minister states that Senegal will not need to restructure its debt; in February, the Finance Minister tells MPs that \"fundamental differences\" remain with the IMF.",
+   "The fiscal context feeds a narrative centred on sustainability: the IMF estimated public debt at 132% of GDP at end-2024, and debt service planned for the year reaches CFAF 5,500 billion.",
+   "In March, the country repays about CFAF 270 billion (nearly USD 460 million) of external debt and avoids an immediate default. The international press nevertheless highlights budget cuts and payment delays to other creditors. On 17 March, S&P downgrades the local-currency debt rating to CCC+/C, with a negative outlook."
+  ],
+  "comp": [
+   "The rise is almost entirely financial: risk concentration gains 21 points and market attention 29 points, while tone barely moves. The narrative is dominated by maturities, interest rates and the question of a restructuring.",
+   "Institutional credibility remains high (63.1), a legacy of the hidden-debt affair. The opportunity narrative loses 14 points: gas prospects and investment take a back seat."
+  ],
+  "sect": [
+   "Oil and gas, banking and insurance, energy and electricity, construction and infrastructure, and transport and port move into critical risk. These are the sectors most dependent on external financing, public procurement or the State's balance sheet. Their estimated growth shortfall, 0.34 to 0.41 point of annual growth, is the highest of the year."
+  ],
+  "vig": [
+   "The outcome of talks with the IMF and the government's position on a restructuring.",
+   "Tensions within the executive, which are beginning to show in the coverage.",
+   "The cost of refinancing on the regional market, now the State's main source of funding."
+  ],
+  "old_title": "Without an IMF programme, debt and markets saturate the narrative",
+  "prev_txt": [
+   "The quarter ends without an IMF programme and with an official line that rules out any restructuring. The main upside risk comes from politics: tensions at the top of the executive are beginning to show in the coverage and could tip a narrative still centred on financial technicalities.",
+   "On the downside, a swift IMF programme or a credible financing calendar would bring market attention back towards average; it currently weighs heavily in the index (85.2)."
+  ]
+ },
+ {
+  "num": "2", "q": "2026T2", "prev": "2026T1", "period": "April–June 2026",
+  "title": "Narrative risk in the second quarter of 2026",
+  "abstract": "The dismissal of the Prime Minister turns politics into a financial risk factor. Tone is the most negative of the year and coverage the heaviest.",
+  "kf": [["57.9", "CNRI 2026Q2, high"], ["−3.0", "points over the quarter"], ["61.0", "tone score, most negative of the year"], ["4,804", "articles analysed, highest of 2026"]],
+  "bref": [
+   "The index edges down (57.9 after 60.9), but its make-up changes: less focused on markets, more negative in tone.",
+   "The political crisis becomes a financial risk factor: investors read the end of the government team as a step towards restructuring.",
+   "The opportunity narrative keeps eroding (40.4).",
+   "The five most exposed sectors remain at critical risk, with an estimated growth shortfall of 0.3 to 0.35 point."
+  ],
+  "events": [
+   "In early May, the President publicly acknowledges differences with his Prime Minister. On 22 May, decree no. 2026-1128 ends Ousmane Sonko's functions and therefore those of the government. Ousmane Sonko becomes Speaker of the National Assembly on 26 May.",
+   "Markets react immediately. On 26 May, JPMorgan analysts estimate that investors now expect a 15% haircut and a delay of at least five years in repayments, after the appointment of a technocrat Prime Minister. In early June, the 2031 Eurobond trades at around 54% of face value, against 68% in mid-February.",
+   "On the regional market, a 3-year issue prices at 8.07% in May, above the 5-year rate (7.73%), a sign of concern about the short-term repayment wall."
+  ],
+  "comp": [
+   "Tone worsens markedly (+9.7 points): coverage of the dismissal and its aftermath is more negative than the more technical coverage of the first quarter. Conversely, the share of articles about markets and debt falls, because politics takes up more space.",
+   "Credibility themes (hidden debt, audit) also recede (50.5): the narrative is no longer about the past of the public accounts, but about the new executive's ability to govern and negotiate."
+  ],
+  "sect": [
+   "Oil and gas, banking and insurance, energy and electricity, construction and infrastructure, and transport and port remain at critical risk. Their estimated growth shortfall is about 0.3 to 0.35 point of annual growth. For banks, the press reports a Fitch downgrade of the Senegalese banking system rating to CCC+."
+  ],
+  "vig": [
+   "The resumption of talks with the IMF and the decision whether or not to restructure.",
+   "Action by the rating agencies after the political split.",
+   "Cohabitation between the executive and a National Assembly chaired by the former Prime Minister."
+  ],
+  "old_title": "Rupture at the top of the executive: the narrative shifts towards default risk",
+  "prev_txt": [
+   "The rupture at the top of the executive opens two paths. If the new government quickly relaunches talks with the IMF and clarifies its debt strategy, the narrative may become more technical and tone may ease. If cohabitation with an Assembly chaired by the former Prime Minister hardens, politics will remain the main driver of the risk narrative.",
+   "A decision to restructure is now the event investors expect: it would push up risk concentration in the short term, but could reduce uncertainty afterwards."
+  ]
+ },
+ {
+  "num": "3", "q": "2026T3", "prev": "2026T2", "period": "July–September 2026",
+  "weeks": ["2026-06-29", "2026-09-28", [["2026-08-24", "Moody's Caa2"], ["2026-08-31", "IMF agreement"]]],
+  "title": "Narrative risk in the third quarter of 2026",
+  "abstract": "The index falls to 52.5, but the narrative remains centred on debt. Markets have priced in the restructuring; the opportunity narrative is not recovering.",
+  "kf": [["52.5", "CNRI 2026Q3, high"], ["−5.4", "points over the quarter"], ["3,739", "articles analysed"], ["37.5", "opportunity narrative, down since January"]],
+  "bref": [
+   "The CNRI falls for the second quarter in a row (52.5 after 57.9), without returning to the level of a calm narrative (about 40).",
+   "The quarter plays out between mid-August and early September: the weekly index twice exceeds 69, the second time in the week the restructuring was announced, before falling back towards 34 at the end of September.",
+   "The opportunity narrative keeps declining (37.5): the IMF agreement has not yet changed the way the press talks about Senegal's economy.",
+   "The estimated growth shortfall of the most exposed sectors shrinks to about 0.2 point of annual growth."
+  ],
+  "events": [
+   "The Ministry of Finance publishes a consolidated debt bulletin on 14 July. On 28 August, Moody's cuts the sovereign rating from Caa1 to Caa2, with a negative outlook.",
+   "On 1 September, the government presents its debt treatment plan together with a staff-level agreement with the IMF on a USD 2.2 billion, 36-month programme. The restructuring is to go through a strengthened version of the G20 Common Framework and could cover nearly USD 5 billion of Eurobonds.",
+   "The bonds fall on the day of the announcement, then trade at around 50 to 52% of face value from September. On 15 September, President Faye and the IMF Managing Director welcome progress towards a new programme."
+  ],
+  "comp": [
+   "The decline comes mainly from risk concentration (−9.1 points) and tone (−6.4): once the restructuring is announced, coverage becomes more technical (timetable, creditors, IMF conditions) and less alarmist.",
+   "Market attention remains above average (60.2). Institutional credibility does not improve (50.0): the IMF agreement still awaits approval by its Executive Board and financing assurances."
+  ],
+  "sect": [
+   "Five sectors remain at critical risk: oil and gas, banking and insurance, energy and electricity, construction and infrastructure, and transport and port. Their estimated growth shortfall shrinks to about 0.2 point of annual growth, against 0.3 to 0.35 in the previous quarter.",
+   "For banks, the issue becomes the treatment of the government securities they hold; for construction, the pace of arrears payments in a budget under an IMF programme."
+  ],
+  "vig": [
+   "The meeting with external creditors and the decision of the IMF Executive Board.",
+   "Further rating agency action, made likely by the restructuring.",
+   "The crisis between the presidency and the parliamentary majority, which could shift the narrative back from technical to political."
+  ],
+  "old_title": "IMF agreement and restructuring announced: a more technical but still tense narrative",
+  "prev_txt": [
+   "The restructuring announcement moved the narrative from uncertainty to negotiation. The coming quarters will depend on the decision of the IMF Executive Board, the pace of talks with creditors and possible further downgrades, which the restructuring makes likely.",
+   "The main risk is political: a worsening of the crisis between the presidency and the parliamentary majority would shift the narrative back from technical to political. At the time of publication, the CNRI for 2026Q4 already stands at 58.3, above the model's central path."
+  ]
+ }
+]
