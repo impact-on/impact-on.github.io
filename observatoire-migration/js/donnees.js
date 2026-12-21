@@ -1,7 +1,7 @@
 // Onglet « Données » : base ouverte, téléchargements, aperçu, dictionnaire, citation et journal des versions.
 (function () {
   const B = 'data/base/';
-  const URL_BASE = 'https://ndoye20d.github.io/observatoire-migration/data/base/';
+  const URL_BASE = 'https://impact-on.github.io/observatoire-migration/data/base/';
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
   const nf = (n) => Number(n).toLocaleString('fr-FR');

@@ -1,6 +1,6 @@
 # Observatoire de la migration irrégulière au départ du Sénégal – base de données
 
-Éditeur : Impact ON · Site : https://ndoye20d.github.io/observatoire-migration/ (onglet « Données »)
+Éditeur : Impact ON · Site : https://impact-on.github.io/observatoire-migration/ (onglet « Données »)
 Contact : ndoye20d@gmail.com
 
 ## Contenu
@@ -16,7 +16,7 @@ Réutilisation libre, y compris commerciale, à condition de citer la source.
 
 ## Citation recommandée
 Voir `metadonnees.json` (champ `citation`), par exemple :
-Impact ON (2026). Observatoire de la migration irrégulière au départ du Sénégal – base de données, version AAAA-MM-JJ. https://ndoye20d.github.io/observatoire-migration/
+Impact ON (2026). Observatoire de la migration irrégulière au départ du Sénégal – base de données, version AAAA-MM-JJ. https://impact-on.github.io/observatoire-migration/
 
 ## Précautions
 Les bilans humains sont provisoires et peuvent diverger selon les sources (voir `statut_validation`).

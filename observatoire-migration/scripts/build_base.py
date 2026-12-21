@@ -14,7 +14,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RAC = os.path.dirname(ICI)
 DATA = os.path.join(RAC, 'data')
 BASE = os.path.join(DATA, 'base')
-URL = 'https://ndoye20d.github.io/observatoire-migration/'
+URL = 'https://impact-on.github.io/observatoire-migration/'
 TITRE = 'Observatoire de la migration irrégulière au départ du Sénégal – base de données'
 
 
