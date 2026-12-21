@@ -468,7 +468,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 @media print{.top,.hero,.aud,nav.tabs,footer,.nbtn,.rub>summary::after{display:none!important}.rub{border:0}}
 </style>
 <style>
-:root{--rm:light-dark(#0F4D3A,#8FDDB8);--rs:light-dark(#1B7A58,#4FB58A);--m1:light-dark(#257de0,#338ced);--m2:light-dark(#f47230,#e76624);--m3:light-dark(#00b894,#00a888)}
+:root{--sn:light-dark(#d9480f,#ff8a4c);--ci:light-dark(#8a9490,#7d8a85);--rm:light-dark(#0F4D3A,#8FDDB8);--rs:light-dark(#1B7A58,#4FB58A);--m1:light-dark(#257de0,#338ced);--m2:light-dark(#f47230,#e76624);--m3:light-dark(#00b894,#00a888)}
 .fin-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:18px 0}
 .fin-k div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}.fin-k b{display:block;font-family:var(--cond);font-size:28px;font-weight:500;line-height:1.1}.fin-k span{font-size:12.5px;color:var(--mut)}
 .fin-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
@@ -518,9 +518,20 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   </div>
   <div class="card" style="margin-top:16px">
    <h3>Senegal's risk premium over Côte d'Ivoire</h3>
-   <p class="m" style="margin:4px 0 8px;font-size:14.5px">Yield gap, in percentage points, between what Senegal and Côte d'Ivoire pay to borrow. The two countries share a currency, a central bank and the regional market, so the gap isolates Senegal-specific risk.</p>
-   <div class="leg"><span><i style="background:var(--m1)"></i>Regional market, 3-year securities (monthly average)</span><span><i style="background:var(--m2)"></i>Dollar eurobonds (end of quarter)</span></div>
-   <div class="chart" id="c-fin-p"><svg id="sv-fin-p" height="290" role="img" aria-label="Yield gap between Senegal and Côte d'Ivoire on the regional market and on eurobonds"></svg><div class="tip" id="tip-fin-p"></div></div>
+   <p class="m" style="margin:4px 0 8px;font-size:14.5px">The rate at which each country borrows. The shaded area between the curves is the risk premium: what Senegal pays on top of Côte d'Ivoire. The two countries share a currency, a central bank and the regional market, so this gap isolates Senegal-specific risk.</p>
+   <div class="leg"><span><i style="background:var(--sn)"></i>Senegal</span><span><i style="background:var(--ci)"></i>Côte d'Ivoire</span><span><i style="background:var(--sn);opacity:.18;height:10px"></i>Risk premium (gap between the two)</span></div>
+   <div class="fin-2" style="margin-top:6px">
+    <div>
+     <h4 class="fin-h4">Regional market, 3-year securities</h4>
+     <p class="fin-sub">Weighted average auction yield, monthly</p>
+     <div class="chart" id="c-fin-p"><svg id="sv-fin-p" height="260" role="img" aria-label="3-year yields of Senegal and Côte d'Ivoire on the regional market"></svg><div class="tip" id="tip-fin-p"></div></div>
+    </div>
+    <div>
+     <h4 class="fin-h4">Dollar eurobonds</h4>
+     <p class="fin-sub">Average secondary-market yield, end of quarter</p>
+     <div class="chart" id="c-fin-e"><svg id="sv-fin-e" height="260" role="img" aria-label="Dollar eurobond yields of Senegal and Côte d'Ivoire"></svg><div class="tip" id="tip-fin-e"></div></div>
+    </div>
+   </div>
    <div class="ana" id="ana-fin-p" aria-live="polite"></div>
   </div>
   <div class="g2" style="margin-top:16px">
@@ -1704,32 +1715,36 @@ function drawFinA(){
   const tw=tip.offsetWidth;let lx=xc(i)+bw/2+8;if(lx+tw>W_)lx=xc(i)-bw/2-tw-8;tip.style.left=Math.max(0,lx)+'px';tip.style.top='10px'};
  const hit=$('hit-fa');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none'});
 }
+function finPanel(id,A,regional){
+ const sv=$('sv-'+id),W_=sv.clientWidth||400,H=260,ml=44,mr=W_<420?62:70,mt=12,mb=28;
+ if(!A.length){sv.innerHTML='';return}
+ const t=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,d.length>7?+d.slice(8,10):15),t0=Date.UTC(2022,0,1),t1=Math.max(...A.map(x=>t(x.d)))+25*864e5;
+ const vs=A.flatMap(x=>[x.s,x.c]),st=Math.max(...vs)-Math.min(...vs)>8?4:Math.max(...vs)-Math.min(...vs)>4?2:1,lo=Math.floor(Math.min(...vs)/st)*st,hi=Math.ceil(Math.max(...vs)/st)*st;
+ const xs=v=>ml+(W_-ml-mr)*(v-t0)/(t1-t0),ys=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo)),G=(regional?125:200)*864e5;
+ let s='';for(let v=lo;v<=hi;v+=st)s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}%</text>`;
+ s+=`<line x1="${ml}" x2="${W_-mr}" y1="${H-mb}" y2="${H-mb}" stroke="var(--mut)"/>`;
+ for(let y=2023;y<=new Date(t1).getUTCFullYear();y++){const x=xs(Date.UTC(y,0,1));s+=`<line x1="${x}" x2="${x}" y1="${H-mb}" y2="${H-mb+4}" stroke="var(--mut)"/><text x="${x}" y="${H-9}" text-anchor="middle" font-size="11" fill="var(--mut)">${y}</text>`}
+ // segments continus
+ const segs=[];let cur=[];A.forEach((x,i)=>{if(i&&t(x.d)-t(A[i-1].d)>G){segs.push(cur);cur=[]}cur.push(x)});segs.push(cur);
+ segs.forEach(g=>{if(g.length<2)return;const top=g.map(x=>`${xs(t(x.d)).toFixed(1)} ${ys(x.s).toFixed(1)}`),bot=[...g].reverse().map(x=>`${xs(t(x.d)).toFixed(1)} ${ys(x.c).toFixed(1)}`);s+=`<path d="M${top.join('L')}L${bot.join('L')}Z" fill="var(--sn)" fill-opacity=".14"/>`});
+ const ln=(k,c,w)=>segs.forEach(g=>{if(g.length>1)s+=`<path d="M${g.map(x=>xs(t(x.d)).toFixed(1)+' '+ys(x[k]).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;if(!regional||g.length===1)g.forEach(x=>{s+=`<circle cx="${xs(t(x.d))}" cy="${ys(x[k])}" r="${regional?2.5:3.5}" fill="${c}" stroke="var(--card)" stroke-width="1.5"/>`})});
+ ln('c','var(--ci)',2);ln('s','var(--sn)',2.5);
+ const L=A[A.length-1];let yS=ys(L.s),yC=ys(L.c);if(Math.abs(yS-yC)<26){const m=(yS+yC)/2;yS=Math.min(yS,yC)===yS?m-13:m+13;yC=yS<m?m+13:m-13}
+ s+=`<text x="${W_-mr+6}" y="${yS+4}" font-size="11.5" font-weight="700" fill="var(--ink)">SEN ${f1(L.s)}%</text><text x="${W_-mr+6}" y="${yC+4}" font-size="11.5" fill="var(--mut)">CIV ${f1(L.c)}%</text>`;
+ s+=`<line id="xh-${id}" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/><rect id="hit-${id}" x="${ml}" y="0" width="${W_-ml-mr}" height="${H}" fill="transparent"/>`;
+ sv.innerHTML=s;const tip=$('tip-'+id),xh=$('xh-'+id);
+ const mv=ev=>{const b=sv.getBoundingClientRect(),x=Math.max(ml,Math.min(W_-mr,ev.clientX-b.left)),tt=t0+(x-ml)/(W_-ml-mr)*(t1-t0);let bx=null,bd=1e18;A.forEach(z=>{const d=Math.abs(t(z.d)-tt);if(d<bd){bd=d;bx=z}});
+  if(!bx||bd>(regional?25:60)*864e5){tip.style.display='none';xh.setAttribute('visibility','hidden');return}const X=xs(t(bx.d));
+  tip.innerHTML=`<b>${regional?MOIS[+bx.d.slice(5,7)-1]+' '+bx.d.slice(0,4):dFr(bx.d)}</b><br><span class="fin-dot" style="background:var(--sn)"></span>Senegal: ${pct(bx.s)}<br><span class="fin-dot" style="background:var(--ci)"></span>Côte d'Ivoire: ${pct(bx.c)}<br>Risk premium: <b>${bx.e>0?'+':''}${f2(bx.e)} pt</b>`;
+  xh.setAttribute('x1',X);xh.setAttribute('x2',X);xh.setAttribute('visibility','visible');tip.style.display='block';const tw=tip.offsetWidth;let lx=X+12;if(lx+tw>W_)lx=X-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top='12px'};
+ const hit=$('hit-'+id);hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')});
+}
 function drawFinP(){
- const sv=$('sv-fin-p'),W_=sv.clientWidth||600,H=290,ml=44,mr=W_<520?60:78,mt=14,mb=30;
  const R3=FIN.p.filter(x=>x.mk==='regional'&&x.mt==='3 ans'),EB=FIN.p.filter(x=>x.mk==='eurobonds_usd');
- if(!R3.length&&!EB.length){sv.innerHTML='';return}
- const t=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,d.length>7?+d.slice(8,10):15),all=[...R3,...EB],t0=Math.min(...all.map(x=>t(x.d)))-20*864e5,t1=Math.max(...all.map(x=>t(x.d)))+20*864e5;
- const mxv=Math.max(...all.map(x=>x.e)),mnv=Math.min(0,...all.map(x=>x.e)),st=mxv-mnv>10?4:mxv-mnv>4?2:1,lo=mnv>-st/2?Math.min(-.5,mnv-.2):Math.floor(mnv/st)*st,hi=Math.ceil(mxv/st)*st;
- const xs=v=>ml+(W_-ml-mr)*(v-t0)/(t1-t0),ys=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo));
- let s='';for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v===0?'var(--mut)':'var(--ln)'}" ${v===0?'':'stroke-dasharray="2 3"'}/><text x="${ml-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v>0?'+':''}${v}</text>`;
- for(let y=new Date(t0).getUTCFullYear()+1;y<=new Date(t1).getUTCFullYear();y++){const x=xs(Date.UTC(y,0,1));s+=`<line x1="${x}" x2="${x}" y1="${H-mb}" y2="${H-mb+4}" stroke="var(--mut)"/><text x="${x}" y="${H-10}" text-anchor="middle" font-size="11" fill="var(--mut)">${y}</text>`}
- const line=(a,c,r)=>{if(!a.length)return;let d='';a.forEach((x,i)=>{const gap=i&&t(x.d)-t(a[i-1].d)>(r?62:200)*864e5;d+=(i&&!gap?'L':'M')+xs(t(x.d)).toFixed(1)+' '+ys(x.e).toFixed(1)});s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;a.forEach(x=>{s+=`<circle cx="${xs(t(x.d))}" cy="${ys(x.e)}" r="${r?3:4.5}" fill="${c}" stroke="var(--card)" stroke-width="2"/>`});const l=a[a.length-1];return[ys(l.e),`${l.e>0?'+':''}${f1(l.e)} pt`]};
- const L1=line(R3,'var(--m1)',true),L2=line(EB,'var(--m2)',false),labs=[L1,L2].filter(Boolean);
- if(labs.length===2&&Math.abs(labs[0][0]-labs[1][0])<14){labs[0][0]+=labs[0][0]>labs[1][0]?7:-7;labs[1][0]+=labs[1][0]>labs[0][0]?7:-7}
- labs.forEach(([y,l])=>{s+=`<text x="${W_-mr+6}" y="${y+4}" font-size="12" font-weight="700" fill="var(--ink)">${l}</text>`});
- s+=`<line id="xh-fp" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/><rect id="hit-fp" x="${ml}" y="0" width="${W_-ml-mr}" height="${H}" fill="transparent"/>`;
- sv.innerHTML=s;const tip=$('tip-fin-p'),xh=$('xh-fp');
- const near=(a,tt,mx)=>{let b=null,bd=1e18;a.forEach(x=>{const d=Math.abs(t(x.d)-tt);if(d<bd){bd=d;b=x}});return bd<=mx*864e5?b:null};
- const mv=ev=>{const b=sv.getBoundingClientRect(),x=Math.max(ml,Math.min(W_-mr,ev.clientX-b.left)),tt=t0+(x-ml)/(W_-ml-mr)*(t1-t0);
-  const r=near(R3,tt,20),e=near(EB,tt,50);if(!r&&!e){tip.style.display='none';xh.setAttribute('visibility','hidden');return}
-  let h='';if(r)h+=`<b>${MOIS[+r.d.slice(5,7)-1]} ${r.d.slice(0,4)}</b> · regional market, 3 years<br>Senegal ${pct(r.s)} · Côte d'Ivoire ${pct(r.c)}<br>Gap <b>${r.e>0?'+':''}${f2(r.e)} pt</b>`;
-  if(e)h+=`${h?'<br><br>':''}<b>${dFr(e.d)}</b> · dollar eurobonds<br>Senegal ${pct(e.s)} · Côte d'Ivoire ${pct(e.c)}<br>Gap <b>${e.e>0?'+':''}${f2(e.e)} pt</b>`;
-  xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth;let lx=x+12;if(lx+tw>W_)lx=x-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top='16px'};
- const hit=$('hit-fp');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')});
- // Analyse
+ finPanel('fin-p',R3,true);finPanel('fin-e',EB,false);
  const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;let u=`<span class="al">Analysis</span><p>`;
- if(EB.length>1){const a=EB[0],b=EB[EB.length-1],mxE=EB.reduce((m,x)=>x.e>m.e?x:m,EB[0]);u+=`On international markets, the gap has jumped from ${f1(a.e)} points (${dFr(a.d)}) to ${f1(b.e)} points (${dFr(b.d)}), peaking at ${f1(mxE.e)} points on ${dFr(mxE.d)}: Senegal pays about ${pct(b.s)} on its dollar eurobonds, against ${pct(b.c)} for Côte d'Ivoire.`}
- if(R3.length>3){const r12=R3.slice(-12),o=R3.filter(x=>x.d<'2025-01');u+=` On the regional market, the premium remains far smaller: ${f1(avg(r12.map(x=>x.e)))} point on average over the last twelve months observed for 3-year securities${o.length?`, against ${f1(avg(o.map(x=>x.e)))} before 2025`:''}.`}
+ if(EB.length>1){const a=EB[0],b=EB[EB.length-1],mxE=EB.reduce((m,x)=>x.e>m.e?x:m,EB[0]);u+=`On dollar eurobonds, Senegal pays about ${pct(b.s)} (${dFr(b.d)}), against ${pct(b.c)} for Côte d'Ivoire: the gap has moved from ${f1(a.e)} point${a.e>=2?'s':''} (${dFr(a.d)}) to ${f1(b.e)} points, peaking at ${f1(mxE.e)} points on ${dFr(mxE.d)}.`}
+ if(R3.length>3){const r12=R3.slice(-12),o=R3.filter(x=>x.d<'2025-01'),L=R3[R3.length-1];u+=` On the regional market, the gap is far smaller: at 3 years, Senegal paid ${pct(L.s)} against ${pct(L.c)} for Côte d'Ivoire (${MOIS[+L.d.slice(5,7)-1]} ${L.d.slice(0,4)}), ${f1(avg(r12.map(x=>x.e)))} point more on average over the last twelve months observed${o.length?`, against ${f1(avg(o.map(x=>x.e)))} before 2025`:''}.`}
  if(EB.length&&R3.length)u+=` Regional investors, largely banks in the Union that can refinance with the BCEAO, therefore demand far less than international investors. For now this market cushions the shock, but it shifts the pressure onto domestic financing.`;
  $('ana-fin-p').innerHTML=u+'</p>';
 }
@@ -1743,7 +1758,7 @@ async function finBoot(){
  FIN.p=csvRows(tp).map(r=>({d:r.periode,mk:r.marche,mt:r.maturite,s:nOr(r.senegal_pct),c:nOr(r.cote_ivoire_pct),e:nOr(r.ecart_points)})).filter(r=>r.e!=null);
  finRender();drawFin();
 }
-const roFin=new ResizeObserver(()=>drawFin());roFin.observe($('c-fin-c'));roFin.observe($('c-fin-a'));roFin.observe($('c-fin-p'));roFin.observe($('c-fin-y'));
+const roFin=new ResizeObserver(()=>drawFin());roFin.observe($('c-fin-c'));roFin.observe($('c-fin-a'));roFin.observe($('c-fin-p'));roFin.observe($('c-fin-e'));roFin.observe($('c-fin-y'));
 
 function start(d){
  let st=d&&d.sc?d:null;if(!st){try{st=JSON.parse(localStorage.getItem('irnp-sn-en-v1'))}catch(e){}}

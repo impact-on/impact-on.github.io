@@ -537,23 +537,39 @@ BODY += [
     ('<p class="fin-sub">Rendement moyen pondéré selon la durée du titre : dernière adjudication et moyenne des quatre derniers trimestres</p>', '<p class="fin-sub">Weighted average yield by maturity: latest auction and average of the last four quarters</p>'),
     ('</span>Moyennes trimestrielles (plus pâle = plus ancienne)</span>', '</span>Quarterly averages (paler = older)</span>'),
     ("<h3>Prime de risque du Sénégal par rapport à la Côte d'Ivoire</h3>", "<h3>Senegal's risk premium over Côte d'Ivoire</h3>"),
-    ("Écart de rendement, en points de pourcentage, entre ce que paie le Sénégal et ce que paie la Côte d'Ivoire pour emprunter. Les deux pays partagent la monnaie, la banque centrale et le marché régional : l'écart isole le risque propre au Sénégal.</p>",
-     "Yield gap, in percentage points, between what Senegal and Côte d'Ivoire pay to borrow. The two countries share a currency, a central bank and the regional market, so the gap isolates Senegal-specific risk.</p>"),
-    ('</i>Marché régional, titres à 3 ans (moyenne mensuelle)</span>', '</i>Regional market, 3-year securities (monthly average)</span>'),
-    ('</i>Eurobonds en dollars (fin de trimestre)</span>', '</i>Dollar eurobonds (end of quarter)</span>'),
-    ('aria-label="Écart de rendement entre le Sénégal et la Côte d\'Ivoire sur le marché régional et sur les eurobonds"', 'aria-label="Yield gap between Senegal and Côte d\'Ivoire on the regional market and on eurobonds"'),
 ]
 JS += [
     ("fetch('../data/prime_risque_senegal.csv?v='", "fetch('../../data/prime_risque_senegal.csv?v='"),
     ("Les 20 dernières adjudications (${AU.length} depuis 2022). Montants en milliards de FCFA ; rendements en %, bons convertis en rendement.", "Latest 20 auctions (${AU.length} since 2022). Amounts in billions of CFA francs; yields in %, bills converted to yields."),
     ("<span>écart eurobonds Sénégal − Côte d'Ivoire (${dFr(e.d)})</span>", "<span>eurobond gap Senegal − Côte d'Ivoire (${dFr(e.d)})</span>"),
     ("tip.innerHTML=`<b>${a.q?'Moyenne '+a.d:dFr(a.d)}</b>`", "tip.innerHTML=`<b>${a.q?'Average '+a.d:dFr(a.d)}</b>`"),
-    ("· marché régional, 3 ans<br>Sénégal ${pct(r.s)} · Côte d'Ivoire ${pct(r.c)}<br>Écart <b>", "· regional market, 3 years<br>Senegal ${pct(r.s)} · Côte d'Ivoire ${pct(r.c)}<br>Gap <b>"),
-    ("· eurobonds en dollars<br>Sénégal ${pct(e.s)} · Côte d'Ivoire ${pct(e.c)}<br>Écart <b>", "· dollar eurobonds<br>Senegal ${pct(e.s)} · Côte d'Ivoire ${pct(e.c)}<br>Gap <b>"),
-    ("u+=`Sur les marchés internationaux, l'écart a bondi de ${f1(a.e)} point${a.e>=2?'s':''} (${dFr(a.d)}) à ${f1(b.e)} points (${dFr(b.d)}), avec un pic à ${f1(mxE.e)} points le ${dFr(mxE.d)} : le Sénégal paie environ ${pct(b.s)} sur ses eurobonds en dollars, contre ${pct(b.c)} pour la Côte d'Ivoire.`",
-     "u+=`On international markets, the gap has jumped from ${f1(a.e)} points (${dFr(a.d)}) to ${f1(b.e)} points (${dFr(b.d)}), peaking at ${f1(mxE.e)} points on ${dFr(mxE.d)}: Senegal pays about ${pct(b.s)} on its dollar eurobonds, against ${pct(b.c)} for Côte d'Ivoire.`"),
-    ("u+=` Sur le marché régional, la prime reste bien plus faible : ${f1(avg(r12.map(x=>x.e)))} point en moyenne sur les douze derniers mois observés pour les titres à 3 ans${o.length?`, contre ${f1(avg(o.map(x=>x.e)))} avant 2025`:''}.`",
-     "u+=` On the regional market, the premium remains far smaller: ${f1(avg(r12.map(x=>x.e)))} point on average over the last twelve months observed for 3-year securities${o.length?`, against ${f1(avg(o.map(x=>x.e)))} before 2025`:''}.`"),
     ("u+=` Les investisseurs régionaux, en grande partie des banques de l'Union qui peuvent se refinancer auprès de la BCEAO, exigent donc beaucoup moins que les investisseurs internationaux. Ce marché amortit pour l'instant le choc, mais il reporte la pression sur le financement intérieur.`",
      "u+=` Regional investors, largely banks in the Union that can refinance with the BCEAO, therefore demand far less than international investors. For now this market cushions the shock, but it shifts the pressure onto domestic financing.`"),
+]
+
+# ---- Prime de risque : deux panneaux Sénégal / Côte d'Ivoire ----
+BODY += [
+    ("Taux auquel chacun des deux pays emprunte. La zone colorée entre les courbes est la prime de risque : ce que le Sénégal paie en plus de la Côte d'Ivoire. Les deux pays partagent la monnaie, la banque centrale et le marché régional : cet écart isole le risque propre au Sénégal.</p>",
+     "The rate at which each country borrows. The shaded area between the curves is the risk premium: what Senegal pays on top of Côte d'Ivoire. The two countries share a currency, a central bank and the regional market, so this gap isolates Senegal-specific risk.</p>"),
+    ("</i>Sénégal</span><span><i style=\"background:var(--ci)\"></i>Côte d'Ivoire</span>", "</i>Senegal</span><span><i style=\"background:var(--ci)\"></i>Côte d'Ivoire</span>"),
+    ("</i>Prime de risque (écart entre les deux)</span>", "</i>Risk premium (gap between the two)</span>"),
+    ('<h4 class="fin-h4">Marché régional, titres à 3 ans</h4>', '<h4 class="fin-h4">Regional market, 3-year securities</h4>'),
+    ('<p class="fin-sub">Rendement moyen pondéré des adjudications, chaque mois</p>', '<p class="fin-sub">Weighted average auction yield, monthly</p>'),
+    ('aria-label="Rendement des titres à 3 ans du Sénégal et de la Côte d\'Ivoire sur le marché régional"', 'aria-label="3-year yields of Senegal and Côte d\'Ivoire on the regional market"'),
+    ('<h4 class="fin-h4">Eurobonds en dollars</h4>', '<h4 class="fin-h4">Dollar eurobonds</h4>'),
+    ('<p class="fin-sub">Rendement moyen sur le marché secondaire, en fin de trimestre</p>', '<p class="fin-sub">Average secondary-market yield, end of quarter</p>'),
+    ('aria-label="Rendement des eurobonds en dollars du Sénégal et de la Côte d\'Ivoire"', 'aria-label="Dollar eurobond yields of Senegal and Côte d\'Ivoire"'),
+]
+JS += [
+    ("</span>Sénégal : ${pct(bx.s)}<br>", "</span>Senegal: ${pct(bx.s)}<br>"),
+    ("</span>Côte d'Ivoire : ${pct(bx.c)}<br>Prime de risque : <b>", "</span>Côte d'Ivoire: ${pct(bx.c)}<br>Risk premium: <b>"),
+    ("u+=`Sur les eurobonds en dollars, le Sénégal paie environ ${pct(b.s)} (${dFr(b.d)}), contre ${pct(b.c)} pour la Côte d'Ivoire : l'écart est passé de ${f1(a.e)} point${a.e>=2?'s':''} (${dFr(a.d)}) à ${f1(b.e)} points, avec un pic à ${f1(mxE.e)} points le ${dFr(mxE.d)}.`",
+     "u+=`On dollar eurobonds, Senegal pays about ${pct(b.s)} (${dFr(b.d)}), against ${pct(b.c)} for Côte d'Ivoire: the gap has moved from ${f1(a.e)} point${a.e>=2?'s':''} (${dFr(a.d)}) to ${f1(b.e)} points, peaking at ${f1(mxE.e)} points on ${dFr(mxE.d)}.`"),
+    ("u+=` Sur le marché régional, l'écart reste bien plus faible : à 3 ans, le Sénégal a payé ${pct(L.s)} contre ${pct(L.c)} pour la Côte d'Ivoire (${MOIS[+L.d.slice(5,7)-1]} ${L.d.slice(0,4)}), soit ${f1(avg(r12.map(x=>x.e)))} point de plus en moyenne sur les douze derniers mois observés${o.length?`, contre ${f1(avg(o.map(x=>x.e)))} avant 2025`:''}.`",
+     "u+=` On the regional market, the gap is far smaller: at 3 years, Senegal paid ${pct(L.s)} against ${pct(L.c)} for Côte d'Ivoire (${MOIS[+L.d.slice(5,7)-1]} ${L.d.slice(0,4)}), ${f1(avg(r12.map(x=>x.e)))} point more on average over the last twelve months observed${o.length?`, against ${f1(avg(o.map(x=>x.e)))} before 2025`:''}.`"),
+]
+JS += [
+    ('font-size="11" fill="var(--mut)">${v} %</text>`;\n s+=`<line x1="${ml}" x2="${W_-mr}" y1="${H-mb}"', 'font-size="11" fill="var(--mut)">${v}%</text>`;\n s+=`<line x1="${ml}" x2="${W_-mr}" y1="${H-mb}"'),
+    ('fill="var(--ink)">SEN ${f1(L.s)} %</text>', 'fill="var(--ink)">SEN ${f1(L.s)}%</text>'),
+    ('fill="var(--mut)">CIV ${f1(L.c)} %</text>', 'fill="var(--mut)">CIV ${f1(L.c)}%</text>'),
 ]
