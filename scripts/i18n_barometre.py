@@ -501,3 +501,14 @@ JS += [
     ("+(lastD&&lastD.cv!=null?`<div><b>${f1(lastD.cv)} %</b>", "+(lastD&&lastD.cv!=null?`<div><b>${f1(lastD.cv)}%</b>"),
     ("<td class=\"n\">${r.cv==null?'—':f1(r.cv)+' %'}</td>", "<td class=\"n\">${r.cv==null?'—':f1(r.cv)+'%'}</td>"),
 ]
+
+# ---- Courbes des notations ----
+BODY += [
+    ('<h3>Évolution des notes souveraines du Sénégal</h3>', "<h3>Senegal's sovereign ratings over time</h3>"),
+    ('aria-label="Évolution des notes de Moody\'s et de S&amp;P depuis 2022"', 'aria-label="Moody\'s and S&amp;P ratings since 2022"'),
+]
+JS += [
+    ("${p.d>'2022-01-01'?' (depuis le '+dFr(p.d)+')':''}", "${p.d>'2022-01-01'?' (since '+dFr(p.d)+')':''}"),
+    ("st.map(x=>`${esc(x.ag)} est passée de ${esc(x.n0)} à ${esc(x.n1)}, soit ${x.dk} cran${x.dk>1?'s':''} perdu${x.dk>1?'s':''}${x.f?`, le premier abaissement datant du ${dFr(x.f)}`:''}`).join(' ; ')+`. Les deux courbes descendent par paliers rapprochés depuis fin 2024 : la note du Sénégal se situe désormais au bas de l'échelle, juste au-dessus des niveaux de défaut, ce qui traduit un risque de non-remboursement jugé élevé par les agences.</p>`;",
+     "st.map(x=>`${esc(x.ag)} has moved from ${esc(x.n0)} to ${esc(x.n1)}, a loss of ${x.dk} notch${x.dk>1?'es':''}${x.f?`, with the first downgrade on ${dFr(x.f)}`:''}`).join('; ')+`. Both curves have stepped down in quick succession since late 2024: Senegal's rating now sits at the bottom of the scale, just above default levels, reflecting a repayment risk the agencies judge to be high.</p>`;"),
+]
