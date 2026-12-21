@@ -1,0 +1,96 @@
+periode,marche,maturite,senegal_pct,cote_ivoire_pct,ecart_points
+2023-04,regional,3 ans,6.49,6.509,-0.019
+2023-04,regional,court,5.875,6.395,-0.519
+2023-05,regional,3 ans,7.11,7.239,-0.13
+2023-05,regional,court,6.481,6.444,0.037
+2023-06,regional,3 ans,7.386,7.021,0.365
+2023-06,regional,5 ans,7.276,6.8,0.476
+2023-06,regional,court,6.788,6.846,-0.058
+2024-01,regional,3 ans,7.52,7.275,0.245
+2024-01,regional,court,7.238,6.792,0.446
+2024-02,regional,3 ans,7.64,7.297,0.343
+2024-02,regional,court,7.063,6.952,0.111
+2024-03,regional,3 ans,7.73,7.435,0.295
+2024-03,regional,5 ans,7.61,7.63,-0.02
+2024-03,regional,court,7.429,7.037,0.392
+2024-07,regional,court,6.705,6.798,-0.093
+2024-09,regional,3 ans,7.85,7.601,0.249
+2024-09,regional,court,7.139,5.195,1.944
+2024-10,regional,3 ans,7.886,7.622,0.264
+2024-10,regional,5 ans,7.79,7.597,0.194
+2024-10,regional,court,7.285,6.02,1.264
+2024-11,regional,3 ans,7.89,7.633,0.257
+2024-11,regional,court,7.028,5.21,1.818
+2024-12,regional,3 ans,7.564,7.308,0.256
+2024-12,regional,5 ans,7.714,7.235,0.478
+2024-12,regional,court,7.371,6.394,0.977
+2025-01,regional,3 ans,7.911,7.362,0.549
+2025-01,regional,5 ans,7.77,7.622,0.148
+2025-01,regional,court,7.347,6.72,0.627
+2025-02,regional,3 ans,7.94,7.372,0.568
+2025-02,regional,5 ans,7.85,7.577,0.272
+2025-02,regional,court,7.25,6.773,0.478
+2025-03,regional,3 ans,7.97,7.609,0.361
+2025-03,regional,5 ans,7.8,7.475,0.325
+2025-03,regional,court,7.314,6.866,0.448
+2025-04,regional,court,7.146,6.77,0.376
+2025-05,regional,3 ans,7.654,7.609,0.046
+2025-05,regional,5 ans,7.727,7.3,0.427
+2025-05,regional,court,7.221,7.049,0.172
+2025-06,regional,3 ans,7.517,7.328,0.189
+2025-06,regional,court,7.233,6.533,0.7
+2025-07,regional,3 ans,7.182,7.417,-0.235
+2025-07,regional,5 ans,7.574,7.578,-0.005
+2025-07,regional,court,7.154,6.322,0.832
+2025-08,regional,3 ans,7.72,7.231,0.489
+2025-08,regional,5 ans,7.529,7.422,0.107
+2025-08,regional,court,7.06,7.02,0.04
+2025-09,regional,3 ans,7.71,6.296,1.414
+2025-09,regional,5 ans,7.49,7.429,0.061
+2025-09,regional,court,7.21,5.848,1.362
+2025-10,regional,3 ans,7.597,6.99,0.607
+2025-10,regional,5 ans,7.463,7.4,0.063
+2025-10,regional,court,7.023,5.4,1.623
+2025-11,regional,3 ans,6.995,7.0,-0.005
+2025-11,regional,5 ans,7.45,7.29,0.16
+2025-11,regional,court,7.311,5.164,2.148
+2025-12,regional,court,7.327,4.507,2.82
+2026-01,regional,3 ans,7.399,6.734,0.666
+2026-01,regional,5 ans,7.745,7.3,0.445
+2026-01,regional,court,7.137,6.524,0.613
+2026-02,regional,3 ans,7.724,6.833,0.891
+2026-02,regional,5 ans,7.713,7.293,0.42
+2026-02,regional,7 ans et +,7.772,6.452,1.32
+2026-03,regional,3 ans,7.832,6.916,0.916
+2026-03,regional,5 ans,7.64,7.231,0.409
+2026-03,regional,7 ans et +,7.59,7.3,0.29
+2026-03,regional,court,6.899,5.251,1.649
+2026-04,regional,3 ans,7.858,6.34,1.518
+2026-04,regional,5 ans,7.761,7.111,0.65
+2026-04,regional,court,6.851,4.486,2.365
+2026-05,regional,3 ans,8.085,6.408,1.677
+2026-05,regional,5 ans,7.797,7.109,0.688
+2026-05,regional,court,7.195,3.944,3.252
+2026-06,regional,3 ans,7.994,6.747,1.248
+2026-06,regional,5 ans,7.93,7.111,0.819
+2026-06,regional,7 ans et +,7.835,7.33,0.505
+2026-06,regional,court,7.725,3.651,4.074
+2026-07,regional,3 ans,7.97,6.61,1.36
+2026-07,regional,5 ans,8.09,7.135,0.955
+2026-07,regional,court,7.266,3.457,3.809
+2026-08,regional,3 ans,7.768,6.464,1.304
+2026-08,regional,5 ans,8.225,7.092,1.132
+2026-08,regional,court,7.918,3.9,4.018
+2026-09,regional,3 ans,7.6,6.315,1.286
+2026-09,regional,5 ans,8.111,7.059,1.052
+2026-09,regional,court,7.92,4.06,3.86
+2024-03-28,eurobonds_usd,toutes,9.215,7.75,1.464
+2024-09-30,eurobonds_usd,toutes,9.042,7.136,1.906
+2024-12-27,eurobonds_usd,toutes,10.048,7.656,2.392
+2025-03-31,eurobonds_usd,toutes,11.183,7.819,3.364
+2025-06-30,eurobonds_usd,toutes,13.584,7.875,5.709
+2025-09-30,eurobonds_usd,toutes,11.912,6.951,4.961
+2025-12-31,eurobonds_usd,toutes,16.628,6.529,10.099
+2026-03-31,eurobonds_usd,toutes,17.937,7.265,10.673
+2026-06-30,eurobonds_usd,toutes,20.674,6.325,14.35
+2026-09-30,eurobonds_usd,toutes,20.015,7.229,12.786

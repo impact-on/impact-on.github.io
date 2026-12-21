@@ -449,8 +449,6 @@ BODY += [
     ('IRNP trimestriel</span>', 'Quarterly CNRI</span>'),
     ('<h3>Historique des notations</h3>', '<h3>Rating history</h3>'),
     ('<h3>Sources et mise à jour</h3>', '<h3>Sources and updates</h3>'),
-    ("<p>Les résultats d'adjudication proviennent des fiches « Émission » publiées par UMOA-Titres (umoatitres.org) ; les notations, des communiqués de Moody's et de S&amp;P. Le site UMOA-Titres n'autorise pas la collecte automatique : le tableau est complété à la main après chaque adjudication. L'historique antérieur à novembre 2026 est en cours de saisie.</p>",
-     "<p>Auction results come from the “Émission” pages published by UMOA-Titres (umoatitres.org); ratings come from Moody's and S&amp;P announcements. The UMOA-Titres website does not allow automated collection, so the table is updated by hand after each auction. History before November 2026 is still being entered.</p>"),
     ('<li>Ouvrir le fichier <a id="fin-edit-a"', '<li>Open the file <a id="fin-edit-a"'),
     ('>adjudications_senegal.csv</a> (ou <a id="fin-edit-n"', '>adjudications_senegal.csv</a> (or <a id="fin-edit-n"'),
     ('>notations_senegal.csv</a>) sur GitHub.</li>', '>notations_senegal.csv</a>) on GitHub.</li>'),
@@ -475,7 +473,6 @@ JS += [
      "u+=` On the maturity tracked longest, the yield has moved from ${pct(old[0].y)} (${dFr(old[0].d)}) to ${pct(old[1].y)}, a change of ${sg(old[1].y-old[0].y)} point${Math.abs(old[1].y-old[0].y)>=2?'s':''}.`;"),
     ("u+=` Sur les douze derniers mois saisis, le taux de couverture moyen est de ${f1(avg(cvs))} %${avg(cvs)<120?' : la demande des investisseurs couvre tout juste les montants recherchés':''}.`;",
      "u+=` Over the last twelve months entered, the average bid-to-cover ratio is ${f1(avg(cvs))}%${avg(cvs)<120?': investor demand barely covers the amounts sought':''}.`;"),
-    ("u+=` Série encore courte : l'historique est complété au fil des saisies.`}", "u+=` The series is still short: history is being added as data are entered.`}"),
     ("const pct=x=>x==null?'—':f2(x)+' %';", "const pct=x=>x==null?'—':f2(x)+'%';"),
     ('font-size="14" fill="var(--mut)">Aucun rendement saisi</text>', 'font-size="14" fill="var(--mut)">No yields entered</text>'),
     ("fetch('../data/adjudications_senegal.csv?v='", "fetch('../../data/adjudications_senegal.csv?v='"),
@@ -506,10 +503,7 @@ JS += [
 # ---- Adjudications : nouvelle présentation ----
 BODY += [
     ('<h3>Adjudications du Trésor sur le marché régional</h3>', '<h3>Treasury auctions on the regional market</h3>'),
-    ('<h4 class="fin-h4">Courbe des taux à chaque adjudication</h4>', '<h4 class="fin-h4">Yield curve at each auction</h4>'),
-    ('<p class="fin-sub">Rendement moyen pondéré selon la durée du titre, adjudications des douze derniers mois</p>', '<p class="fin-sub">Weighted average yield by maturity, auctions over the last twelve months</p>'),
     ('<span id="fin-ylast">Dernière adjudication</span>', '<span id="fin-ylast">Latest auction</span>'),
-    ('</span>Précédentes (plus pâle = plus ancienne)</span>', '</span>Earlier auctions (paler = older)</span>'),
     ('aria-label="Rendement obtenu selon la durée du titre, pour chaque adjudication"', 'aria-label="Yield by maturity at each auction"'),
     ('<h4 class="fin-h4">Montants recherchés et levés</h4>', '<h4 class="fin-h4">Amounts sought and raised</h4>'),
     ('<p class="fin-sub">En milliards de FCFA ; au-dessus, le taux de couverture (demande des investisseurs rapportée au montant recherché)</p>', '<p class="fin-sub">Billions of CFA francs; above each bar, the bid-to-cover ratio (investor demand relative to the amount sought)</p>'),
@@ -520,7 +514,6 @@ BODY += [
 ]
 JS += [
     ('<th>Date</th><th class="n">Recherché</th><th class="n">Levé</th><th class="n">Couverture</th><th class="n">12 mois</th><th class="n">3 ans</th><th class="n">5 ans +</th>', '<th>Date</th><th class="n">Sought</th><th class="n">Raised</th><th class="n">Cover</th><th class="n">12 months</th><th class="n">3 years</th><th class="n">5 years +</th>'),
-    ("Montants en milliards de FCFA ; rendements en %. Cliquer sur une date ouvre la fiche UMOA-Titres.", "Amounts in billions of CFA francs; yields in %. Click a date to open the UMOA-Titres page."),
     ('<div class="lab">Dernière adjudication</div>', '<div class="lab">Latest auction</div>'),
     ('<span>date</span>', '<span>date</span>'),
     ('<span>Mds recherchés</span>', '<span>bn sought</span>'),
@@ -534,4 +527,33 @@ JS += [
     ("<b>${la.cv==null?'—':f1(la.cv)+' %'}</b><span>bid-to-cover</span>", "<b>${la.cv==null?'—':f1(la.cv)+'%'}</b><span>bid-to-cover</span>"),
     ("<td class=\"n\">${a.cv==null?'—':f1(a.cv)+' %'}</td>", "<td class=\"n\">${a.cv==null?'—':f1(a.cv)+'%'}</td>"),
     ("font-weight=\"700\" fill=\"var(--ink)\">${f1(a.cv)} %</text>", "font-weight=\"700\" fill=\"var(--ink)\">${f1(a.cv)}%</text>"),
+]
+
+# ---- Bulletins UMOA-Titres et prime de risque ----
+BODY += [
+    ("<p>Les résultats d'adjudication et les rendements des eurobonds proviennent des bulletins statistiques trimestriels d'UMOA-Titres (umoatitres.org), disponibles du 2<sup>e</sup> trimestre 2023 au 3<sup>e</sup> trimestre 2026 (trimestres manquants : T3 et T4 2023, T2 2024) ; les adjudications plus récentes, des fiches « Émission » ; les notations, des communiqués de Moody's et de S&amp;P. Les bons (BAT) sont cotés en taux d'escompte : ils sont convertis en rendement pour être comparés aux obligations. Le site UMOA-Titres n'autorise pas la collecte automatique : les adjudications postérieures au dernier bulletin sont saisies à la main.</p>",
+     "<p>Auction results and eurobond yields come from UMOA-Titres' quarterly statistical bulletins (umoatitres.org), available from Q2 2023 to Q3 2026 (missing quarters: Q3 and Q4 2023, Q2 2024); more recent auctions come from the “Émission” pages; ratings come from Moody's and S&amp;P announcements. Treasury bills (BAT) are quoted as discount rates and are converted to yields so they can be compared with bonds. The UMOA-Titres website does not allow automated collection, so auctions after the latest bulletin are entered by hand.</p>"),
+    ('<h4 class="fin-h4">Courbe des taux</h4>', '<h4 class="fin-h4">Yield curve</h4>'),
+    ('<p class="fin-sub">Rendement moyen pondéré selon la durée du titre : dernière adjudication et moyenne des quatre derniers trimestres</p>', '<p class="fin-sub">Weighted average yield by maturity: latest auction and average of the last four quarters</p>'),
+    ('</span>Moyennes trimestrielles (plus pâle = plus ancienne)</span>', '</span>Quarterly averages (paler = older)</span>'),
+    ("<h3>Prime de risque du Sénégal par rapport à la Côte d'Ivoire</h3>", "<h3>Senegal's risk premium over Côte d'Ivoire</h3>"),
+    ("Écart de rendement, en points de pourcentage, entre ce que paie le Sénégal et ce que paie la Côte d'Ivoire pour emprunter. Les deux pays partagent la monnaie, la banque centrale et le marché régional : l'écart isole le risque propre au Sénégal.</p>",
+     "Yield gap, in percentage points, between what Senegal and Côte d'Ivoire pay to borrow. The two countries share a currency, a central bank and the regional market, so the gap isolates Senegal-specific risk.</p>"),
+    ('</i>Marché régional, titres à 3 ans (moyenne mensuelle)</span>', '</i>Regional market, 3-year securities (monthly average)</span>'),
+    ('</i>Eurobonds en dollars (fin de trimestre)</span>', '</i>Dollar eurobonds (end of quarter)</span>'),
+    ('aria-label="Écart de rendement entre le Sénégal et la Côte d\'Ivoire sur le marché régional et sur les eurobonds"', 'aria-label="Yield gap between Senegal and Côte d\'Ivoire on the regional market and on eurobonds"'),
+]
+JS += [
+    ("fetch('../data/prime_risque_senegal.csv?v='", "fetch('../../data/prime_risque_senegal.csv?v='"),
+    ("Les 20 dernières adjudications (${AU.length} depuis 2022). Montants en milliards de FCFA ; rendements en %, bons convertis en rendement.", "Latest 20 auctions (${AU.length} since 2022). Amounts in billions of CFA francs; yields in %, bills converted to yields."),
+    ("<span>écart eurobonds Sénégal − Côte d'Ivoire (${dFr(e.d)})</span>", "<span>eurobond gap Senegal − Côte d'Ivoire (${dFr(e.d)})</span>"),
+    ("tip.innerHTML=`<b>${a.q?'Moyenne '+a.d:dFr(a.d)}</b>`", "tip.innerHTML=`<b>${a.q?'Average '+a.d:dFr(a.d)}</b>`"),
+    ("· marché régional, 3 ans<br>Sénégal ${pct(r.s)} · Côte d'Ivoire ${pct(r.c)}<br>Écart <b>", "· regional market, 3 years<br>Senegal ${pct(r.s)} · Côte d'Ivoire ${pct(r.c)}<br>Gap <b>"),
+    ("· eurobonds en dollars<br>Sénégal ${pct(e.s)} · Côte d'Ivoire ${pct(e.c)}<br>Écart <b>", "· dollar eurobonds<br>Senegal ${pct(e.s)} · Côte d'Ivoire ${pct(e.c)}<br>Gap <b>"),
+    ("u+=`Sur les marchés internationaux, l'écart a bondi de ${f1(a.e)} points (${dFr(a.d)}) à ${f1(b.e)} points (${dFr(b.d)}), avec un pic à ${f1(mxE.e)} points le ${dFr(mxE.d)} : le Sénégal paie environ ${pct(b.s)} sur ses eurobonds en dollars, contre ${pct(b.c)} pour la Côte d'Ivoire.`",
+     "u+=`On international markets, the gap has jumped from ${f1(a.e)} points (${dFr(a.d)}) to ${f1(b.e)} points (${dFr(b.d)}), peaking at ${f1(mxE.e)} points on ${dFr(mxE.d)}: Senegal pays about ${pct(b.s)} on its dollar eurobonds, against ${pct(b.c)} for Côte d'Ivoire.`"),
+    ("u+=` Sur le marché régional, la prime reste bien plus faible : ${f1(avg(r12.map(x=>x.e)))} point en moyenne sur les douze derniers mois observés pour les titres à 3 ans${o.length?`, contre ${f1(avg(o.map(x=>x.e)))} avant 2025`:''}.`",
+     "u+=` On the regional market, the premium remains far smaller: ${f1(avg(r12.map(x=>x.e)))} point on average over the last twelve months observed for 3-year securities${o.length?`, against ${f1(avg(o.map(x=>x.e)))} before 2025`:''}.`"),
+    ("u+=` Les investisseurs régionaux, en grande partie des banques de l'Union qui peuvent se refinancer auprès de la BCEAO, exigent donc beaucoup moins que les investisseurs internationaux. Ce marché amortit pour l'instant le choc, mais il reporte la pression sur le financement intérieur.`",
+     "u+=` Regional investors, largely banks in the Union that can refinance with the BCEAO, therefore demand far less than international investors. For now this market cushions the shock, but it shifts the pressure onto domestic financing.`"),
 ]
