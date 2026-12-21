@@ -226,6 +226,11 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 .db b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .scen p{font-size:14.5px;margin:10px 0 0}
 .ft td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.vig2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:26px;align-items:start}@media(max-width:820px){.vig2{grid-template-columns:1fr}}
+.vig-v{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.vig-v b{font-family:var(--cond);font-size:54px;font-weight:500;line-height:1}.vig-v span{color:var(--mut)}
+.vig-lvl{font-style:normal;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-left:6px}
+.vig-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 10px}.vig-cells div{border-radius:6px;padding:6px 2px;text-align:center;font-size:11.5px;border:1px solid var(--ln)}.vig-cells div.on{background:var(--g6);color:#fff;border-color:var(--g6)}.vig-cells div b{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.vig-key{list-style:none;padding:0;margin:8px 0 0;font-size:13.5px}.vig-key li{margin:5px 0;padding-left:18px;position:relative}.vig-key i{position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:50%}
 .dimgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin-top:12px}
 .dimc{border:1px solid var(--ln);border-radius:12px;padding:10px 12px 4px;position:relative}.dimc h4{margin:0;font-size:13.5px;font-weight:600;line-height:1.25}.dimc .dw{font-size:11.5px;color:var(--mut);font-weight:400}
 .dimc .dv{font-family:var(--cond);font-size:26px;font-weight:500;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}.dimc .dv small{font-size:12.5px;color:var(--mut);font-family:inherit;margin-left:6px}
@@ -262,6 +267,27 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <div class="ana" id="ana-comp" aria-live="polite"></div>
     </div>
    </div>
+  </div>
+  <div class="card vig" style="margin-top:20px">
+   <h3 style="margin-top:0">Vigilance indicator: is negative tone lasting?</h3>
+   <p class="m sm" style="margin:2px 0 10px">Number of months, out of the last six, in which press coverage of the Senegalese economy was more negative than normal (above 50 on the “Media tone” dimension). Thresholds calibrated on eight African countries, 2022-2026.</p>
+   <div class="vig2">
+    <div>
+     <div class="vig-v"><b id="vig-n">–</b><span>months out of 6</span><em id="vig-lvl" class="vig-lvl">–</em></div>
+     <div class="vig-cells" id="vig-cells"></div>
+     <ul class="vig-key">
+      <li><i style="background:var(--ok)"></i><b>0 to 2 months, normal</b>: a downgrade followed in 11% of cases</li>
+      <li><i style="background:var(--wa)"></i><b>3 or 4 months, vigilance</b>: 18% of cases</li>
+      <li><i style="background:var(--cr)"></i><b>5 or 6 months, alert</b>: 35% of cases, and no upgrade</li>
+     </ul>
+     <p class="m sm" style="margin:6px 0 0">Share of six-month windows followed, within six months, by a downgrade from S&amp;P, Moody's or Fitch (8 countries, 400 monthly observations).</p>
+    </div>
+    <div>
+     <div class="chart" id="c-vig"><svg id="sv-vig" height="230" role="img" aria-label="Senegal's vigilance indicator since 2022, with rating downgrades"></svg><div class="tip" id="tip-vig"></div></div>
+     <div class="leg" style="margin-top:2px"><span><i style="background:var(--g6)"></i>Months of negative tone out of the last six</span><span><b style="color:var(--cr);margin-right:6px">▼</b>Rating downgrade (Moody's or S&amp;P)</span></div>
+    </div>
+   </div>
+   <div class="ana" id="ana-vig" aria-live="polite"></div>
   </div>
   <div class="card" style="margin-top:20px">
     <h3 style="margin-top:0">CNRI by dimension over time</h3>
@@ -1201,6 +1227,68 @@ periode,marche,maturite,senegal_pct,cote_ivoire_pct,ecart_points
 2026-06-30,eurobonds_usd,toutes,20.674,6.325,14.35
 2026-09-30,eurobonds_usd,toutes,20.015,7.229,12.786
 </script>
+<script type="text/plain" id="vig-snap">
+mois,articles,tonalite
+2022-01,1851,46.31
+2022-02,3831,64.39
+2022-03,2260,49.52
+2022-04,2230,62.34
+2022-05,3804,77.76
+2022-06,5191,62.16
+2022-07,2078,55.22
+2022-08,1933,44.96
+2022-09,2341,55.62
+2022-10,2569,18.71
+2022-11,4373,46.97
+2022-12,2788,41.67
+2023-01,5082,82.77
+2023-02,3591,74.1
+2023-03,3053,73.25
+2023-04,1452,65.31
+2023-05,1502,26.52
+2023-06,2125,62.32
+2023-07,1700,50.72
+2023-08,1980,37.81
+2023-09,1507,40.22
+2023-10,1628,24.14
+2023-11,1496,36.01
+2023-12,1218,49.82
+2024-01,1112,42.32
+2024-02,1193,54.35
+2024-03,1619,60.71
+2024-04,1242,55.56
+2024-05,1060,37.3
+2024-06,1347,38.18
+2024-07,1198,49.84
+2024-08,1364,36.39
+2024-09,2340,0.0
+2024-10,1342,41.01
+2024-11,1283,63.7
+2024-12,1341,50.78
+2025-01,1112,37.23
+2025-02,1093,43.14
+2025-03,993,48.76
+2025-04,1195,42.17
+2025-05,1238,36.77
+2025-06,556,35.66
+2025-07,1780,48.14
+2025-08,1516,63.87
+2025-09,1305,50.57
+2025-10,1671,52.54
+2025-11,1500,47.17
+2025-12,1565,45.79
+2026-01,1174,37.61
+2026-02,940,54.54
+2026-03,1264,59.21
+2026-04,1519,66.48
+2026-05,1534,64.97
+2026-06,1751,45.63
+2026-07,1524,44.65
+2026-08,1222,58.06
+2026-09,993,59.88
+2026-10,581,58.45
+2026-11,260,73.86
+</script>
 <script type="text/plain" id="fin-snap-n">
 date,agence,note
 2022-01-01,Moody's,Ba3
@@ -1555,6 +1643,46 @@ function renderCounter(){
  sv.onpointermove=e=>{const r=e.target.closest('rect');if(!r){tip.hidden=true;return}const x=qs[+r.dataset.i],b=box.getBoundingClientRect(),rr=r.getBoundingClientRect();tip.hidden=false;tip.innerHTML=`<b>${x.q}</b> · ${nfmt(x.articles)} articles${x.partial?' (to date)':''}`;tip.style.left=(rr.left+rr.width/2-b.left)+'px';tip.style.top=(rr.top-b.top)+'px'};
  sv.onpointerleave=()=>tip.hidden=true;
 }
+let VIG=null;
+async function vigBoot(){
+ let t=null;try{const r=await fetch('../../data/tonalite_mensuelle_senegal.csv?v='+Date.now(),{cache:'no-store'});if(r.ok)t=await r.text()}catch(e){}
+ if(!t||!/^mois,/.test(t))t=$('vig-snap').textContent;
+ const M=csvRows(t).map(r=>({m:r.mois,v:+r.tonalite})).filter(r=>!isNaN(r.v));
+ // mois plus récents : agrégés à partir des semaines du scan quotidien (semaines assez fournies en articles)
+ const last=M.length?M[M.length-1].m:'',wk=(DATA&&DATA.weeks||[]).filter(x=>x.articles>0),med=[...wk].map(x=>x.articles).sort((a,b)=>a-b)[Math.floor(wk.length/2)]||0,acc={};
+ wk.filter(x=>x.articles>=.4*med&&x.week.slice(0,7)>last).forEach(x=>{const k=x.week.slice(0,7);(acc[k]=acc[k]||[0,0,0]);acc[k][0]+=x.T*x.articles;acc[k][1]+=x.articles;acc[k][2]++});
+ Object.keys(acc).sort().forEach(k=>{if(acc[k][2]>=2)M.push({m:k,v:acc[k][0]/acc[k][1],w:true})});
+ M.forEach((x,i)=>{x.p=i>=5?M.slice(i-5,i+1).filter(y=>y.v>50).length:null});VIG=M;vigRender();
+}
+const vigLvl=n=>n>=5?['Alert','var(--cr)','#fff']:n>=3?['Vigilance','var(--wa)','#0b0b0b']:['Normal','var(--ok)','#fff'];
+function vigRender(){
+ if(!VIG||!VIG.length)return;const L=VIG[VIG.length-1],n=L.p,lv=vigLvl(n),six=VIG.slice(-6);
+ $('vig-n').textContent=n;const e=$('vig-lvl');e.textContent=lv[0];e.style.background=lv[1];e.style.color=lv[2];
+ $('vig-cells').innerHTML=six.map(x=>`<div class="${x.v>50?'on':''}" title="${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}: ${f1(x.v)}"><b>${f1(x.v)}</b>${MOIS[+x.m.slice(5,7)-1]}${x.w?'*':''}</div>`).join('');
+ drawVig();
+ const dg=(FIN&&FIN.n||[]).filter((x,i,a)=>a.slice(0,i).some(p=>p.ag===x.ag)).map(x=>x.d.slice(0,7));
+ const atDg=dg.map(m=>{const r=VIG.find(x=>x.m===m);return r&&r.p!=null?r.p:null}).filter(v=>v!=null);
+ let t=`<span class="al">Analysis</span><p>Over the last six months (${MOIS[+six[0].m.slice(5,7)-1]} ${six[0].m.slice(0,4)} to ${MOIS[+L.m.slice(5,7)-1]} ${L.m.slice(0,4)}), tone was more negative than normal in ${n} month${n>1?'s':''}: “${lv[0].toLowerCase()}” level.`;
+ t+=n>=5?` In the eight countries studied, such lasting strain was followed by a downgrade in more than one case in three over the next six months, and never by an upgrade.`:n>=3?` This intermediate level is not yet an alert, but one more negative month would take it to the threshold at which, in the countries studied, downgrades become markedly more frequent.`:` At this level, the narrative signals no particular pressure on the rating.`;
+ if(atDg.length)t+=` A caveat for Senegal, however: at the time of its ${atDg.length} downgrades since 2024, the indicator stood at ${f1(atDg.reduce((a,b)=>a+b,0)/atDg.length)} months out of 6 on average. Several decisions, notably in 2025, responded first to the public debt audit, while the press remained relatively calm. The indicator complements the analysis of fundamentals; it does not replace it.`;
+ if(L.w)t+=' * Current or recent month estimated from the weekly scan.';
+ $('ana-vig').innerHTML=t+'</p>';
+}
+function drawVig(){
+ const sv=$('sv-vig');if(!sv||!VIG)return;const W_=sv.clientWidth||520,H=230,ml=26,mr=10,mt=10,mb=26,A=VIG.filter(x=>x.p!=null),n=A.length;if(!n)return;
+ const bw=(W_-ml-mr)/n,xs=i=>ml+bw*(i+.5),ys=v=>mt+(H-mt-mb)*(1-v/6);
+ let s='';[[0,2.5,'var(--ok)'],[2.5,4.5,'var(--wa)'],[4.5,6,'var(--cr)']].forEach(([a,b,c])=>{s+=`<rect x="${ml}" y="${ys(b)}" width="${W_-ml-mr}" height="${ys(a)-ys(b)}" fill="${c}" fill-opacity=".1"/>`});
+ [0,2,4,6].forEach(v=>{s+=`<text x="${ml-6}" y="${ys(v)+4}" text-anchor="end" font-size="10.5" fill="var(--mut)">${v}</text>`});
+ A.forEach((x,i)=>{const h=ys(0)-ys(x.p);if(h>0)s+=`<rect x="${xs(i)-bw*.38}" y="${ys(x.p)}" width="${bw*.76}" height="${h}" rx="2" fill="var(--g6)" fill-opacity="${x.w?.55:1}"/>`;if(x.m.endsWith('-01'))s+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${x.m.slice(0,4)}</text>`});
+ s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--mut)"/>`;
+ const dg=(FIN&&FIN.n||[]).filter((x,i,a)=>a.slice(0,i).some(p=>p.ag===x.ag));
+ dg.forEach(x=>{const i=A.findIndex(z=>z.m===x.d.slice(0,7));if(i<0)return;s+=`<path d="M${xs(i)-5} ${mt}L${xs(i)+5} ${mt}L${xs(i)} ${mt+8}Z" fill="var(--cr)"/><line x1="${xs(i)}" x2="${xs(i)}" y1="${mt+8}" y2="${ys(0)}" stroke="var(--cr)" stroke-opacity=".35" stroke-dasharray="2 2"/>`});
+ s+=`<rect id="hit-vig" x="${ml}" y="0" width="${W_-ml-mr}" height="${H}" fill="transparent"/>`;sv.innerHTML=s;
+ const tip=$('tip-vig'),mv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((ev.clientX-b.left-ml)/bw))),x=A[i],d=dg.filter(z=>z.d.slice(0,7)===x.m);
+  tip.innerHTML=`<b>${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}${x.w?' (estimated)':''}</b><br>${x.p} months out of 6 · ${vigLvl(x.p)[0]}<br>Tone that month: ${f1(x.v)}`+d.map(z=>`<br><span style="color:var(--cr);font-weight:600">${esc(z.ag)}: downgrade to ${esc(z.n)}</span>`).join('');
+  tip.style.display='block';const tw=tip.offsetWidth;let lx=xs(i)+10;if(lx+tw>W_)lx=xs(i)-tw-10;tip.style.left=Math.max(0,lx)+'px';tip.style.top='14px'};
+ const hit=$('hit-vig');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none'});
+}
 let DIMV='q';
 function drawDims(){
  if(!DATA)return;const box=$('dimgrid');if(!box)return;
@@ -1595,7 +1723,7 @@ function openNote(id){const n=$(id);if(!n)return;showRub('rub-notes');n.open=tru
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',e=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;copy(u,e.currentTarget)}));
 document.querySelectorAll('.note').forEach(n=>n.addEventListener('toggle',()=>{if(n.open){try{history.replaceState(null,'','#'+n.id)}catch(e){}}}));
-function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice'){drawLine();drawDims()}if(t==='veille')drawWeeks()}if(t==='finances')drawFin()}
+function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice'){drawLine();drawDims();drawVig()}if(t==='veille')drawWeeks()}if(t==='finances')drawFin()}
 function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
 document.querySelectorAll('nav.tabs button:not([data-dd])').forEach(b=>b.addEventListener('click',()=>{closeDD();go(b.dataset.t)}));
 const RUBS=['rub-notes','rub-approfondies','rub-articles','rub-autres'];
@@ -1617,7 +1745,7 @@ $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
 $('b-copy').addEventListener('click',e=>copy(csv(),e.currentTarget));
 $('b-dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='irnp_senegal.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
-const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden){drawLine();drawDims()}});roLine.observe($('c-line'));
+const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden){drawLine();drawDims();drawVig()}});roLine.observe($('c-line'));
 const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()});roWk.observe($('c-wk'));
 
 // ---- Finances publiques ----
@@ -1803,7 +1931,7 @@ async function finBoot(){
  let ta=null,tn=null;
  try{const[r1,r2]=await Promise.all([fetch('../../data/adjudications_senegal.csv?v='+Date.now(),{cache:'no-store'}),fetch('../../data/notations_senegal.csv?v='+Date.now(),{cache:'no-store'})]);if(r1.ok&&r2.ok){ta=await r1.text();tn=await r2.text()}}catch(e){}
  if(!ta||!tn||!/^date,/.test(ta)){ta=$('fin-snap-a').textContent;tn=$('fin-snap-n').textContent}
- finParse(ta,tn);
+ finParse(ta,tn);if(typeof vigBoot==='function')vigBoot();
  let tp=null;try{const r3=await fetch('../../data/prime_risque_senegal.csv?v='+Date.now(),{cache:'no-store'});if(r3.ok)tp=await r3.text()}catch(e){}
  if(!tp||!/^periode,/.test(tp))tp=$('fin-snap-p').textContent;
  FIN.p=csvRows(tp).map(r=>({d:r.periode,mk:r.marche,mt:r.maturite,s:nOr(r.senegal_pct),c:nOr(r.cote_ivoire_pct),e:nOr(r.ecart_points)})).filter(r=>r.e!=null);

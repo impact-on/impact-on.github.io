@@ -596,3 +596,32 @@ JS += [
     ("t+=` ${ab.length>1?'Les dimensions':'La dimension'} ${ab.map(k=>'« '+CN[k]+' »').join(' et ')} ${ab.length>1?'sont restées':'est restée'} au-dessus de la normale pendant les quatre derniers trimestres clos.${ab.includes('T')?' Une tonalité négative durable est le signal qui, dans les huit pays africains étudiés depuis 2022, a le plus souvent précédé les dégradations de note.':' Une tension aussi durable appelle une vigilance particulière, même si, dans les pays étudiés, c\\'est surtout une tonalité négative persistante qui précède les dégradations de note.'}`;",
      "t+=` ${ab.map(k=>'“'+CN[k]+'”').join(' and ')} ${ab.length>1?'have':'has'} stayed above normal for the last four closed quarters.${ab.includes('T')?' In the eight African countries studied since 2022, persistently negative tone is the signal that has most often preceded rating downgrades.':' Such lasting strain calls for particular vigilance, although in the countries studied it is mainly persistently negative tone that precedes rating downgrades.'}`;"),
 ]
+
+# ---- Indicateur de vigilance ----
+BODY += [
+    ('<h3 style="margin-top:0">Indicateur de vigilance : la tonalité négative dure-t-elle ?</h3>', '<h3 style="margin-top:0">Vigilance indicator: is negative tone lasting?</h3>'),
+    ("Nombre de mois, sur les six derniers, où la tonalité de la presse sur l'économie sénégalaise a été plus négative que la normale (au-dessus de 50 sur la dimension « Tonalité médiatique »). Seuils calibrés sur huit pays africains, 2022-2026.</p>",
+     'Number of months, out of the last six, in which press coverage of the Senegalese economy was more negative than normal (above 50 on the “Media tone” dimension). Thresholds calibrated on eight African countries, 2022-2026.</p>'),
+    ('<span>mois sur 6</span>', '<span>months out of 6</span>'),
+    ('<b>0 à 2 mois, normal</b> : une dégradation a suivi dans 11 % des cas', '<b>0 to 2 months, normal</b>: a downgrade followed in 11% of cases'),
+    ('<b>3 ou 4 mois, vigilance</b> : 18 % des cas', '<b>3 or 4 months, vigilance</b>: 18% of cases'),
+    ('<b>5 ou 6 mois, alerte</b> : 35 % des cas, et aucun relèvement de note', '<b>5 or 6 months, alert</b>: 35% of cases, and no upgrade'),
+    ("Part des semestres suivis, dans les six mois, d'un abaissement par S&amp;P, Moody's ou Fitch (8 pays, 400 observations mensuelles).</p>", "Share of six-month windows followed, within six months, by a downgrade from S&amp;P, Moody's or Fitch (8 countries, 400 monthly observations).</p>"),
+    ('aria-label="Historique de l\'indicateur de vigilance du Sénégal depuis 2022, avec les abaissements de note"', 'aria-label="Senegal\'s vigilance indicator since 2022, with rating downgrades"'),
+    ('</i>Mois de tonalité négative sur les six derniers</span>', '</i>Months of negative tone out of the last six</span>'),
+    ("</b>Abaissement de note (Moody's ou S&amp;P)</span>", "</b>Rating downgrade (Moody's or S&amp;P)</span>"),
+]
+JS += [
+    ("fetch('../data/tonalite_mensuelle_senegal.csv?v='", "fetch('../../data/tonalite_mensuelle_senegal.csv?v='"),
+    ("const vigLvl=n=>n>=5?['Alerte','var(--cr)','#fff']:n>=3?['Vigilance','var(--wa)','#0b0b0b']:['Normal','var(--ok)','#fff'];", "const vigLvl=n=>n>=5?['Alert','var(--cr)','#fff']:n>=3?['Vigilance','var(--wa)','#0b0b0b']:['Normal','var(--ok)','#fff'];"),
+    ('title="${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)} : ${f1(x.v)}"', 'title="${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}: ${f1(x.v)}"'),
+    ("let t=`<span class=\"al\">Analysis</span><p>Sur les six derniers mois (${MOIS[+six[0].m.slice(5,7)-1]} ${six[0].m.slice(0,4)} à ${MOIS[+L.m.slice(5,7)-1]} ${L.m.slice(0,4)}), la tonalité a été plus négative que la normale pendant ${n} mois : niveau « ${lv[0].toLowerCase()} ».`;",
+     "let t=`<span class=\"al\">Analysis</span><p>Over the last six months (${MOIS[+six[0].m.slice(5,7)-1]} ${six[0].m.slice(0,4)} to ${MOIS[+L.m.slice(5,7)-1]} ${L.m.slice(0,4)}), tone was more negative than normal in ${n} month${n>1?'s':''}: “${lv[0].toLowerCase()}” level.`;"),
+    ("t+=n>=5?` Dans les huit pays étudiés, une tension aussi durable a été suivie d'un abaissement de note dans plus d'un cas sur trois au cours des six mois suivants, et jamais d'un relèvement.`:n>=3?` Ce niveau intermédiaire n'est pas encore un signal d'alerte, mais un mois négatif de plus le ferait passer au seuil où, dans les pays étudiés, les dégradations deviennent nettement plus fréquentes.`:` À ce niveau, le récit ne signale pas de pression particulière sur la note.`;",
+     "t+=n>=5?` In the eight countries studied, such lasting strain was followed by a downgrade in more than one case in three over the next six months, and never by an upgrade.`:n>=3?` This intermediate level is not yet an alert, but one more negative month would take it to the threshold at which, in the countries studied, downgrades become markedly more frequent.`:` At this level, the narrative signals no particular pressure on the rating.`;"),
+    ("if(atDg.length)t+=` Prudence toutefois pour le Sénégal : au moment de ses ${atDg.length} abaissements de note depuis 2024, l'indicateur se situait en moyenne à ${f1(atDg.reduce((a,b)=>a+b,0)/atDg.length)} mois sur 6. Plusieurs décisions, notamment en 2025, répondaient d'abord à l'audit de la dette publique, alors que la presse restait relativement calme. L'indicateur complète l'analyse des fondamentaux, il ne la remplace pas.`;",
+     "if(atDg.length)t+=` A caveat for Senegal, however: at the time of its ${atDg.length} downgrades since 2024, the indicator stood at ${f1(atDg.reduce((a,b)=>a+b,0)/atDg.length)} months out of 6 on average. Several decisions, notably in 2025, responded first to the public debt audit, while the press remained relatively calm. The indicator complements the analysis of fundamentals; it does not replace it.`;"),
+    ("if(L.w)t+=' * Mois en cours ou récent estimé à partir du scan hebdomadaire.';", "if(L.w)t+=' * Current or recent month estimated from the weekly scan.';"),
+    ("<b>${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}${x.w?' (estimé)':''}</b><br>${x.p} mois sur 6 · ${vigLvl(x.p)[0]}<br>Tonalité du mois : ${f1(x.v)}`", "<b>${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}${x.w?' (estimated)':''}</b><br>${x.p} months out of 6 · ${vigLvl(x.p)[0]}<br>Tone that month: ${f1(x.v)}`"),
+    ("${esc(z.ag)} : abaissement à ${esc(z.n)}</span>", "${esc(z.ag)}: downgrade to ${esc(z.n)}</span>"),
+]
