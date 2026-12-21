@@ -447,12 +447,6 @@ BODY += [
     ("<p class=\"m\">Le récit médiatique et les conditions de financement de l'État vont souvent de pair. Cet onglet rapproche l'IRNP des décisions des agences de notation et des résultats des adjudications du Trésor sénégalais sur le marché régional (UMOA-Titres).</p>",
      '<p class="m">Media narratives and the conditions under which the state borrows often move together. This tab sets the CNRI alongside credit rating decisions and the results of Senegalese Treasury auctions on the regional market (UMOA-Titres).</p>'),
     ('IRNP trimestriel</span>', 'Quarterly CNRI</span>'),
-    ('<h3>Rendement des titres publics émis par adjudication</h3>', '<h3>Yield on government securities issued at auction</h3>'),
-    ('</span>12 mois</span>', '</span>12 months</span>'),
-    ('</span>3 ans</span>', '</span>3 years</span>'),
-    ('</span>5 ans et plus</span>', '</span>5 years and over</span>'),
-    ('aria-label="Rendement moyen pondéré des adjudications par maturité"', 'aria-label="Weighted average auction yield by maturity"'),
-    ('<h3>Dernières adjudications</h3>', '<h3>Latest auctions</h3>'),
     ('<h3>Historique des notations</h3>', '<h3>Rating history</h3>'),
     ('<h3>Sources et mise à jour</h3>', '<h3>Sources and updates</h3>'),
     ("<p>Les résultats d'adjudication proviennent des fiches « Émission » publiées par UMOA-Titres (umoatitres.org) ; les notations, des communiqués de Moody's et de S&amp;P. Le site UMOA-Titres n'autorise pas la collecte automatique : le tableau est complété à la main après chaque adjudication. L'historique antérieur à novembre 2026 est en cours de saisie.</p>",
@@ -472,8 +466,6 @@ JS += [
     ('<span>abaissements de note depuis 2024</span>', '<span>downgrades since 2024</span>'),
     ('<span>dernier rendement, ${MG[mgrp(last.m)]} (${dFr(last.d)})</span>', '<span>latest yield, ${MG[mgrp(last.m)]} (${dFr(last.d)})</span>'),
     ('<span>taux de couverture de la dernière adjudication</span>', '<span>bid-to-cover at the latest auction</span>'),
-    ('<th>Date</th><th>Titre</th><th class="n">Rendement</th><th class="n">Retenu (Mds)</th><th class="n">Couverture</th>', '<th>Date</th><th>Security</th><th class="n">Yield</th><th class="n">Accepted (bn)</th><th class="n">Cover</th>'),
-    ("(r.m<=13?r.m+' mois':Math.round(r.m/12)+' ans')", "(r.m<=13?r.m+' months':Math.round(r.m/12)+' years')"),
     ('<th>Date</th><th>Agence</th><th>Note</th>', '<th>Date</th><th>Agency</th><th>Rating</th>'),
     ("r.d==='2022-01-01'?'Début 2022'", "r.d==='2022-01-01'?'Early 2022'"),
     ("u+='Aucun rendement saisi pour l\\'instant.';", "u+='No yields entered yet.';"),
@@ -485,13 +477,10 @@ JS += [
      "u+=` Over the last twelve months entered, the average bid-to-cover ratio is ${f1(avg(cvs))}%${avg(cvs)<120?': investor demand barely covers the amounts sought':''}.`;"),
     ("u+=` Série encore courte : l'historique est complété au fil des saisies.`}", "u+=` The series is still short: history is being added as data are entered.`}"),
     ("const pct=x=>x==null?'—':f2(x)+' %';", "const pct=x=>x==null?'—':f2(x)+'%';"),
-    ("<text x=\"${ml-6}\" y=\"${ys(v)+4}\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--mut)\">${v} %</text>", "<text x=\"${ml-6}\" y=\"${ys(v)+4}\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--mut)\">${v}%</text>"),
     ('font-size="14" fill="var(--mut)">Aucun rendement saisi</text>', 'font-size="14" fill="var(--mut)">No yields entered</text>'),
-    ("${p.r!=null?' · '+f1(p.r)+' Mds retenus':''}", "${p.r!=null?' · '+f1(p.r)+' bn accepted':''}"),
     ("fetch('../data/adjudications_senegal.csv?v='", "fetch('../../data/adjudications_senegal.csv?v='"),
     ("fetch('../data/notations_senegal.csv?v='", "fetch('../../data/notations_senegal.csv?v='"),
     ("+(lastD&&lastD.cv!=null?`<div><b>${f1(lastD.cv)} %</b>", "+(lastD&&lastD.cv!=null?`<div><b>${f1(lastD.cv)}%</b>"),
-    ("<td class=\"n\">${r.cv==null?'—':f1(r.cv)+' %'}</td>", "<td class=\"n\">${r.cv==null?'—':f1(r.cv)+'%'}</td>"),
 ]
 
 
@@ -512,4 +501,37 @@ JS += [
     ("if(p)h+=`<br>IRNP ${q}${p.p?' (en cours)':''} : <b>", "if(p)h+=`<br>CNRI ${q}${p.p?' (in progress)':''}: <b>"),
     ("h+=`<br>${esc(AG[j])} : <b>${esc(r.n)}</b>${r.d>'2022-01-01'?' (depuis le '+dFr(r.d)+')':''}`", "h+=`<br>${esc(AG[j])}: <b>${esc(r.n)}</b>${r.d>'2022-01-01'?' (since '+dFr(r.d)+')':''}`"),
     ("${esc(c.ag)} abaisse la note : ${esc(pv?pv.n:'')} → ${esc(c.n)}</span>", "${esc(c.ag)} downgrades: ${esc(pv?pv.n:'')} → ${esc(c.n)}</span>"),
+]
+
+# ---- Adjudications : nouvelle présentation ----
+BODY += [
+    ('<h3>Adjudications du Trésor sur le marché régional</h3>', '<h3>Treasury auctions on the regional market</h3>'),
+    ('<h4 class="fin-h4">Courbe des taux à chaque adjudication</h4>', '<h4 class="fin-h4">Yield curve at each auction</h4>'),
+    ('<p class="fin-sub">Rendement moyen pondéré selon la durée du titre, adjudications des douze derniers mois</p>', '<p class="fin-sub">Weighted average yield by maturity, auctions over the last twelve months</p>'),
+    ('<span id="fin-ylast">Dernière adjudication</span>', '<span id="fin-ylast">Latest auction</span>'),
+    ('</span>Précédentes (plus pâle = plus ancienne)</span>', '</span>Earlier auctions (paler = older)</span>'),
+    ('aria-label="Rendement obtenu selon la durée du titre, pour chaque adjudication"', 'aria-label="Yield by maturity at each auction"'),
+    ('<h4 class="fin-h4">Montants recherchés et levés</h4>', '<h4 class="fin-h4">Amounts sought and raised</h4>'),
+    ('<p class="fin-sub">En milliards de FCFA ; au-dessus, le taux de couverture (demande des investisseurs rapportée au montant recherché)</p>', '<p class="fin-sub">Billions of CFA francs; above each bar, the bid-to-cover ratio (investor demand relative to the amount sought)</p>'),
+    ('</i>Levé</span>', '</i>Raised</span>'),
+    ('</i>Recherché</span>', '</i>Sought</span>'),
+    ('aria-label="Montants recherchés et levés à chaque adjudication"', 'aria-label="Amounts sought and raised at each auction"'),
+    ('<h3>Historique des adjudications</h3>', '<h3>Auction history</h3>'),
+]
+JS += [
+    ('<th>Date</th><th class="n">Recherché</th><th class="n">Levé</th><th class="n">Couverture</th><th class="n">12 mois</th><th class="n">3 ans</th><th class="n">5 ans +</th>', '<th>Date</th><th class="n">Sought</th><th class="n">Raised</th><th class="n">Cover</th><th class="n">12 months</th><th class="n">3 years</th><th class="n">5 years +</th>'),
+    ("Montants en milliards de FCFA ; rendements en %. Cliquer sur une date ouvre la fiche UMOA-Titres.", "Amounts in billions of CFA francs; yields in %. Click a date to open the UMOA-Titres page."),
+    ('<div class="lab">Dernière adjudication</div>', '<div class="lab">Latest auction</div>'),
+    ('<span>date</span>', '<span>date</span>'),
+    ('<span>Mds recherchés</span>', '<span>bn sought</span>'),
+    ('<span>Mds levés</span>', '<span>bn raised</span>'),
+    ('<span>taux de couverture</span>', '<span>bid-to-cover</span>'),
+    ("fill=\"var(--mut)\">${f1(v)} %</text>", "fill=\"var(--mut)\">${f1(v)}%</text>"),
+    ("$('fin-ylast').textContent='Dernière adjudication ('+dFr(AU[AU.length-1].d)+')';", "$('fin-ylast').textContent='Latest auction ('+dFr(AU[AU.length-1].d)+')';"),
+    ("+a.y.map((v,g)=>v==null?'':`<br>${MG[g]} : ${pct(v)}`)", "+a.y.map((v,g)=>v==null?'':`<br>${MG[g]}: ${pct(v)}`)"),
+    ("tip.innerHTML=`<b>${dFr(a.d)}</b><br>Recherché : ${f1(a.o)} Mds<br>Levé : ${a.r==null?'non communiqué':f1(a.r)+' Mds'}<br>Couverture : ${a.cv==null?'—':f1(a.cv)+' %'}`;",
+     "tip.innerHTML=`<b>${dFr(a.d)}</b><br>Sought: ${f1(a.o)} bn<br>Raised: ${a.r==null?'not reported':f1(a.r)+' bn'}<br>Bid-to-cover: ${a.cv==null?'—':f1(a.cv)+'%'}`;"),
+    ("<b>${la.cv==null?'—':f1(la.cv)+' %'}</b><span>bid-to-cover</span>", "<b>${la.cv==null?'—':f1(la.cv)+'%'}</b><span>bid-to-cover</span>"),
+    ("<td class=\"n\">${a.cv==null?'—':f1(a.cv)+' %'}</td>", "<td class=\"n\">${a.cv==null?'—':f1(a.cv)+'%'}</td>"),
+    ("font-weight=\"700\" fill=\"var(--ink)\">${f1(a.cv)} %</text>", "font-weight=\"700\" fill=\"var(--ink)\">${f1(a.cv)}%</text>"),
 ]

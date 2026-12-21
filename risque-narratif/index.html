@@ -475,6 +475,11 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 .fin-t th{text-align:left;font-size:12px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--ln);padding:6px 8px}
 .fin-t td{border-bottom:1px solid var(--ln2,var(--ln));padding:7px 8px;text-align:left}.fin-t td.n,.fin-t th.n{text-align:right}
 .fin-scroll{overflow-x:auto}
+.fin-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:22px;margin-top:14px}
+.fin-h4{font-family:var(--cond);font-weight:500;font-size:19px;margin:0}.fin-sub{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.fin-last{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.fin-last div{background:var(--pg);border-radius:10px;padding:9px 13px;min-width:120px}.fin-last b{display:block;font-family:var(--cond);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}.fin-last span{font-size:12px;color:var(--mut)}
+.fin-last .lab{background:none;padding:9px 0;min-width:0;align-self:center;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--g6)}
+
 .fin-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .fin-mk{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;background:var(--g8);color:#fff;font-size:10px;font-weight:700;margin-right:6px;vertical-align:-3px}
 .fin-mk.sp{background:var(--card);color:var(--g8);border:2px solid var(--g8)}
@@ -493,13 +498,26 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    <div class="ana" id="ana-fin-r" aria-live="polite"></div>
   </div>
   <div class="card" style="margin-top:16px">
-   <h3>Rendement des titres publics émis par adjudication</h3>
-   <div class="leg"><span><span class="fin-dot" style="background:var(--m1)"></span>12 mois</span><span><span class="fin-dot" style="background:var(--m2)"></span>3 ans</span><span><span class="fin-dot" style="background:var(--m3)"></span>5 ans et plus</span></div>
-   <div class="chart" id="c-fin-y"><svg id="sv-fin-y" height="280" role="img" aria-label="Rendement moyen pondéré des adjudications par maturité"></svg><div class="tip" id="tip-fin-y"></div></div>
+   <h3>Adjudications du Trésor sur le marché régional</h3>
+   <div class="fin-last" id="fin-last"></div>
+   <div class="fin-2">
+    <div>
+     <h4 class="fin-h4">Courbe des taux à chaque adjudication</h4>
+     <p class="fin-sub">Rendement moyen pondéré selon la durée du titre, adjudications des douze derniers mois</p>
+     <div class="leg" style="margin-top:0"><span><span class="fin-dot" style="background:var(--m1)"></span><span id="fin-ylast">Dernière adjudication</span></span><span><span class="fin-dot" style="background:var(--mut);opacity:.5"></span>Précédentes (plus pâle = plus ancienne)</span></div>
+     <div class="chart" id="c-fin-y"><svg id="sv-fin-y" height="260" role="img" aria-label="Rendement obtenu selon la durée du titre, pour chaque adjudication"></svg><div class="tip" id="tip-fin-y"></div></div>
+    </div>
+    <div>
+     <h4 class="fin-h4">Montants recherchés et levés</h4>
+     <p class="fin-sub">En milliards de FCFA ; au-dessus, le taux de couverture (demande des investisseurs rapportée au montant recherché)</p>
+     <div class="leg" style="margin-top:0"><span><i style="background:var(--g6)"></i>Levé</span><span><i style="background:transparent;border:1.5px solid var(--mut);height:8px"></i>Recherché</span></div>
+     <div class="chart" id="c-fin-a"><svg id="sv-fin-a" height="236" role="img" aria-label="Montants recherchés et levés à chaque adjudication"></svg><div class="tip" id="tip-fin-a"></div></div>
+    </div>
+   </div>
    <div class="ana" id="ana-fin-y" aria-live="polite"></div>
   </div>
   <div class="g2" style="margin-top:16px">
-   <div class="card"><h3>Dernières adjudications</h3><div class="fin-scroll"><table class="fin-t" id="fin-adj"></table></div></div>
+   <div class="card"><h3>Historique des adjudications</h3><div class="fin-scroll"><table class="fin-t" id="fin-adj"></table></div></div>
    <div class="card"><h3>Historique des notations</h3><div class="fin-scroll"><table class="fin-t" id="fin-not"></table></div></div>
   </div>
   <div class="card fin-up" style="margin-top:16px">
@@ -1142,6 +1160,10 @@ function finParse(ta,tn){
  FIN.a=csvRows(ta).map(r=>({d:r.date,ins:r.instrument,m:nOr(r.maturite_mois),c:nOr(r.coupon_pct),y:nOr(r.rendement_pct),s:nOr(r.soumissions_mds),r:nOr(r.retenu_mds),o:nOr(r.offert_mds),cv:nOr(r.couverture_pct),src:r.source})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.d)).sort((a,b)=>a.d<b.d?-1:1);
  FIN.n=csvRows(tn).map(r=>({d:r.date,ag:r.agence,n:r.note})).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.d)).sort((a,b)=>a.d<b.d?-1:1);
 }
+function finAuctions(){
+ const m=new Map();FIN.a.forEach(r=>{let a=m.get(r.d);if(!a){a={d:r.d,o:r.o,cv:r.cv,r:null,y:[null,null,null],w:[0,0,0],src:r.src};m.set(r.d,a)}
+  if(r.r!=null)a.r=(a.r||0)+r.r;if(r.y!=null){const g=mgrp(r.m||0),w=r.r||1;a.y[g]=a.w[g]?(a.y[g]*a.w[g]+r.y*w)/(a.w[g]+w):r.y;a.w[g]+=w}if(a.o==null)a.o=r.o;if(a.cv==null)a.cv=r.cv});
+ return [...m.values()].sort((a,b)=>a.d<b.d?-1:1)}
 function finRender(){
  const ag=["Moody's",'S&P'],cur=ag.map(a=>FIN.n.filter(x=>x.ag===a).pop()),dn=FIN.n.filter((x,i)=>FIN.n.slice(0,i).some(p=>p.ag===x.ag)&&x.d>='2024-01-01');
  const yl=FIN.a.filter(x=>x.y!=null),last=yl.length?yl[yl.length-1]:null,lastD=FIN.a.length?FIN.a[FIN.a.length-1]:null;
@@ -1149,8 +1171,11 @@ function finRender(){
   +`<div><b>${dn.length}</b><span>abaissements de note depuis 2024</span></div>`
   +(last?`<div><b>${pct(last.y)}</b><span>dernier rendement, ${MG[mgrp(last.m)]} (${dFr(last.d)})</span></div>`:'')
   +(lastD&&lastD.cv!=null?`<div><b>${f1(lastD.cv)} %</b><span>taux de couverture de la dernière adjudication</span></div>`:'');
- const rows=[...FIN.a].reverse().slice(0,15);
- $('fin-adj').innerHTML=`<thead><tr><th>Date</th><th>Titre</th><th class="n">Rendement</th><th class="n">Retenu (Mds)</th><th class="n">Couverture</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.src?`<a href="${esc(r.src)}" target="_blank" rel="noopener">${dFr(r.d)}</a>`:dFr(r.d)}</td><td><span class="fin-dot" style="background:${MV[mgrp(r.m||0)]}"></span>${esc(r.ins)} ${r.m!=null?(r.m<=13?r.m+' mois':Math.round(r.m/12)+' ans'):''}</td><td class="n">${pct(r.y)}</td><td class="n">${r.r==null?'—':f1(r.r)}</td><td class="n">${r.cv==null?'—':f1(r.cv)+' %'}</td></tr>`).join('')+'</tbody>';
+ const AU=finAuctions(),rows=[...AU].reverse();
+ const yc=(a,g)=>{const v=a.y[g];return v==null?'<td class="n" style="color:var(--mut)">—</td>':`<td class="n">${f2(v)}</td>`};
+ $('fin-adj').innerHTML=`<thead><tr><th>Date</th><th class="n">Recherché</th><th class="n">Levé</th><th class="n">Couverture</th><th class="n">12 mois</th><th class="n">3 ans</th><th class="n">5 ans +</th></tr></thead><tbody>`+rows.map(a=>`<tr><td>${a.src?`<a href="${esc(a.src)}" target="_blank" rel="noopener">${dFr(a.d)}</a>`:dFr(a.d)}</td><td class="n">${a.o==null?'—':f1(a.o)}</td><td class="n">${a.r==null?'—':f1(a.r)}</td><td class="n">${a.cv==null?'—':f1(a.cv)+' %'}</td>${yc(a,0)}${yc(a,1)}${yc(a,2)}</tr>`).join('')+'</tbody>'+`<tfoot><tr><td colspan="7" style="font-size:12px;color:var(--mut);border:0;padding-top:8px">Montants en milliards de FCFA ; rendements en %. Cliquer sur une date ouvre la fiche UMOA-Titres.</td></tr></tfoot>`;
+ const la=AU[AU.length-1];
+ $('fin-last').innerHTML=la?`<div class="lab">Dernière adjudication</div><div><b>${dFr(la.d)}</b><span>date</span></div><div><b>${la.o==null?'—':f1(la.o)}</b><span>Mds recherchés</span></div><div><b>${la.r==null?'—':f1(la.r)}</b><span>Mds levés</span></div><div><b>${la.cv==null?'—':f1(la.cv)+' %'}</b><span>taux de couverture</span></div>`:'';
  $('fin-not').innerHTML=`<thead><tr><th>Date</th><th>Agence</th><th>Note</th></tr></thead><tbody>`+[...FIN.n].reverse().map(r=>`<tr><td>${r.d==='2022-01-01'?'Début 2022':dFr(r.d)}</td><td>${esc(r.ag)}</td><td><b>${esc(r.n)}</b></td></tr>`).join('')+'</tbody>';
  // Analyse : IRNP et notations
  const AG2=["Moody's",'S&P'],st=AG2.map(g=>{const a=FIN.n.filter(x=>x.ag===g);return a.length?{ag:g,n0:a[0].n,n1:a[a.length-1].n,dk:notch(g,a[a.length-1].n)-notch(g,a[0].n),f:a.length>1?a[1].d:null}:null}).filter(Boolean);
@@ -1223,25 +1248,47 @@ function drawFinC(){
  const lv=()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')};
  const hit=$('hit-fc');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',lv);
 }
-function drawFin(){if(!DATA||$('tab-finances').hidden)return;drawFinC();drawFinY()}
+function drawFin(){if(!DATA||$('tab-finances').hidden)return;drawFinC();drawFinY();drawFinA()}
 function drawFinY(){
- const sv=$('sv-fin-y'),W_=sv.clientWidth||600,H=280,ml=40,mr=16,mt=14,mb=30,P=FIN.a.filter(x=>x.y!=null);
- if(!P.length){sv.innerHTML=`<text x="${W_/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--mut)">Aucun rendement saisi</text>`;return}
- const t=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)),t0=Date.UTC(2022,0,1),t1=Math.max(Date.now(),t(P[P.length-1].d));
- const lo=Math.floor(Math.min(...P.map(x=>x.y))-.5),hi=Math.ceil(Math.max(...P.map(x=>x.y))+.5);
- const xs=v=>ml+(W_-ml-mr)*(v-t0)/(t1-t0),ys=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo));
- let s='';const st=hi-lo>6?2:1;for(let v=lo;v<=hi;v+=st)s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v} %</text>`;
- for(let y=2022;y<=new Date(t1).getUTCFullYear();y++){const x=xs(Date.UTC(y,0,1));s+=`<text x="${x}" y="${H-8}" text-anchor="${y===2022?'start':'middle'}" font-size="11" fill="var(--mut)">${y}</text>`}
- s+=`<line x1="${ml}" x2="${W_-mr}" y1="${H-mb}" y2="${H-mb}" stroke="var(--mut)"/>`;
- [0,1,2].forEach(g=>{const a=P.filter(x=>mgrp(x.m||0)===g);let d='';a.forEach((x,i)=>{d+=(i&&t(x.d)-t(a[i-1].d)<=120*864e5?'L':'M')+xs(t(x.d)).toFixed(1)+' '+ys(x.y).toFixed(1)});if(a.length>1)s+=`<path d="${d}" fill="none" stroke="${MV[g]}" stroke-width="2" opacity=".55"/>`});
- P.forEach((x,i)=>{s+=`<circle data-i="${i}" cx="${xs(t(x.d))}" cy="${ys(x.y)}" r="5" fill="${MV[mgrp(x.m||0)]}" stroke="var(--card)" stroke-width="2"/>`});
- sv.innerHTML=s;
- const tip=$('tip-fin-y');
- const mv=ev=>{const b=sv.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let bi=-1,bd=1e9;P.forEach((x,i)=>{const d=Math.hypot(xs(t(x.d))-mx,ys(x.y)-my);if(d<bd){bd=d;bi=i}});
-  if(bi<0||bd>28){tip.style.display='none';return}const x=P[bi],same=P.filter(p=>p.d===x.d);
-  tip.innerHTML=`<b>${dFr(x.d)}</b>`+same.map(p=>`<br><span class="fin-dot" style="background:${MV[mgrp(p.m||0)]}"></span>${esc(p.ins)} ${MG[mgrp(p.m||0)]} : ${pct(p.y)}${p.r!=null?' · '+f1(p.r)+' Mds retenus':''}`).join('');
-  tip.style.display='block';const tw=tip.offsetWidth,cx=xs(t(x.d));let lx=cx+12;if(lx+tw>W_)lx=cx-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top=Math.max(0,ys(x.y)-60)+'px'};
- sv.onpointermove=mv;sv.onpointerdown=mv;sv.onpointerleave=()=>{tip.style.display='none'};
+ const sv=$('sv-fin-y'),W_=sv.clientWidth||400,H=260,ml=48,mr=24,mt=14,mb=34,A0=finAuctions().filter(a=>a.y.some(v=>v!=null)),lim=A0.length?(+A0[A0.length-1].d.slice(0,4)-1)+A0[A0.length-1].d.slice(4):'',AU=A0.filter(a=>a.d>=lim).slice(-6);
+ if(!AU.length){sv.innerHTML=`<text x="${W_/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--mut)">Aucun rendement saisi</text>`;return}
+ const AY=[1,3,5],xs=i=>ml+(W_-ml-mr)*i/2,all=AU.flatMap(a=>a.y.filter(v=>v!=null));
+ const lo=Math.floor(Math.min(...all)-.3),hi=Math.ceil(Math.max(...all)+.3),ys=v=>mt+(H-mt-mb)*(1-(v-lo)/(hi-lo));
+ let s='';const st=hi-lo>5?2:hi-lo>2.5?1:.5;for(let v=lo;v<=hi+1e-9;v+=st)s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${f1(v)} %</text>`;
+ MG.forEach((g,i)=>{s+=`<text x="${i===2?W_-4:xs(i)}" y="${H-12}" text-anchor="${i===2?'end':i===0?'start':'middle'}" font-size="12" fill="var(--mut)">${g}</text>`});
+ s+=`<line x1="${ml}" x2="${W_-mr}" y1="${H-mb+6}" y2="${H-mb+6}" stroke="var(--mut)"/>`;
+ const n=AU.length,lab=[];
+ AU.forEach((a,k)=>{const last=k===n-1,c=last?'var(--m1)':'var(--mut)',op=last?1:Math.max(.25,.25+.45*k/Math.max(1,n-1)),pts=a.y.map((v,i)=>v==null?null:[xs(i),ys(v)]).filter(Boolean);
+  if(pts.length>1)s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="${last?2.5:1.5}"/>`;
+  pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${last?5:3.5}" fill="${c}" fill-opacity="${op}" stroke="var(--card)" stroke-width="2"/>`});
+});
+ s+=`<rect id="hit-fy" x="0" y="0" width="${W_}" height="${H}" fill="transparent"/>`;
+ sv.innerHTML=s;$('fin-ylast').textContent='Dernière adjudication ('+dFr(AU[AU.length-1].d)+')';const tip=$('tip-fin-y');
+ const mv=ev=>{const b=sv.getBoundingClientRect(),mx=ev.clientX-b.left,my=ev.clientY-b.top;let best=null,bd=1e9;
+  AU.forEach(a=>a.y.forEach((v,i)=>{if(v==null)return;const d=Math.hypot(xs(i)-mx,ys(v)-my);if(d<bd){bd=d;best=[a,i,v]}}));
+  if(!best||bd>30){tip.style.display='none';return}const[a,i]=best;
+  tip.innerHTML=`<b>${dFr(a.d)}</b>`+a.y.map((v,g)=>v==null?'':`<br>${MG[g]} : ${pct(v)}`).join('');tip.style.display='block';
+  const tw=tip.offsetWidth;let lx=xs(i)+12;if(lx+tw>W_)lx=xs(i)-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top=Math.max(0,ys(best[2])-50)+'px'};
+ const hit=$('hit-fy');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none'});
+}
+function drawFinA(){
+ const sv=$('sv-fin-a'),W_=sv.clientWidth||400,H=236,ml=40,mr=10,mt=22,mb=34,AU=finAuctions().filter(a=>a.o!=null).slice(-8);
+ if(!AU.length){sv.innerHTML='';return}
+ const mx=Math.max(...AU.map(a=>Math.max(a.o||0,a.r||0))),top=Math.ceil(mx/25)*25,ys=v=>mt+(H-mt-mb)*(1-v/top);
+ const n=AU.length,bw=Math.min(46,(W_-ml-mr)/n*.62),xc=i=>ml+(W_-ml-mr)*(i+.5)/n;
+ let s='';for(let v=0;v<=top;v+=top>100?50:25)s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`;
+ s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--mut)"/>`;
+ AU.forEach((a,i)=>{const x=xc(i);
+  if(a.r!=null&&a.r>0){const h=ys(0)-ys(a.r),rr=Math.min(4,h);s+=`<path d="M${x-bw/2} ${ys(0)}V${ys(a.r)+rr}Q${x-bw/2} ${ys(a.r)} ${x-bw/2+rr} ${ys(a.r)}H${x+bw/2-rr}Q${x+bw/2} ${ys(a.r)} ${x+bw/2} ${ys(a.r)+rr}V${ys(0)}Z" fill="var(--g6)"/>`}
+  s+=`<rect x="${x-bw/2-3}" y="${ys(a.o)}" width="${bw+6}" height="${ys(0)-ys(a.o)}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="4 3" rx="3"/>`;
+  if(a.cv!=null)s+=`<text x="${x}" y="${Math.min(ys(a.o),a.r!=null?ys(a.r):1e9)-6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">${f1(a.cv)} %</text>`;
+  const d=a.d;s+=`<text x="${x}" y="${H-18}" text-anchor="middle" font-size="11" fill="var(--mut)">${+d.slice(8,10)} ${MOIS[+d.slice(5,7)-1]}</text><text x="${x}" y="${H-5}" text-anchor="middle" font-size="10.5" fill="var(--mut)">${d.slice(0,4)}</text>`});
+ s+=`<rect id="hit-fa" x="0" y="0" width="${W_}" height="${H}" fill="transparent"/>`;
+ sv.innerHTML=s;const tip=$('tip-fin-a');
+ const mv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.floor((ev.clientX-b.left-ml)/((W_-ml-mr)/n)))),a=AU[i];
+  tip.innerHTML=`<b>${dFr(a.d)}</b><br>Recherché : ${f1(a.o)} Mds<br>Levé : ${a.r==null?'non communiqué':f1(a.r)+' Mds'}<br>Couverture : ${a.cv==null?'—':f1(a.cv)+' %'}`;tip.style.display='block';
+  const tw=tip.offsetWidth;let lx=xc(i)+bw/2+8;if(lx+tw>W_)lx=xc(i)-bw/2-tw-8;tip.style.left=Math.max(0,lx)+'px';tip.style.top='10px'};
+ const hit=$('hit-fa');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none'});
 }
 async function finBoot(){
  let ta=null,tn=null;
@@ -1249,7 +1296,7 @@ async function finBoot(){
  if(!ta||!tn||!/^date,/.test(ta)){ta=$('fin-snap-a').textContent;tn=$('fin-snap-n').textContent}
  finParse(ta,tn);finRender();drawFin();
 }
-const roFin=new ResizeObserver(()=>drawFin());roFin.observe($('c-fin-c'));roFin.observe($('c-fin-y'));
+const roFin=new ResizeObserver(()=>drawFin());roFin.observe($('c-fin-c'));roFin.observe($('c-fin-a'));roFin.observe($('c-fin-y'));
 
 function start(d){
  let st=d&&d.sc?d:null;if(!st){try{st=JSON.parse(localStorage.getItem('irnp-sn-v4'))}catch(e){}}
