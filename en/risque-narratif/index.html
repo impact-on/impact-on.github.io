@@ -168,6 +168,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
  <button role="tab" data-t="secteurs">Sectors</button>
  <button role="tab" data-t="impact">Growth impact</button>
  <button role="tab" data-t="finances">Public finance</button>
+ <button role="tab" data-t="region">Regional comparison</button>
  <button role="tab" data-t="medias">Key figures</button>
  <button role="tab" data-t="publications" data-dd aria-haspopup="menu" aria-expanded="false" id="b-pubs">Publications ▾</button>
  <button role="tab" data-t="offre">Services</button>
@@ -231,6 +232,10 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 .vig-lvl{font-style:normal;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-left:6px}
 .vig-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0 10px}.vig-cells div{border-radius:6px;padding:6px 2px;text-align:center;font-size:11.5px;border:1px solid var(--ln)}.vig-cells div.on{background:var(--g6);color:#fff;border-color:var(--g6)}.vig-cells div b{display:block;font-size:13px;font-variant-numeric:tabular-nums}
 .vig-key{list-style:none;padding:0;margin:8px 0 0;font-size:13.5px}.vig-key li{margin:5px 0;padding-left:18px;position:relative}.vig-key i{position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:50%}
+.rg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px;margin-top:12px}
+.rg-c{border:1px solid var(--ln);border-radius:12px;padding:10px 12px 6px;position:relative}.rg-c.sn{border:2px solid var(--g6)}
+.rg-c h4{margin:0;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}.rg-c h4 em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.rg-c .rs{font-size:12px;color:var(--mut);margin:2px 0 0}.rg-c svg{display:block;width:100%}
 .dimgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin-top:12px}
 .dimc{border:1px solid var(--ln);border-radius:12px;padding:10px 12px 4px;position:relative}.dimc h4{margin:0;font-size:13.5px;font-weight:600;line-height:1.25}.dimc .dw{font-size:11.5px;color:var(--mut);font-weight:400}
 .dimc .dv{font-family:var(--cond);font-size:26px;font-weight:500;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}.dimc .dv small{font-size:12.5px;color:var(--mut);font-family:inherit;margin-left:6px}
@@ -589,6 +594,24 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <li>Add one line per security issued: <code>date,instrument,maturite_mois,coupon_pct,rendement_pct,soumissions_mds,retenu_mds,offert_mds,couverture_pct,source</code>, amounts in billions of CFA francs.</li>
     <li>Save (“Commit changes”): the page updates within one to two minutes.</li>
    </ol>
+  </div>
+ </div>
+</section>
+
+<section class="tab" id="tab-region" hidden>
+ <div class="w">
+  <h2>Regional comparison: Senegal and seven African peers</h2>
+  <p class="m">The same tone indicator, computed for eight African eurobond issuers, alongside decisions by the three main rating agencies since 2022. Each country is compared with its own normal: 50 is a month of average tone for that country; above it, the press is more negative than usual. Because it is computed identically for every country, this indicator may differ slightly from the Senegal-specific one in the “Index and forecasts” tab.</p>
+  <div class="card">
+   <h3 style="margin-top:0">Where does each country stand?</h3>
+   <div class="fin-scroll"><table class="fin-t" id="rg-tab"></table></div>
+   <div class="ana" id="ana-rg" aria-live="polite"></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+   <h3 style="margin-top:0">Press tone and rating decisions, country by country</h3>
+   <div class="leg"><span><i style="background:var(--g6)"></i>Negative tone (50 = country normal)</span><span><b style="color:var(--cr);margin-right:6px">▼</b>Downgrade</span><span><b style="color:var(--ok);margin-right:6px">▲</b>Upgrade</span></div>
+   <div class="rg-grid" id="rg-grid"></div>
+   <p class="m sm" style="margin-top:10px">Sources: GDELT (economic coverage of each country, average monthly tone); S&amp;P, Moody's and Fitch (rating downgrades and upgrades). Data updated periodically; latest month: <span id="rg-last">–</span>.</p>
   </div>
  </div>
 </section>
@@ -1289,6 +1312,539 @@ mois,articles,tonalite
 2026-10,581,58.45
 2026-11,260,73.86
 </script>
+<script type="text/plain" id="rg-snap-t">
+pays,mois,articles,ton
+SEN,2022-01,1851,0.1521
+SEN,2022-02,3831,-0.1767
+SEN,2022-03,2260,0.0666
+SEN,2022-04,2230,-0.3658
+SEN,2022-05,3804,-0.6896
+SEN,2022-06,5191,-0.2352
+SEN,2022-07,2078,-0.1362
+SEN,2022-08,1933,0.2859
+SEN,2022-09,2341,0.0944
+SEN,2022-10,2569,0.9973
+SEN,2022-11,4373,0.2906
+SEN,2022-12,2788,0.2968
+SEN,2023-01,5082,-0.9485
+SEN,2023-02,3591,-0.8389
+SEN,2023-03,3053,-0.7575
+SEN,2023-04,1452,-0.4403
+SEN,2023-05,1502,0.8727
+SEN,2023-06,2125,-0.3397
+SEN,2023-07,1700,0.0708
+SEN,2023-08,1980,-0.0991
+SEN,2023-09,1507,0.2844
+SEN,2023-10,1628,0.8045
+SEN,2023-11,1496,0.6843
+SEN,2023-12,1218,0.1707
+SEN,2024-01,1112,0.382
+SEN,2024-02,1193,0.0236
+SEN,2024-03,1619,0.072
+SEN,2024-04,1242,-0.0473
+SEN,2024-05,1060,0.5092
+SEN,2024-06,1347,0.4346
+SEN,2024-07,1198,0.1664
+SEN,2024-08,1364,0.3586
+SEN,2024-09,2340,1.1883
+SEN,2024-10,1342,0.3176
+SEN,2024-11,1283,-0.1491
+SEN,2024-12,1341,0.0148
+SEN,2025-01,1112,0.5454
+SEN,2025-02,1093,0.456
+SEN,2025-03,993,0.1171
+SEN,2025-04,1195,0.2628
+SEN,2025-05,1238,0.4945
+SEN,2025-06,556,0.3499
+SEN,2025-07,1780,0.2196
+SEN,2025-08,1516,-0.1896
+SEN,2025-09,1305,0.2329
+SEN,2025-10,1671,-0.0176
+SEN,2025-11,1500,0.1432
+SEN,2025-12,1565,0.2587
+SEN,2026-01,1174,0.5615
+SEN,2026-02,940,-0.0966
+SEN,2026-03,1264,-0.1466
+SEN,2026-04,1519,-0.4802
+SEN,2026-05,1534,-0.4353
+SEN,2026-06,1751,0.2642
+SEN,2026-07,1524,0.2985
+SEN,2026-08,1222,-0.2228
+SEN,2026-09,993,-0.2034
+SEN,2026-10,581,0.4104
+SEN,2026-11,260,-0.5095
+CIV,2022-01,1323,-0.2414
+CIV,2022-02,1407,-0.1847
+CIV,2022-03,1844,-0.0038
+CIV,2022-04,1672,-0.32
+CIV,2022-05,2009,-0.244
+CIV,2022-06,1462,0.1524
+CIV,2022-07,1561,-0.1871
+CIV,2022-08,1090,0.3135
+CIV,2022-09,1416,0.9003
+CIV,2022-10,1585,0.6941
+CIV,2022-11,1492,0.8098
+CIV,2022-12,1547,0.9242
+CIV,2023-01,2482,-0.2293
+CIV,2023-02,2905,-0.4266
+CIV,2023-03,2843,-0.6044
+CIV,2023-04,1173,0.0417
+CIV,2023-05,730,1.0688
+CIV,2023-06,1012,1.2702
+CIV,2023-07,823,0.5832
+CIV,2023-08,837,-0.6036
+CIV,2023-09,639,0.298
+CIV,2023-10,691,0.6102
+CIV,2023-11,667,1.1438
+CIV,2023-12,658,0.8821
+CIV,2024-01,884,0.5757
+CIV,2024-02,786,0.584
+CIV,2024-03,880,0.749
+CIV,2024-04,776,0.7393
+CIV,2024-05,628,0.9102
+CIV,2024-06,670,0.6797
+CIV,2024-07,703,0.4775
+CIV,2024-08,664,0.7782
+CIV,2024-09,827,1.2337
+CIV,2024-10,730,1.7862
+CIV,2024-11,614,1.4706
+CIV,2024-12,656,1.1255
+CIV,2025-01,605,0.9467
+CIV,2025-02,535,0.9674
+CIV,2025-03,616,0.5821
+CIV,2025-04,913,0.3774
+CIV,2025-05,832,0.9684
+CIV,2025-06,279,1.7139
+CIV,2025-07,686,0.9077
+CIV,2025-08,806,0.2052
+CIV,2025-09,658,0.804
+CIV,2025-10,1082,-0.1213
+CIV,2025-11,677,0.6677
+CIV,2025-12,846,0.7392
+CIV,2026-01,560,1.1421
+CIV,2026-02,568,0.669
+CIV,2026-03,587,1.0593
+CIV,2026-04,614,1.4051
+CIV,2026-05,726,0.7505
+CIV,2026-06,828,1.1789
+CIV,2026-07,788,1.3802
+CIV,2026-08,595,0.878
+CIV,2026-09,339,0.9312
+CIV,2026-10,212,0.4012
+CIV,2026-11,115,0.8518
+GHA,2022-01,4842,-0.0047
+GHA,2022-02,6167,-0.0011
+GHA,2022-03,5998,0.4226
+GHA,2022-04,4886,0.3222
+GHA,2022-05,4974,0.4247
+GHA,2022-06,5100,0.6658
+GHA,2022-07,5939,-0.2784
+GHA,2022-08,5325,0.1585
+GHA,2022-09,5720,0.1291
+GHA,2022-10,5601,0.2841
+GHA,2022-11,6257,0.211
+GHA,2022-12,5515,-0.0001
+GHA,2023-01,7678,-0.1208
+GHA,2023-02,8476,-0.3146
+GHA,2023-03,9806,-0.1855
+GHA,2023-04,4470,-0.1144
+GHA,2023-05,3681,0.9421
+GHA,2023-06,3508,1.2868
+GHA,2023-07,3045,0.8418
+GHA,2023-08,2960,0.8945
+GHA,2023-09,2938,0.7039
+GHA,2023-10,2725,1.2035
+GHA,2023-11,3257,0.9812
+GHA,2023-12,2491,0.9787
+GHA,2024-01,2709,0.9803
+GHA,2024-02,3196,0.7418
+GHA,2024-03,3139,0.7896
+GHA,2024-04,2674,0.9065
+GHA,2024-05,2836,1.1544
+GHA,2024-06,3059,1.1343
+GHA,2024-07,3102,1.2113
+GHA,2024-08,3236,1.3639
+GHA,2024-09,3784,1.5224
+GHA,2024-10,3555,1.1573
+GHA,2024-11,3577,1.5963
+GHA,2024-12,3269,0.8644
+GHA,2025-01,3225,0.2381
+GHA,2025-02,2882,0.6425
+GHA,2025-03,3004,0.8741
+GHA,2025-04,2969,1.031
+GHA,2025-05,2980,1.2892
+GHA,2025-06,1357,1.3094
+GHA,2025-07,3628,1.5531
+GHA,2025-08,3264,1.0408
+GHA,2025-09,2973,1.2351
+GHA,2025-10,3429,1.7711
+GHA,2025-11,3319,1.5815
+GHA,2025-12,3226,1.458
+GHA,2026-01,2896,1.0527
+GHA,2026-02,2465,1.2292
+GHA,2026-03,2585,0.6852
+GHA,2026-04,2166,0.7292
+GHA,2026-05,2421,0.695
+GHA,2026-06,2552,0.157
+GHA,2026-07,2078,0.9107
+GHA,2026-08,2006,1.0712
+GHA,2026-09,1125,1.2373
+GHA,2026-10,719,0.3896
+GHA,2026-11,340,1.5153
+KEN,2022-01,6190,0.0522
+KEN,2022-02,7090,0.065
+KEN,2022-03,7754,0.2331
+KEN,2022-04,6753,-0.0134
+KEN,2022-05,6681,0.0728
+KEN,2022-06,6658,-0.1643
+KEN,2022-07,6733,-0.2454
+KEN,2022-08,8715,-0.5554
+KEN,2022-09,7051,-0.1718
+KEN,2022-10,7740,0.5148
+KEN,2022-11,7685,0.127
+KEN,2022-12,6716,0.5742
+KEN,2023-01,8437,-0.3406
+KEN,2023-02,8104,-0.305
+KEN,2023-03,7362,-0.0223
+KEN,2023-04,4028,-0.3479
+KEN,2023-05,5036,0.1476
+KEN,2023-06,4920,0.4928
+KEN,2023-07,4808,-0.2383
+KEN,2023-08,4202,0.4256
+KEN,2023-09,5316,0.557
+KEN,2023-10,5091,1.1733
+KEN,2023-11,3977,0.7056
+KEN,2023-12,3468,0.5071
+KEN,2024-01,2648,0.5703
+KEN,2024-02,3091,0.6288
+KEN,2024-03,3631,0.1299
+KEN,2024-04,3050,0.4878
+KEN,2024-05,3681,0.6392
+KEN,2024-06,5300,-0.7371
+KEN,2024-07,3900,-1.034
+KEN,2024-08,3574,0.3513
+KEN,2024-09,5292,1.3532
+KEN,2024-10,3117,0.7344
+KEN,2024-11,3666,0.348
+KEN,2024-12,3186,0.8702
+KEN,2025-01,2524,0.6555
+KEN,2025-02,2609,0.5185
+KEN,2025-03,2574,0.7463
+KEN,2025-04,3078,0.2469
+KEN,2025-05,2724,0.669
+KEN,2025-06,1382,0.762
+KEN,2025-07,2985,0.2709
+KEN,2025-08,2931,0.7226
+KEN,2025-09,3133,0.7559
+KEN,2025-10,3216,0.7765
+KEN,2025-11,3429,0.9548
+KEN,2025-12,3105,0.8222
+KEN,2026-01,2364,0.4598
+KEN,2026-02,2287,0.8918
+KEN,2026-03,3034,0.5083
+KEN,2026-04,3073,0.0683
+KEN,2026-05,4018,0.4053
+KEN,2026-06,3942,0.463
+KEN,2026-07,3014,0.9324
+KEN,2026-08,2709,0.6054
+KEN,2026-09,2264,0.5458
+KEN,2026-10,1084,0.3349
+KEN,2026-11,492,0.7
+NGA,2022-01,17756,0.0757
+NGA,2022-02,15613,0.399
+NGA,2022-03,16333,0.0287
+NGA,2022-04,15118,-0.1627
+NGA,2022-05,16577,-0.1961
+NGA,2022-06,14023,-0.0791
+NGA,2022-07,15593,-0.2191
+NGA,2022-08,14582,-0.0302
+NGA,2022-09,13847,0.1204
+NGA,2022-10,16364,0.3458
+NGA,2022-11,17202,0.5154
+NGA,2022-12,14378,0.2303
+NGA,2023-01,19130,-0.5219
+NGA,2023-02,20635,-0.7794
+NGA,2023-03,18722,-0.2508
+NGA,2023-04,8885,-0.0162
+NGA,2023-05,10981,0.4776
+NGA,2023-06,10441,0.474
+NGA,2023-07,10587,0.0313
+NGA,2023-08,12287,0.1887
+NGA,2023-09,11335,0.6003
+NGA,2023-10,9433,0.9609
+NGA,2023-11,10033,0.8227
+NGA,2023-12,8385,0.5355
+NGA,2024-01,7020,0.5104
+NGA,2024-02,8258,-0.0556
+NGA,2024-03,9001,0.5102
+NGA,2024-04,8079,0.6851
+NGA,2024-05,8365,0.9086
+NGA,2024-06,8477,0.5876
+NGA,2024-07,8300,0.6313
+NGA,2024-08,8346,0.1212
+NGA,2024-09,9389,1.0436
+NGA,2024-10,8288,0.9145
+NGA,2024-11,9028,1.127
+NGA,2024-12,8517,0.8223
+NGA,2025-01,6869,0.7903
+NGA,2025-02,6047,0.5729
+NGA,2025-03,6791,0.6441
+NGA,2025-04,7519,0.7556
+NGA,2025-05,7968,1.0029
+NGA,2025-06,3369,1.0065
+NGA,2025-07,9151,0.7037
+NGA,2025-08,8289,0.8969
+NGA,2025-09,8509,0.8159
+NGA,2025-10,8117,1.1602
+NGA,2025-11,7724,0.7756
+NGA,2025-12,7956,0.4322
+NGA,2026-01,6996,0.134
+NGA,2026-02,5336,0.5525
+NGA,2026-03,7309,0.2038
+NGA,2026-04,7713,0.0522
+NGA,2026-05,7468,0.6577
+NGA,2026-06,7709,0.6355
+NGA,2026-07,8502,0.8786
+NGA,2026-08,8269,0.6967
+NGA,2026-09,5649,0.6662
+NGA,2026-10,2535,0.1325
+NGA,2026-11,1273,0.8115
+EGY,2022-01,22177,0.8064
+EGY,2022-02,22631,0.6035
+EGY,2022-03,26926,-0.1957
+EGY,2022-04,19604,-0.1466
+EGY,2022-05,20218,0.1026
+EGY,2022-06,20875,0.2667
+EGY,2022-07,19314,-0.0922
+EGY,2022-08,17441,0.0072
+EGY,2022-09,20190,0.4461
+EGY,2022-10,29759,0.6526
+EGY,2022-11,45073,-0.0761
+EGY,2022-12,25649,0.6026
+EGY,2023-01,46620,-0.3191
+EGY,2023-02,46090,-0.6688
+EGY,2023-03,37997,-0.3946
+EGY,2023-04,18734,-0.2131
+EGY,2023-05,19176,0.5938
+EGY,2023-06,18064,0.6882
+EGY,2023-07,15670,0.652
+EGY,2023-08,17759,0.6464
+EGY,2023-09,16144,0.524
+EGY,2023-10,17995,-0.6542
+EGY,2023-11,15306,-0.0572
+EGY,2023-12,14402,0.0983
+EGY,2024-01,14017,-0.0802
+EGY,2024-02,14461,0.4341
+EGY,2024-03,15134,0.4282
+EGY,2024-04,11707,0.2412
+EGY,2024-05,12973,0.4554
+EGY,2024-06,11673,0.5585
+EGY,2024-07,11350,0.7021
+EGY,2024-08,11882,0.5171
+EGY,2024-09,15117,0.8232
+EGY,2024-10,15554,0.8869
+EGY,2024-11,14380,1.2262
+EGY,2024-12,16931,1.3401
+EGY,2025-01,14508,1.3243
+EGY,2025-02,13154,1.1907
+EGY,2025-03,10354,0.9337
+EGY,2025-04,13307,1.1558
+EGY,2025-05,12316,1.5315
+EGY,2025-06,5167,0.7909
+EGY,2025-07,13663,0.8237
+EGY,2025-08,12395,1.0521
+EGY,2025-09,13263,1.2216
+EGY,2025-10,15985,1.0381
+EGY,2025-11,13236,1.6346
+EGY,2025-12,12413,1.2698
+EGY,2026-01,12204,0.9577
+EGY,2026-02,8348,1.0334
+EGY,2026-03,14882,-0.7583
+EGY,2026-04,14871,-0.0338
+EGY,2026-05,12444,1.0507
+EGY,2026-06,12151,0.9326
+EGY,2026-07,10442,0.5981
+EGY,2026-08,10108,0.4033
+EGY,2026-09,7991,0.7305
+EGY,2026-10,3504,0.5784
+EGY,2026-11,1460,0.53
+ZMB,2022-01,5289,1.1985
+ZMB,2022-02,4611,1.6736
+ZMB,2022-03,5463,1.0951
+ZMB,2022-04,5181,0.6734
+ZMB,2022-05,5393,1.2934
+ZMB,2022-06,4732,1.365
+ZMB,2022-07,6312,0.7568
+ZMB,2022-08,5188,1.3499
+ZMB,2022-09,4924,1.2324
+ZMB,2022-10,5217,1.3572
+ZMB,2022-11,5097,1.3764
+ZMB,2022-12,5273,1.2664
+ZMB,2023-01,7958,0.683
+ZMB,2023-02,7179,0.3354
+ZMB,2023-03,6026,0.4576
+ZMB,2023-04,2156,-0.1884
+ZMB,2023-05,3834,1.0372
+ZMB,2023-06,4405,1.2771
+ZMB,2023-07,3925,1.1378
+ZMB,2023-08,3533,1.7391
+ZMB,2023-09,4192,1.7086
+ZMB,2023-10,3255,1.4745
+ZMB,2023-11,2707,1.6779
+ZMB,2023-12,2652,1.324
+ZMB,2024-01,2566,1.7027
+ZMB,2024-02,2607,1.7129
+ZMB,2024-03,3080,1.7279
+ZMB,2024-04,2997,1.306
+ZMB,2024-05,2779,1.5082
+ZMB,2024-06,3025,1.7049
+ZMB,2024-07,2721,1.7103
+ZMB,2024-08,2828,1.9813
+ZMB,2024-09,3664,2.1867
+ZMB,2024-10,2803,1.9399
+ZMB,2024-11,2578,1.6912
+ZMB,2024-12,3083,1.3638
+ZMB,2025-01,2079,1.8268
+ZMB,2025-02,1891,1.7374
+ZMB,2025-03,2294,1.2527
+ZMB,2025-04,2308,0.861
+ZMB,2025-05,2645,1.7462
+ZMB,2025-06,1233,1.2211
+ZMB,2025-07,2771,1.4573
+ZMB,2025-08,2566,1.0769
+ZMB,2025-09,2273,1.4906
+ZMB,2025-10,2300,1.6412
+ZMB,2025-11,2903,1.8389
+ZMB,2025-12,2781,1.5842
+ZMB,2026-01,2676,1.6261
+ZMB,2026-02,1866,1.7914
+ZMB,2026-03,2562,1.3707
+ZMB,2026-04,2490,1.2144
+ZMB,2026-05,2234,1.5119
+ZMB,2026-06,1747,1.2533
+ZMB,2026-07,1905,1.1036
+ZMB,2026-08,2338,1.0348
+ZMB,2026-09,1289,0.8708
+ZMB,2026-10,689,1.213
+ZMB,2026-11,310,1.0531
+AGO,2022-01,1539,-1.0442
+AGO,2022-02,1521,-0.5361
+AGO,2022-03,1948,-0.8518
+AGO,2022-04,2822,-0.8225
+AGO,2022-05,1952,-0.4234
+AGO,2022-06,1955,-0.8155
+AGO,2022-07,3016,-0.8439
+AGO,2022-08,1948,-0.5989
+AGO,2022-09,1593,-0.5081
+AGO,2022-10,1891,0.127
+AGO,2022-11,1521,-0.2033
+AGO,2022-12,1762,-0.1903
+AGO,2023-01,3168,-0.2857
+AGO,2023-02,2759,-0.6736
+AGO,2023-03,2986,-0.9604
+AGO,2023-04,1211,-0.5016
+AGO,2023-05,1066,0.3978
+AGO,2023-06,1395,0.3565
+AGO,2023-07,1109,0.6729
+AGO,2023-08,1187,0.6125
+AGO,2023-09,1314,0.1725
+AGO,2023-10,1161,0.7946
+AGO,2023-11,1381,-0.1672
+AGO,2023-12,1490,-0.051
+AGO,2024-01,1351,0.0761
+AGO,2024-02,1007,0.2438
+AGO,2024-03,1027,0.8993
+AGO,2024-04,895,0.03
+AGO,2024-05,938,0.3312
+AGO,2024-06,884,0.6671
+AGO,2024-07,963,0.7074
+AGO,2024-08,848,1.0941
+AGO,2024-09,1180,0.5916
+AGO,2024-10,1054,0.1891
+AGO,2024-11,970,0.0567
+AGO,2024-12,1480,0.5067
+AGO,2025-01,629,0.3951
+AGO,2025-02,624,0.5898
+AGO,2025-03,648,0.2139
+AGO,2025-04,827,0.0074
+AGO,2025-05,736,0.5945
+AGO,2025-06,320,1.0999
+AGO,2025-07,935,0.3512
+AGO,2025-08,987,0.2265
+AGO,2025-09,852,0.4464
+AGO,2025-10,902,0.9561
+AGO,2025-11,1705,0.8648
+AGO,2025-12,846,0.2615
+AGO,2026-01,684,0.0329
+AGO,2026-02,696,0.506
+AGO,2026-03,881,-0.1754
+AGO,2026-04,1377,-0.6556
+AGO,2026-05,941,0.0808
+AGO,2026-06,747,0.3655
+AGO,2026-07,674,0.231
+AGO,2026-08,655,0.5016
+AGO,2026-09,520,0.891
+AGO,2026-10,224,0.001
+AGO,2026-11,94,0.2478
+</script>
+<script type="text/plain" id="rg-snap-n">
+pays,date,agence,note_avant,note_apres,type
+AGO,2022-01-21,Fitch,CCC,B-,relevement
+AGO,2022-02-04,S&P,CCC+,B-,relevement
+CIV,2024-03-01,Moody's,Ba3,Ba2,relevement
+CIV,2024-10-18,S&P,BB-,BB,relevement
+CIV,2025-12-12,Fitch,BB-,BB,relevement
+EGY,2023-02-07,Moody's,B2,B3,abaissement
+EGY,2023-10-05,Moody's,B3,Caa1,abaissement
+EGY,2023-10-20,S&P,B,B-,abaissement
+EGY,2023-11-03,Fitch,B+,B-,abaissement
+EGY,2025-10-10,S&P,B-,B,relevement
+EGY,2026-10-16,Moody's,Caa1,B3,relevement
+GHA,2022-01-14,Fitch,B,B-,abaissement
+GHA,2022-02-04,Moody's,B3,Caa1,abaissement
+GHA,2022-08-05,S&P,B-,CCC+,abaissement
+GHA,2022-08-10,Fitch,B-,CCC,abaissement
+GHA,2022-09-23,Fitch,CCC,CC,abaissement
+GHA,2022-09-30,Moody's,Caa1,Caa2,abaissement
+GHA,2022-11-29,Moody's,Caa2,Ca,abaissement
+GHA,2022-12-06,S&P,CCC+,CC,abaissement
+GHA,2022-12-20,S&P,CC,SD,abaissement
+GHA,2022-12-21,Fitch,CC,C,abaissement
+GHA,2023-02-21,Fitch,C,RD,abaissement
+GHA,2025-05-09,S&P,SD,CCC+,relevement
+GHA,2025-06-18,Fitch,RD,B-,relevement
+GHA,2025-10-10,Moody's,Ca,Caa1,relevement
+GHA,2025-11-07,S&P,CCC+,B-,relevement
+GHA,2026-05-08,Fitch,B-,B,relevement
+GHA,2026-10-09,Moody's,Caa1,B3,relevement
+KEN,2022-12-14,Fitch,B+,B,abaissement
+KEN,2023-05-12,Moody's,B2,B3,abaissement
+KEN,2024-07-08,Moody's,B3,Caa1,abaissement
+KEN,2024-08-02,Fitch,B,B-,abaissement
+KEN,2024-08-23,S&P,B,B-,abaissement
+KEN,2025-08-22,S&P,B-,B,relevement
+KEN,2026-01-27,Moody's,Caa1,B3,relevement
+NGA,2022-10-21,Moody's,B2,B3,abaissement
+NGA,2022-11-11,Fitch,B,B-,abaissement
+NGA,2023-01-27,Moody's,B3,Caa1,abaissement
+NGA,2025-04-11,Fitch,B-,B,relevement
+NGA,2025-05-30,Moody's,Caa1,B3,relevement
+NGA,2026-05-15,S&P,B-,B,relevement
+SEN,2024-10-04,Moody's,Ba3,B1,abaissement
+SEN,2025-02-21,Moody's,B1,B3,abaissement
+SEN,2025-02-28,S&P,B+,B,abaissement
+SEN,2025-07-14,S&P,B,B-,abaissement
+SEN,2025-10-10,Moody's,B3,Caa1,abaissement
+SEN,2025-11-14,S&P,B-,CCC+,abaissement
+SEN,2026-08-28,Moody's,Caa1,Caa2,abaissement
+SEN,2026-09-04,S&P,CCC+,CC,abaissement
+SEN,2026-10-30,Moody's,Caa2,Ca,abaissement
+ZMB,2024-06-14,Moody's,Ca,Caa2,relevement
+ZMB,2025-11-21,S&P,SD,CCC+,relevement
+ZMB,2025-11-28,Fitch,RD,B-,relevement
+ZMB,2026-10-30,Moody's,Caa2,Caa1,relevement
+ZMB,2026-11-20,S&P,CCC+,B-,relevement
+</script>
 <script type="text/plain" id="fin-snap-n">
 date,agence,note
 2022-01-01,Moody's,Ba3
@@ -1683,6 +2239,51 @@ function drawVig(){
   tip.style.display='block';const tw=tip.offsetWidth;let lx=xs(i)+10;if(lx+tw>W_)lx=xs(i)-tw-10;tip.style.left=Math.max(0,lx)+'px';tip.style.top='14px'};
  const hit=$('hit-vig');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none'});
 }
+const PAYS={SEN:'Senegal',CIV:"Côte d'Ivoire",GHA:'Ghana',KEN:'Kenya',NGA:'Nigeria',EGY:'Egypt',ZMB:'Zambia',AGO:'Angola'};
+const PART={SEN:'Senegal',CIV:"Côte d'Ivoire",GHA:'Ghana',KEN:'Kenya',NGA:'Nigeria',EGY:'Egypt',ZMB:'Zambia',AGO:'Angola'};
+let RG=null;
+async function rgBoot(){
+ const get=async(f,id)=>{try{const r=await fetch('../../data/panel/'+f+'?v='+Date.now(),{cache:'no-store'});if(r.ok){const t=await r.text();if(/^pays,/.test(t))return t}}catch(e){}return $(id).textContent};
+ const [tt,tn]=await Promise.all([get('tonalite_pays.csv','rg-snap-t'),get('notations_pays.csv','rg-snap-n')]);
+ const T=csvRows(tt).map(r=>({p:r.pays,m:r.mois,a:+r.articles,t:nOr(r.ton)})).filter(r=>r.t!=null),N=csvRows(tn);
+ RG={};Object.keys(PAYS).forEach(c=>{const a=T.filter(x=>x.p===c).sort((x,y)=>x.m<y.m?-1:1);if(!a.length)return;const v=a.map(x=>-x.t),mu=v.reduce((s,x)=>s+x,0)/v.length,sd=Math.sqrt(v.reduce((s,x)=>s+(x-mu)**2,0)/v.length)||1;
+  a.forEach((x,i)=>{x.i=50+15*(-x.t-mu)/sd});a.forEach((x,i)=>{x.k=i>=5?a.slice(i-5,i+1).filter(y=>y.i>50).length:null});
+  RG[c]={a,n:N.filter(r=>r.pays===c).map(r=>({d:r.date,ag:r.agence,b:r.note_avant,f:r.note_apres,up:r.type==='relevement'}))}});
+ rgRender();
+}
+function rgRender(){
+ if(!RG)return;const C=Object.keys(RG),L=c=>RG[c].a[RG[c].a.length-1];
+ const ord=[...C].sort((x,y)=>(L(y).k-L(x).k)||(L(y).i-L(x).i));$('rg-last').textContent=(m=>MOIS[+m.slice(5,7)-1]+' '+m.slice(0,4))(L(C[0]).m);
+ $('rg-tab').innerHTML=`<thead><tr><th>Country</th><th>Vigilance (last 6 months)</th><th class="n">Tone, latest month</th><th class="n">Downgrades</th><th class="n">Upgrades</th><th>Latest rating decision</th></tr></thead><tbody>`+ord.map(c=>{const l=L(c),lv=vigLvl(l.k),n=RG[c].n,last=n[n.length-1];
+  return `<tr${c==='SEN'?' style="font-weight:700"':''}><td>${PAYS[c]}</td><td><span style="display:inline-block;min-width:2.2em;font-variant-numeric:tabular-nums">${l.k}/6</span> <em class="vig-lvl" style="background:${lv[1]};color:${lv[2]};font-size:11px;padding:2px 8px">${lv[0]}</em></td><td class="n">${f1(l.i)}</td><td class="n">${n.filter(x=>!x.up).length}</td><td class="n">${n.filter(x=>x.up).length}</td><td>${last?`<span style="color:${last.up?'var(--ok)':'var(--cr)'}">${last.up?'▲':'▼'}</span> ${esc(last.ag)}, ${esc(last.b)} → ${esc(last.f)} (${dFr(last.d)})`:'—'}</td></tr>`}).join('')+'</tbody>';
+ $('rg-grid').innerHTML=ord.map(c=>{const l=L(c),lv=vigLvl(l.k);return `<div class="rg-c${c==='SEN'?' sn':''}"><h4>${PAYS[c]}<em style="background:${lv[1]};color:${lv[2]}">${lv[0]} · ${l.k}/6</em></h4><p class="rs">${RG[c].n.filter(x=>!x.up).length} downgrade(s), ${RG[c].n.filter(x=>x.up).length} upgrade(s) since 2022</p><svg id="rg-${c}" height="120" role="img" aria-label="Negative tone and rating decisions: ${PAYS[c]}"></svg></div>`}).join('');
+ drawRg();
+ // Analyse
+ const al=ord.filter(c=>L(c).k>=5),vg=ord.filter(c=>L(c).k>=3&&L(c).k<5),rk=ord.indexOf('SEN')+1,dn=C.map(c=>[c,RG[c].n.filter(x=>!x.up).length]).sort((a,b)=>b[1]-a[1]);
+ const nm=a=>a.map(c=>PAYS[c]).join(', ').replace(/, ([^,]*)$/,' and $1'),nmA=a=>a.map(c=>PART[c]).join(', ').replace(/, ([^,]*)$/,' and $1');
+ let t=`<span class="al">Analysis</span><p>`;
+ t+=al.length?`On alert (at least 5 months of negative tone out of 6): ${nmA(al)}. `:`No country is on alert. `;
+ if(vg.length)t+=`On vigilance: ${nmA(vg)}. `;
+ t+=`Senegal ranks ${rk===1?'1st':rk===2?'2nd':rk===3?'3rd':rk+'th'} out of ${C.length} for the persistence of the negative narrative. `;
+ t+=`Since 2022, ${PART[dn[0][0]]} has had the most downgrades (${dn[0][1]}), ahead of ${PART[dn[1][0]]} (${dn[1][1]})`;
+ const rec=C.filter(c=>RG[c].n.some(x=>x.up&&x.d>='2025-01-01'));if(rec.length)t+=`, while ${nmA(rec)} ${rec.length>1?'have':'has'} been upgraded since 2025`;
+ const only=C.filter(c=>RG[c].n.length&&RG[c].n.every(x=>!x.up));t+=only.length===1&&only[0]==='SEN'?`. Senegal is the only country in the panel to have seen nothing but downgrades over the period.`:'.';
+ $('ana-rg').innerHTML=t+'</p>';
+}
+function drawRg(){
+ if(!RG)return;Object.keys(RG).forEach(c=>{const sv=$('rg-'+c);if(!sv)return;const W_=sv.clientWidth||250,H=120,ml=4,mr=4,mt=12,mb=16,a=RG[c].a,n=a.length;
+  const xs=i=>ml+(W_-ml-mr)*i/Math.max(1,n-1),ys=v=>mt+(H-mt-mb)*(1-Math.max(0,Math.min(100,v))/100),im=m=>a.findIndex(x=>x.m===m);
+  let s=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(50)}" y2="${ys(50)}" stroke="var(--mut)" stroke-dasharray="3 3" stroke-opacity=".6"/>`;
+  s+=`<path d="${a.map((x,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(x.i).toFixed(1)).join('')}" fill="none" stroke="var(--g6)" stroke-width="1.8" stroke-linejoin="round"/>`;
+  RG[c].n.forEach(x=>{const i=im(x.d.slice(0,7));if(i<0)return;const X=xs(i);s+=x.up?`<path d="M${X-4} ${H-mb-1}L${X+4} ${H-mb-1}L${X} ${H-mb-8}Z" fill="var(--ok)"/>`:`<path d="M${X-4} ${mt-8}L${X+4} ${mt-8}L${X} ${mt-1}Z" fill="var(--cr)"/>`});
+  a.forEach((x,i)=>{if(x.m.endsWith('-01'))s+=`<text x="${xs(i)}" y="${H-3}" text-anchor="${i===0?'start':'middle'}" font-size="10" fill="var(--mut)">${x.m.slice(0,4)}</text>`});
+  s+=`<rect x="0" y="0" width="${W_}" height="${H}" fill="transparent" class="hit"/>`;sv.innerHTML=s;
+  let tip=sv.parentNode.querySelector('.tip');if(!tip){tip=document.createElement('div');tip.className='tip';sv.parentNode.appendChild(tip)}
+  const hit=sv.querySelector('.hit'),mv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-b.left-ml)/((W_-ml-mr)/Math.max(1,n-1))))),x=a[i],d=RG[c].n.filter(z=>z.d.slice(0,7)===x.m);
+   tip.innerHTML=`<b>${PAYS[c]}, ${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}</b><br>Negative tone: ${f1(x.i)}${x.k!=null?`<br>Vigilance: ${x.k}/6`:''}`+d.map(z=>`<br><span style="color:${z.up?'var(--ok)':'var(--cr)'};font-weight:600">${z.up?'▲':'▼'} ${esc(z.ag)}: ${esc(z.b)} → ${esc(z.f)}</span>`).join('');
+   tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W_-tw,xs(i)+10))+'px';tip.style.top='70px'};
+  hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none'})});
+}
 let DIMV='q';
 function drawDims(){
  if(!DATA)return;const box=$('dimgrid');if(!box)return;
@@ -1718,12 +2319,12 @@ function drawDims(){
 document.querySelectorAll('[data-dim]').forEach(b=>b.addEventListener('click',()=>{DIMV=b.dataset.dim;document.querySelectorAll('[data-dim]').forEach(x=>x.classList.toggle('on',x===b));drawDims()}));
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-en-v1',JSON.stringify(S))}catch(e){}}
-const TABS=['indice','veille','secteurs','impact','finances','medias','publications','offre','apropos'];
+const TABS=['indice','veille','secteurs','impact','finances','region','medias','publications','offre','apropos'];
 function openNote(id){const n=$(id);if(!n)return;showRub('rub-notes');n.open=true;setTimeout(()=>n.scrollIntoView({behavior:'smooth',block:'start'}),80)}
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',e=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;copy(u,e.currentTarget)}));
 document.querySelectorAll('.note').forEach(n=>n.addEventListener('toggle',()=>{if(n.open){try{history.replaceState(null,'','#'+n.id)}catch(e){}}}));
-function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice'){drawLine();drawDims();drawVig()}if(t==='veille')drawWeeks()}if(t==='finances')drawFin()}
+function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice'){drawLine();drawDims();drawVig()}if(t==='veille')drawWeeks()}if(t==='finances')drawFin();if(t==='region')drawRg()}
 function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
 document.querySelectorAll('nav.tabs button:not([data-dd])').forEach(b=>b.addEventListener('click',()=>{closeDD();go(b.dataset.t)}));
 const RUBS=['rub-notes','rub-approfondies','rub-articles','rub-autres'];
@@ -1745,7 +2346,7 @@ $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
 $('b-copy').addEventListener('click',e=>copy(csv(),e.currentTarget));
 $('b-dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='irnp_senegal.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
-const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden){drawLine();drawDims();drawVig()}});roLine.observe($('c-line'));
+const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden){drawLine();drawDims();drawVig()}});const roRg=new ResizeObserver(()=>{if(RG&&!$('tab-region').hidden)drawRg()});roRg.observe($('rg-grid'));roLine.observe($('c-line'));
 const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()});roWk.observe($('c-wk'));
 
 // ---- Finances publiques ----
@@ -1931,7 +2532,7 @@ async function finBoot(){
  let ta=null,tn=null;
  try{const[r1,r2]=await Promise.all([fetch('../../data/adjudications_senegal.csv?v='+Date.now(),{cache:'no-store'}),fetch('../../data/notations_senegal.csv?v='+Date.now(),{cache:'no-store'})]);if(r1.ok&&r2.ok){ta=await r1.text();tn=await r2.text()}}catch(e){}
  if(!ta||!tn||!/^date,/.test(ta)){ta=$('fin-snap-a').textContent;tn=$('fin-snap-n').textContent}
- finParse(ta,tn);if(typeof vigBoot==='function')vigBoot();
+ finParse(ta,tn);if(typeof vigBoot==='function')vigBoot();if(typeof rgBoot==='function')rgBoot();
  let tp=null;try{const r3=await fetch('../../data/prime_risque_senegal.csv?v='+Date.now(),{cache:'no-store'});if(r3.ok)tp=await r3.text()}catch(e){}
  if(!tp||!/^periode,/.test(tp))tp=$('fin-snap-p').textContent;
  FIN.p=csvRows(tp).map(r=>({d:r.periode,mk:r.marche,mt:r.maturite,s:nOr(r.senegal_pct),c:nOr(r.cote_ivoire_pct),e:nOr(r.ecart_points)})).filter(r=>r.e!=null);

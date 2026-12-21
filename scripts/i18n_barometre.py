@@ -625,3 +625,35 @@ JS += [
     ("<b>${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}${x.w?' (estimé)':''}</b><br>${x.p} mois sur 6 · ${vigLvl(x.p)[0]}<br>Tonalité du mois : ${f1(x.v)}`", "<b>${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}${x.w?' (estimated)':''}</b><br>${x.p} months out of 6 · ${vigLvl(x.p)[0]}<br>Tone that month: ${f1(x.v)}`"),
     ("${esc(z.ag)} : abaissement à ${esc(z.n)}</span>", "${esc(z.ag)}: downgrade to ${esc(z.n)}</span>"),
 ]
+
+# ---- Comparaison régionale ----
+BODY += [
+    ('>Comparaison régionale</button>', '>Regional comparison</button>'),
+    ('<h2>Comparaison régionale : le Sénégal face à sept pays africains</h2>', '<h2>Regional comparison: Senegal and seven African peers</h2>'),
+    ("<p class=\"m\">Le même indicateur de tonalité, calculé pour huit pays africains émetteurs d'eurobonds, avec les décisions des trois grandes agences de notation depuis 2022. Chaque pays est comparé à sa propre normale : 50 correspond à un mois de tonalité moyenne pour ce pays, au-delà la presse est plus négative que d'habitude. Calculé de la même façon pour tous les pays, cet indicateur peut différer légèrement de celui de l'onglet « Indice et prévisions », propre au Sénégal.</p>",
+     '<p class="m">The same tone indicator, computed for eight African eurobond issuers, alongside decisions by the three main rating agencies since 2022. Each country is compared with its own normal: 50 is a month of average tone for that country; above it, the press is more negative than usual. Because it is computed identically for every country, this indicator may differ slightly from the Senegal-specific one in the “Index and forecasts” tab.</p>'),
+    ('<h3 style="margin-top:0">Où en est chaque pays ?</h3>', '<h3 style="margin-top:0">Where does each country stand?</h3>'),
+    ('<h3 style="margin-top:0">Tonalité de la presse et décisions de notation, pays par pays</h3>', '<h3 style="margin-top:0">Press tone and rating decisions, country by country</h3>'),
+    ('</i>Tonalité négative (50 = normale du pays)</span>', '</i>Negative tone (50 = country normal)</span>'),
+    ('</b>Abaissement</span>', '</b>Downgrade</span>'),
+    ('</b>Relèvement</span>', '</b>Upgrade</span>'),
+    ("Sources : GDELT (couverture économique de chaque pays, tonalité moyenne mensuelle) ; S&amp;P, Moody's et Fitch (abaissements et relèvements de note). Données mises à jour périodiquement, dernier mois : <span id=\"rg-last\">–</span>.</p>",
+     "Sources: GDELT (economic coverage of each country, average monthly tone); S&amp;P, Moody's and Fitch (rating downgrades and upgrades). Data updated periodically; latest month: <span id=\"rg-last\">–</span>.</p>"),
+]
+JS += [
+    ("const PAYS={SEN:'Sénégal',CIV:\"Côte d'Ivoire\",GHA:'Ghana',KEN:'Kenya',NGA:'Nigeria',EGY:'Égypte',ZMB:'Zambie',AGO:'Angola'};", "const PAYS={SEN:'Senegal',CIV:\"Côte d'Ivoire\",GHA:'Ghana',KEN:'Kenya',NGA:'Nigeria',EGY:'Egypt',ZMB:'Zambia',AGO:'Angola'};"),
+    ("const PART={SEN:'le Sénégal',CIV:\"la Côte d'Ivoire\",GHA:'le Ghana',KEN:'le Kenya',NGA:'le Nigeria',EGY:\"l'Égypte\",ZMB:'la Zambie',AGO:\"l'Angola\"};", "const PART={SEN:'Senegal',CIV:\"Côte d'Ivoire\",GHA:'Ghana',KEN:'Kenya',NGA:'Nigeria',EGY:'Egypt',ZMB:'Zambia',AGO:'Angola'};"),
+    ("fetch('../data/panel/'+f+'?v='", "fetch('../../data/panel/'+f+'?v='"),
+    ('<th>Pays</th><th>Vigilance (6 derniers mois)</th><th class="n">Tonalité du dernier mois</th><th class="n">Abaissements</th><th class="n">Relèvements</th><th>Dernière décision de notation</th>', '<th>Country</th><th>Vigilance (last 6 months)</th><th class="n">Tone, latest month</th><th class="n">Downgrades</th><th class="n">Upgrades</th><th>Latest rating decision</th>'),
+    ("abaissement(s), ${RG[c].n.filter(x=>x.up).length} relèvement(s) depuis 2022</p>", "downgrade(s), ${RG[c].n.filter(x=>x.up).length} upgrade(s) since 2022</p>"),
+    ('aria-label="Tonalité négative et décisions de notation : ${PAYS[c]}"', 'aria-label="Negative tone and rating decisions: ${PAYS[c]}"'),
+    ("t+=al.length?`En alerte (au moins 5 mois de tonalité négative sur 6) : ${nmA(al)}. `:`Aucun pays n'est en alerte. `;", "t+=al.length?`On alert (at least 5 months of negative tone out of 6): ${nmA(al)}. `:`No country is on alert. `;"),
+    ("if(vg.length)t+=`En vigilance : ${nmA(vg)}. `;", "if(vg.length)t+=`On vigilance: ${nmA(vg)}. `;"),
+    ("t+=`Le Sénégal se classe ${rk===1?'au 1<sup>er</sup>':'au '+rk+'<sup>e</sup>'} rang sur ${C.length} pour la persistance du récit négatif. `;", "t+=`Senegal ranks ${rk===1?'1st':rk===2?'2nd':rk===3?'3rd':rk+'th'} out of ${C.length} for the persistence of the negative narrative. `;"),
+    ("t+=`Depuis 2022, ${PART[dn[0][0]]} a subi le plus d'abaissements (${dn[0][1]}), devant ${PART[dn[1][0]]} (${dn[1][1]})`;", "t+=`Since 2022, ${PART[dn[0][0]]} has had the most downgrades (${dn[0][1]}), ahead of ${PART[dn[1][0]]} (${dn[1][1]})`;"),
+    ("if(rec.length)t+=`, tandis que ${nmA(rec)} ${rec.length>1?'ont':'a'} été relevé${rec.length>1?'s':''} depuis 2025`;", "if(rec.length)t+=`, while ${nmA(rec)} ${rec.length>1?'have':'has'} been upgraded since 2025`;"),
+    (".replace(/, ([^,]*)$/,' et $1'),nmA=a=>a.map(c=>PART[c]).join(', ').replace(/, ([^,]*)$/,' et $1');", ".replace(/, ([^,]*)$/,' and $1'),nmA=a=>a.map(c=>PART[c]).join(', ').replace(/, ([^,]*)$/,' and $1');"),
+    ("t+=only.length===1&&only[0]==='SEN'?`. Le Sénégal est le seul pays du panel à n'avoir connu que des abaissements sur la période.`:'.';", "t+=only.length===1&&only[0]==='SEN'?`. Senegal is the only country in the panel to have seen nothing but downgrades over the period.`:'.';"),
+    ("tip.innerHTML=`<b>${PAYS[c]}, ${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}</b><br>Tonalité négative : ${f1(x.i)}${x.k!=null?`<br>Vigilance : ${x.k}/6`:''}`", "tip.innerHTML=`<b>${PAYS[c]}, ${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}</b><br>Negative tone: ${f1(x.i)}${x.k!=null?`<br>Vigilance: ${x.k}/6`:''}`"),
+    ("${esc(z.ag)} : ${esc(z.b)} → ${esc(z.f)}</span>`", "${esc(z.ag)}: ${esc(z.b)} → ${esc(z.f)}</span>`"),
+]
