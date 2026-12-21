@@ -1,8 +1,6 @@
 name: Financement de l'État (UMOA-Titres)
 
 on:
-  schedule:
-    - cron: "41 7 * * *"   # chaque jour vers 07:41 GMT
   workflow_dispatch:
     inputs:
       test:
