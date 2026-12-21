@@ -2,7 +2,7 @@ import re,glob,os,csv,sys
 ROWS=[];EB=[]
 CTRY={'BENIN':'BEN','BURKINA':'BFA','COTE':'CIV','CÔTE':'CIV','GUINEE':'GNB','GUINÉE':'GNB','MALI':'MLI','NIGER':'NER','SENEGAL':'SEN','SÉNÉGAL':'SEN','TOGO':'TGO'}
 hdr=re.compile(r"^\s*2\.(\d)\.\s+(?:ÉTAT|ETAT|État|Etat)\s+(?:DU|DE LA|DE|de|du|D')\s*(.+?)\s*$",re.I)
-row=re.compile(r"^\s*(\d{2}/\d{2}/\d{4})\s+(\d+)\s*(mois|ans?|jours|semaines)\s+([\d\s]+,\d+)\s+([\d\s]+,\d+)\s+([\d\s]+,\d+)\s+(\d+,\d+)\s*%\s+(\d+,\d+)\s*%")
+row=re.compile(r"^\s*(\d{2}/\d{2}/\d{4})\s+(\d+)\s*(mois|ans?|jours|semaines)\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)\s+(\d{1,3}(?: \d{3})*(?:,\d+)?)\s+(\d+(?:,\d+)?)\s*%\s+(\d+(?:,\d+)?)\s*%")
 eb=re.compile(r"^\s*(Bénin|Benin|Côte d'Ivoire|Cote d'Ivoire|Sénégal|Senegal)\s+(.+?)\s+(XS\d{10}|US[0-9A-Z]{10})\s+(\d+,\d+)\s+([\d ]+)\s+(US Dollar|Euro)\s+(\d+,\d+)\s+(\d{2}/\d{2}/\d{4})")
 fl=lambda s:float(s.replace(' ','').replace(',','.'))
 for f in sorted(glob.glob('/home/claude/bulletins/txt/*.txt')):

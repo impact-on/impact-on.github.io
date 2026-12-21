@@ -42,6 +42,7 @@ for g in grp.values():
 
 # 1. Adjudications du Sénégal, une ligne par titre (date × maturité)
 last_b = max(r['date'] for r in em if r['pays'] == 'SEN')
+first_b = min(r['date'] for r in em if r['pays'] == 'SEN')
 auc = collections.defaultdict(lambda: {'off': 0.0, 'soum_c': 0.0})
 for r in em:
     if r['pays'] == 'SEN' and not r['compl']:
