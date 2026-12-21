@@ -573,3 +573,26 @@ JS += [
     ('fill="var(--ink)">SEN ${f1(L.s)} %</text>', 'fill="var(--ink)">SEN ${f1(L.s)}%</text>'),
     ('fill="var(--mut)">CIV ${f1(L.c)} %</text>', 'fill="var(--mut)">CIV ${f1(L.c)}%</text>'),
 ]
+
+# ---- Évolution de l'IRNP par dimension ----
+BODY += [
+    ("<h3 style=\"margin-top:28px\">Évolution de l'IRNP par dimension</h3>", '<h3 style="margin-top:28px">CNRI by dimension over time</h3>'),
+    ("<p class=\"m sm\" style=\"margin:2px 0 8px\">Chaque dimension sur la même échelle que l'indice : 50 correspond à un trimestre moyen depuis 2022. En gris clair, l'IRNP pour comparaison. La vue par semaine écarte les semaines trop pauvres en articles.</p>",
+     '<p class="m sm" style="margin:2px 0 8px">Each dimension on the same scale as the index: 50 is an average quarter since 2022. Light grey shows the CNRI for comparison. The weekly view leaves out weeks with too few articles.</p>'),
+    ('aria-label="Pas de temps"><button type="button" data-dim="q" class="on">Par trimestre</button><button type="button" data-dim="w">Par semaine (6 derniers mois)</button>',
+     'aria-label="Time step"><button type="button" data-dim="q" class="on">Quarterly</button><button type="button" data-dim="w">Weekly (last 6 months)</button>'),
+]
+JS += [
+    (' <span class="dw">· poids ${Math.round(100*(W[k]||0))} %</span>', ' <span class="dw">· weight ${Math.round(100*(W[k]||0))}%</span>'),
+    ("(DIMV==='q'?' sur un an':' sur 4 semaines')", "(DIMV==='q'?' over a year':' over 4 weeks')"),
+    ('aria-label="Évolution de la dimension ${CN[k]}"', 'aria-label="${CN[k]} over time"'),
+    ("(i===n-1?' (en cours)':''):'Semaine du '+(+lab[i].slice(8,10))", "(i===n-1?' (in progress)':''):'Week of '+(+lab[i].slice(8,10))"),
+    ("<br>${CN[k]} : <b>${f1(v[i])}</b><br>IRNP : ${f1(irs[i])}`", "<br>${CN[k]}: <b>${f1(v[i])}</b><br>CNRI: ${f1(irs[i])}`"),
+    ("let t=`<span class=\"al\">Analysis</span><p>Entre ${Q[i0]} et ${Q[i1]}, l'IRNP a varié de ${dI>=0?'+':''}${f1(dI)} points. La dimension qui pèse le plus dans ce mouvement est « ${CN[top.k]} » (${top.d>=0?'+':''}${f1(top.d)} points, soit ${top.c>=0?'+':''}${f1(top.c)} point${Math.abs(top.c)>=2?'s':''} d'indice compte tenu de son poids)`;",
+     "let t=`<span class=\"al\">Analysis</span><p>Between ${Q[i0]} and ${Q[i1]}, the CNRI moved by ${dI>=0?'+':''}${f1(dI)} points. The dimension contributing most to this change is “${CN[top.k]}” (${top.d>=0?'+':''}${f1(top.d)} points, i.e. ${top.c>=0?'+':''}${f1(top.c)} index point${Math.abs(top.c)>=2?'s':''} given its weight)`;"),
+    ("t+=`, devant « ${CN[sec.k]} » (${sec.c>=0?'+':''}${f1(sec.c)})`;", "t+=`, ahead of “${CN[sec.k]}” (${sec.c>=0?'+':''}${f1(sec.c)})`;"),
+    ("t+=`. Au dernier trimestre clos, la dimension la plus tendue est « ${CN[hi]} », à ${f1(D[hi][i1])}${D[hi][i1]>=65?', nettement au-dessus de la normale':D[hi][i1]>=55?', au-dessus de la normale':''}.`;",
+     "t+=`. In the last closed quarter, the most strained dimension is “${CN[hi]}”, at ${f1(D[hi][i1])}${D[hi][i1]>=65?', well above normal':D[hi][i1]>=55?', above normal':''}.`;"),
+    ("t+=` ${ab.length>1?'Les dimensions':'La dimension'} ${ab.map(k=>'« '+CN[k]+' »').join(' et ')} ${ab.length>1?'sont restées':'est restée'} au-dessus de la normale pendant les quatre derniers trimestres clos.${ab.includes('T')?' Une tonalité négative durable est le signal qui, dans les huit pays africains étudiés depuis 2022, a le plus souvent précédé les dégradations de note.':' Une tension aussi durable appelle une vigilance particulière, même si, dans les pays étudiés, c\\'est surtout une tonalité négative persistante qui précède les dégradations de note.'}`;",
+     "t+=` ${ab.map(k=>'“'+CN[k]+'”').join(' and ')} ${ab.length>1?'have':'has'} stayed above normal for the last four closed quarters.${ab.includes('T')?' In the eight African countries studied since 2022, persistently negative tone is the signal that has most often preceded rating downgrades.':' Such lasting strain calls for particular vigilance, although in the countries studied it is mainly persistently negative tone that precedes rating downgrades.'}`;"),
+]

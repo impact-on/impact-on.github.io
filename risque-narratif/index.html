@@ -224,6 +224,12 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 .db b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .scen p{font-size:14.5px;margin:10px 0 0}
 .ft td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.dimgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:12px}
+.dimc{border:1px solid var(--ln);border-radius:12px;padding:10px 12px 4px;position:relative}.dimc h4{margin:0;font-size:13.5px;font-weight:600;line-height:1.25}.dimc .dw{font-size:11.5px;color:var(--mut);font-weight:400}
+.dimc .dv{font-family:var(--cond);font-size:26px;font-weight:500;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}.dimc .dv small{font-size:12.5px;color:var(--mut);font-family:inherit;margin-left:6px}
+.dimc svg{display:block;width:100%}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:999px;padding:3px;gap:2px}.seg button{border:0;background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--mut);cursor:pointer}.seg button.on{background:var(--g6);color:#fff}
+
 </style>
 <main>
 <section class="tab" id="tab-indice">
@@ -240,6 +246,11 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <h3 style="margin-top:28px" id="dbh">Diagnostic par composante</h3>
     <div class="db" id="dumb"></div>
     <div class="ana" id="ana-comp" aria-live="polite"></div>
+    <h3 style="margin-top:28px">Évolution de l'IRNP par dimension</h3>
+    <p class="m sm" style="margin:2px 0 8px">Chaque dimension sur la même échelle que l'indice : 50 correspond à un trimestre moyen depuis 2022. En gris clair, l'IRNP pour comparaison. La vue par semaine écarte les semaines trop pauvres en articles.</p>
+    <div class="seg" role="group" aria-label="Pas de temps"><button type="button" data-dim="q" class="on">Par trimestre</button><button type="button" data-dim="w">Par semaine (6 derniers mois)</button></div>
+    <div class="dimgrid" id="dimgrid"></div>
+    <div class="ana" id="ana-dims" aria-live="polite"></div>
    </div>
    <div>
     <div class="card scen">
@@ -1324,6 +1335,7 @@ function renderIndex(){
  $('ftab').innerHTML=`<thead><tr><th>Trimestre</th><th>IRNP</th><th>Intervalle 80 %</th><th>Intervalle 95 %</th></tr></thead><tbody><tr><td>${NQ} <span class="m sm">en cours</span></td><td><b>${f1(IRN)}</b></td><td>${f1(clamp(IRN-1.28*S0))} – ${f1(clamp(IRN+1.28*S0))}</td><td>${f1(clamp(IRN-1.96*S0))} – ${f1(clamp(IRN+1.96*S0))}</td></tr>`+F.map(f=>`<tr><td>${f.q}</td><td><b>${f1(f.v)}</b> <span class="dot" style="background:${lev(f.v)[2]};margin:0 0 0 4px"></span></td><td>${f1(f.l80)} – ${f1(f.u80)}</td><td>${f1(f.l95)} – ${f1(f.u95)}</td></tr>`).join('')+'</tbody>';
  drawLine();
  anaIndex();
+ drawDims();
 }
 
 /* veille */
@@ -1535,6 +1547,39 @@ function renderCounter(){
  sv.onpointermove=e=>{const r=e.target.closest('rect');if(!r){tip.hidden=true;return}const x=qs[+r.dataset.i],b=box.getBoundingClientRect(),rr=r.getBoundingClientRect();tip.hidden=false;tip.innerHTML=`<b>${x.q}</b> · ${nfmt(x.articles)} articles${x.partial?' (à date)':''}`;tip.style.left=(rr.left+rr.width/2-b.left)+'px';tip.style.top=(rr.top-b.top)+'px'};
  sv.onpointerleave=()=>tip.hidden=true;
 }
+let DIMV='q';
+function drawDims(){
+ if(!DATA)return;const box=$('dimgrid');if(!box)return;
+ const W=DATA.weights||{},w0=(DATA.weeks||[]).filter(x=>x.articles>0),med=[...w0].map(x=>x.articles).sort((a,b)=>a-b)[Math.floor(w0.length/2)]||0,wk=w0.filter(x=>x.articles>=.4*med);
+ const lab=DIMV==='q'?[...Q,NQ]:wk.map(x=>x.week),ser=k=>DIMV==='q'?[...D[k],NOW[k]]:wk.map(x=>x[k]),irs=DIMV==='q'?[...IR,IRN]:wk.map(x=>x.IRNP),n=lab.length;
+ box.innerHTML=K.map(k=>{const v=ser(k),last=v[n-1],prev=DIMV==='q'?v[n-5]:v[Math.max(0,n-5)],dv=prev==null?null:last-prev;
+  return `<div class="dimc"><h4>${CN[k]} <span class="dw">· poids ${Math.round(100*(W[k]||0))} %</span></h4><div class="dv">${f1(last)}<small>${dv==null?'':(dv>=0?'+':'')+f1(dv)+(DIMV==='q'?' sur un an':' sur 4 semaines')}</small></div><svg id="dim-${k}" height="96" role="img" aria-label="Évolution de la dimension ${CN[k]}"></svg></div>`}).join('');
+ K.forEach(k=>{const sv=$('dim-'+k),Wd=sv.clientWidth||230,H=96,ml=4,mr=4,mt=6,mb=16,v=ser(k);
+  const xs=i=>ml+(Wd-ml-mr)*i/Math.max(1,n-1),ys=x=>mt+(H-mt-mb)*(1-Math.max(0,Math.min(100,x))/100);
+  let s=`<line x1="${ml}" x2="${Wd-mr}" y1="${ys(50)}" y2="${ys(50)}" stroke="var(--mut)" stroke-dasharray="3 3" stroke-opacity=".6"/><text x="${Wd-mr}" y="${ys(50)-3}" text-anchor="end" font-size="9.5" fill="var(--mut)">50</text>`;
+  s+=`<path d="${irs.map((x,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(x).toFixed(1)).join('')}" fill="none" stroke="var(--mut)" stroke-opacity=".45" stroke-width="1.5"/>`;
+  const end=DIMV==='q'?n-1:n;s+=`<path d="${v.slice(0,end).map((x,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(x).toFixed(1)).join('')}" fill="none" stroke="var(--g6)" stroke-width="2.2" stroke-linejoin="round"/>`;
+  if(DIMV==='q')s+=`<path d="M${xs(n-2)} ${ys(v[n-2])}L${xs(n-1)} ${ys(v[n-1])}" stroke="var(--g6)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="${xs(n-1)}" cy="${ys(v[n-1])}" r="3.5" fill="var(--card)" stroke="var(--g6)" stroke-width="2"/>`;
+  else s+=`<circle cx="${xs(n-1)}" cy="${ys(v[n-1])}" r="3" fill="var(--g6)"/>`;
+  const yrs=DIMV==='q'?lab.map((q,i)=>[q,i]).filter(([q])=>q.endsWith('T1')):[[lab[0],0],[lab[n-1],n-1]];
+  yrs.forEach(([q,i])=>{s+=`<text x="${xs(i)}" y="${H-3}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" font-size="10" fill="var(--mut)">${DIMV==='q'?q.slice(2,4)==='22'?'2022':"'"+q.slice(2,4):(+q.slice(8,10))+' '+MOIS[+q.slice(5,7)-1]}</text>`});
+  s+=`<rect x="0" y="0" width="${Wd}" height="${H}" fill="transparent" class="hit"/>`;sv.innerHTML=s;
+  const hit=sv.querySelector('.hit');let tip=sv.parentNode.querySelector('.tip');if(!tip){tip=document.createElement('div');tip.className='tip';sv.parentNode.appendChild(tip)}
+  const mv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-b.left-ml)/((Wd-ml-mr)/Math.max(1,n-1)))));
+   tip.innerHTML=`<b>${DIMV==='q'?lab[i]+(i===n-1?' (en cours)':''):'Semaine du '+(+lab[i].slice(8,10))+' '+MOIS[+lab[i].slice(5,7)-1]}</b><br>${CN[k]} : <b>${f1(v[i])}</b><br>IRNP : ${f1(irs[i])}`;
+   tip.style.display='block';const tw=tip.offsetWidth,x=xs(i)+12;tip.style.left=Math.max(0,Math.min(Wd-tw,x))+'px';tip.style.top='60px'};
+  hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',()=>{tip.style.display='none'})});
+ // Analyse : quelle dimension tire l'indice ?
+ const i1=Q.length-1,i0=i1-4;if(i0<0)return;
+ const ctr=K.map(k=>({k,d:D[k][i1]-D[k][i0],c:(W[k]||0)*(D[k][i1]-D[k][i0]),v:D[k][i1]})).sort((a,b)=>Math.abs(b.c)-Math.abs(a.c));
+ const dI=IR[i1]-IR[i0],top=ctr[0],hi=[...K].sort((a,b)=>D[b][i1]-D[a][i1])[0];
+ let t=`<span class="al">Analyse</span><p>Entre ${Q[i0]} et ${Q[i1]}, l'IRNP a varié de ${dI>=0?'+':''}${f1(dI)} points. La dimension qui pèse le plus dans ce mouvement est « ${CN[top.k]} » (${top.d>=0?'+':''}${f1(top.d)} points, soit ${top.c>=0?'+':''}${f1(top.c)} point${Math.abs(top.c)>=2?'s':''} d'indice compte tenu de son poids)`;
+ const sec=ctr[1];if(sec&&Math.abs(sec.c)>=.5)t+=`, devant « ${CN[sec.k]} » (${sec.c>=0?'+':''}${f1(sec.c)})`;
+ t+=`. Au dernier trimestre clos, la dimension la plus tendue est « ${CN[hi]} », à ${f1(D[hi][i1])}${D[hi][i1]>=65?', nettement au-dessus de la normale':D[hi][i1]>=55?', au-dessus de la normale':''}.`;
+ const ab=K.filter(k=>D[k].slice(-4).every(x=>x>50));if(ab.length)t+=` ${ab.length>1?'Les dimensions':'La dimension'} ${ab.map(k=>'« '+CN[k]+' »').join(' et ')} ${ab.length>1?'sont restées':'est restée'} au-dessus de la normale pendant les quatre derniers trimestres clos.${ab.includes('T')?' Une tonalité négative durable est le signal qui, dans les huit pays africains étudiés depuis 2022, a le plus souvent précédé les dégradations de note.':' Une tension aussi durable appelle une vigilance particulière, même si, dans les pays étudiés, c\'est surtout une tonalité négative persistante qui précède les dégradations de note.'}`;
+ $('ana-dims').innerHTML=t+'</p>';
+}
+document.querySelectorAll('[data-dim]').forEach(b=>b.addEventListener('click',()=>{DIMV=b.dataset.dim;document.querySelectorAll('[data-dim]').forEach(x=>x.classList.toggle('on',x===b));drawDims()}));
 function renderAll(){renderIndex();renderVeille();renderSectors();renderImpact();renderMedia();renderAbout()}
 function save(){try{localStorage.setItem('irnp-sn-v4',JSON.stringify(S))}catch(e){}}
 const TABS=['indice','veille','secteurs','impact','finances','medias','publications','offre','apropos'];
@@ -1542,7 +1587,7 @@ function openNote(id){const n=$(id);if(!n)return;showRub('rub-notes');n.open=tru
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',e=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;copy(u,e.currentTarget)}));
 document.querySelectorAll('.note').forEach(n=>n.addEventListener('toggle',()=>{if(n.open){try{history.replaceState(null,'','#'+n.id)}catch(e){}}}));
-function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice')drawLine();if(t==='veille')drawWeeks()}if(t==='finances')drawFin()}
+function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice'){drawLine();drawDims()}if(t==='veille')drawWeeks()}if(t==='finances')drawFin()}
 function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
 document.querySelectorAll('nav.tabs button:not([data-dd])').forEach(b=>b.addEventListener('click',()=>{closeDD();go(b.dataset.t)}));
 const RUBS=['rub-notes','rub-approfondies','rub-articles','rub-autres'];
@@ -1564,7 +1609,7 @@ $('selq').addEventListener('change',e=>{S.q=+e.target.value;save();renderSectors
 $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : '+$('cite').textContent,e.currentTarget));
 $('b-copy').addEventListener('click',e=>copy(csv(),e.currentTarget));
 $('b-dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='irnp_senegal.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
-const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden)drawLine()});roLine.observe($('c-line'));
+const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden){drawLine();drawDims()}});roLine.observe($('c-line'));
 const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()});roWk.observe($('c-wk'));
 
 // ---- Finances publiques ----
