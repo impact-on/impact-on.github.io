@@ -487,15 +487,9 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
   <p class="m">Media narratives and the conditions under which the state borrows often move together. This tab sets the CNRI alongside credit rating decisions and the results of Senegalese Treasury auctions on the regional market (UMOA-Titres).</p>
   <div class="fin-k" id="fin-k"></div>
   <div class="card">
-   <h3>Senegal's sovereign ratings over time</h3>
-   <div class="leg"><span><i style="background:var(--rm)"></i>Moody's</span><span><i style="background:repeating-linear-gradient(90deg,var(--rs) 0 6px,transparent 6px 9px)"></i>S&amp;P</span></div>
-   <div class="chart" id="c-fin-n"><svg id="sv-fin-n" height="300" role="img" aria-label="Moody's and S&amp;P ratings since 2022"></svg><div class="tip" id="tip-fin-n"></div></div>
-   <div class="ana" id="ana-fin-n" aria-live="polite"></div>
-  </div>
-  <div class="card" style="margin-top:16px">
-   <h3>CNRI and credit rating decisions</h3>
-   <div class="leg"><span><i style="background:var(--s1)"></i>Quarterly CNRI</span><span><span class="fin-mk">M</span>Moody's</span><span><span class="fin-mk sp">S</span>S&amp;P</span></div>
-   <div class="chart" id="c-fin-r"><svg id="sv-fin-r" height="300" role="img" aria-label="Quarterly CNRI and sovereign rating changes"></svg><div class="tip" id="tip-fin-r"></div></div>
+   <h3>CNRI and Senegal's sovereign ratings</h3>
+   <div class="leg"><span><i style="background:var(--s1)"></i>Quarterly CNRI</span><span><i style="background:var(--rm)"></i>Moody's</span><span><i style="background:repeating-linear-gradient(90deg,var(--rs) 0 6px,transparent 6px 9px)"></i>S&amp;P</span><span><u style="width:2px;height:12px;background:var(--mut);opacity:.6;display:inline-block;margin-right:6px"></u>Rating downgrade</span></div>
+   <div class="chart" id="c-fin-c"><svg id="sv-fin-c" height="470" role="img" aria-label="Quarterly CNRI and Moody's and S&amp;P ratings since 2022, on a shared time axis"></svg><div class="tip" id="tip-fin-c"></div></div>
    <div class="ana" id="ana-fin-r" aria-live="polite"></div>
   </div>
   <div class="card" style="margin-top:16px">
@@ -1160,12 +1154,15 @@ function finRender(){
  const rows=[...FIN.a].reverse().slice(0,15);
  $('fin-adj').innerHTML=`<thead><tr><th>Date</th><th>Security</th><th class="n">Yield</th><th class="n">Accepted (bn)</th><th class="n">Cover</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.src?`<a href="${esc(r.src)}" target="_blank" rel="noopener">${dFr(r.d)}</a>`:dFr(r.d)}</td><td><span class="fin-dot" style="background:${MV[mgrp(r.m||0)]}"></span>${esc(r.ins)} ${r.m!=null?(r.m<=13?r.m+' months':Math.round(r.m/12)+' years'):''}</td><td class="n">${pct(r.y)}</td><td class="n">${r.r==null?'—':f1(r.r)}</td><td class="n">${r.cv==null?'—':f1(r.cv)+'%'}</td></tr>`).join('')+'</tbody>';
  $('fin-not').innerHTML=`<thead><tr><th>Date</th><th>Agency</th><th>Rating</th></tr></thead><tbody>`+[...FIN.n].reverse().map(r=>`<tr><td>${r.d==='2022-01-01'?'Early 2022':dFr(r.d)}</td><td>${esc(r.ag)}</td><td><b>${esc(r.n)}</b></td></tr>`).join('')+'</tbody>';
- // Analyse : notations
+ // Analyse : IRNP et notations
+ const AG2=["Moody's",'S&P'],st=AG2.map(g=>{const a=FIN.n.filter(x=>x.ag===g);return a.length?{ag:g,n0:a[0].n,n1:a[a.length-1].n,dk:notch(g,a[a.length-1].n)-notch(g,a[0].n),f:a.length>1?a[1].d:null}:null}).filter(Boolean);
  const ch=FIN.n.filter((x,i)=>FIN.n.slice(0,i).some(p=>p.ag===x.ag)),qd=new Set(ch.map(x=>qOf(x.d)));
  const inQ=Q.map((q,i)=>[q,IR[i]]),wd=inQ.filter(([q])=>qd.has(q)).map(x=>x[1]),wo=inQ.filter(([q])=>!qd.has(q)).map(x=>x[1]);
  const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
- let t=`<span class="al">Analysis</span><p>Since 2022, the two agencies have changed Senegal's rating ${ch.length} times${ch.every(c=>{const p=FIN.n.filter(x=>x.ag===c.ag&&x.d<c.d).pop();return p&&notch(c.ag,c.n)>notch(c.ag,p.n)})?', always downwards':''}${cur[0]&&cur[1]?`, to ${esc(cur[0].n)} at Moody's and ${esc(cur[1].n)} at S&amp;P`:''}.`;
- if(wd.length&&wo.length)t+=` Quarters with a downgrade show an average CNRI of ${f1(avg(wd))}, against ${f1(avg(wo))} for other closed quarters: ${Math.abs(avg(wd)-avg(wo))<3?'the gap is too small to conclude that the narrative is tenser when ratings change':avg(wd)>avg(wo)?'the risk narrative is markedly more intense when the agencies act':'the narrative is not tenser when the agencies act'}. This comparison is descriptive and does not say which comes first.`;
+ const fq=ch.length?qOf(ch[0].d):null,bef=fq?inQ.filter(([q])=>q<fq).map(x=>x[1]):[],aft=fq?inQ.filter(([q])=>q>=fq).map(x=>x[1]):[];
+ let t=`<span class="al">Analysis</span><p>`+st.map(x=>`${esc(x.ag)} moved from ${esc(x.n0)} to ${esc(x.n1)} (${x.dk} notch${x.dk>1?'es':''} lost${x.f?`, first downgrade on ${dFr(x.f)}`:''})`).join(' and ')+'.';
+ if(bef.length&&aft.length){const d=avg(aft)-avg(bef);t+=` Since the first downgrade, the average CNRI has been ${f1(avg(aft))}, against ${f1(avg(bef))} before: ${Math.abs(d)<3?'the narrative has barely changed while ratings fell':d<0?'the narrative has eased despite the falling ratings':d<6?'the risk narrative has been somewhat tenser since ratings started falling':'the risk narrative has hardened markedly as ratings fell'}.`}
+ if(wd.length&&wo.length)t+=` Quarters in which a decision was made show an average CNRI of ${f1(avg(wd))}, against ${f1(avg(wo))} for the others: ${Math.abs(avg(wd)-avg(wo))<3?'no clear peak when announcements are made':avg(wd)>avg(wo)?'the narrative peaks when announcements are made':'no peak when announcements are made'}. This comparison is descriptive and does not say which drives the other.`;
  $('ana-fin-r').innerHTML=t+'</p>';
  // Analyse : rendements
  const byG=[0,1,2].map(g=>yl.filter(x=>mgrp(x.m||0)===g));
@@ -1180,58 +1177,55 @@ function finRender(){
   u+=` The series is still short: history is being added as data are entered.`}
  $('ana-fin-y').innerHTML=u+'</p>';
 }
-function drawFinN(){
- const sv=$('sv-fin-n'),W_=sv.clientWidth||600,H=300,ml=W_<520?74:96,mr=W_<520?44:56,mt=16,mb=30,AG=["Moody's",'S&P'],CL=['var(--rm)','var(--rs)'];
- if(!FIN.n.length){sv.innerHTML='';return}
+function drawFinC(){
+ const sv=$('sv-fin-c'),W_=sv.clientWidth||600,H=470,ml=W_<520?78:100,mr=W_<520?46:60,AG=["Moody's",'S&P'],CL=['var(--rm)','var(--rs)'];
  const t=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)),t0=Date.UTC(2022,0,1),t1=Date.now();
+ const xs=v=>ml+(W_-ml-mr)*(v-t0)/(t1-t0);
+ const A1=[14,190],A2=[236,H-30]; // haut : IRNP ; bas : notes
+ const yI=v=>A1[0]+(A1[1]-A1[0])*(1-v/100);
+ const qm=q=>{const y=+q.slice(0,4),k=+q.slice(5);return Date.UTC(y,3*k-2,15)};
+ const pts=[...Q.map((q,i)=>[q,IR[i],false]),[NQ,IRN,true]].map(([q,v,p])=>({q,v,p,t:Math.min(qm(q),t1)}));
  const ser=AG.map(a=>FIN.n.filter(x=>x.ag===a).map(x=>({t:Math.max(t0,t(x.d)),n:x.n,k:notch(a,x.n),d:x.d})));
- const ks=ser.flat().map(x=>x.k),lo=Math.min(...ks),hi=Math.max(...ks);
- const xs=v=>ml+(W_-ml-mr)*(v-t0)/(t1-t0),ys=k=>mt+(H-mt-mb)*(k-lo+.3)/Math.max(1,hi-lo+.9);
- let s='';for(let k=lo;k<=hi;k++){const i=k-13;s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(k)}" y2="${ys(k)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-8}" y="${ys(k)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${RK["Moody's"][i]} / ${RK['S&P'][i]}</text>`}
- for(let y=2023;y<=new Date(t1).getUTCFullYear();y++){const x=xs(Date.UTC(y,0,1));s+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${y}</text>`}
- s+=`<line x1="${ml}" x2="${W_-mr}" y1="${H-mb}" y2="${H-mb}" stroke="var(--mut)"/>`;
+ const ks=ser.flat().map(x=>x.k),lo=ks.length?Math.min(...ks):13,hi=ks.length?Math.max(...ks):20;
+ const yN=k=>A2[0]+(A2[1]-A2[0])*(k-lo+.3)/Math.max(1,hi-lo+.9);
+ let s='';
+ // titres de panneaux
+ s+=`<text x="${ml}" y="${A1[0]-2}" font-size="11.5" font-weight="700" fill="var(--mut)" letter-spacing=".04em">CNRI (0–100)</text>`;
+ s+=`<text x="${ml}" y="${A2[0]-14}" font-size="11.5" font-weight="700" fill="var(--mut)" letter-spacing=".04em">SOVEREIGN RATING (Moody's / S&amp;P)</text>`;
+ [20,40,60,80].forEach(v=>{s+=`<line x1="${ml}" x2="${W_-mr}" y1="${yI(v)}" y2="${yI(v)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-8}" y="${yI(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`});
+ s+=`<line x1="${ml}" x2="${W_-mr}" y1="${A1[1]}" y2="${A1[1]}" stroke="var(--mut)"/>`;
+ for(let k=lo;k<=hi;k++){const i=k-13;s+=`<line x1="${ml}" x2="${W_-mr}" y1="${yN(k)}" y2="${yN(k)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-8}" y="${yN(k)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${RK["Moody's"][i]} / ${RK['S&P'][i]}</text>`}
+ s+=`<line x1="${ml}" x2="${W_-mr}" y1="${A2[1]}" y2="${A2[1]}" stroke="var(--mut)"/>`;
+ for(let y=2023;y<=new Date(t1).getUTCFullYear();y++){const x=xs(Date.UTC(y,0,1));s+=`<line x1="${x}" x2="${x}" y1="${A2[1]}" y2="${A2[1]+4}" stroke="var(--mut)"/><text x="${x}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${y}</text>`}
+ // repères verticaux : chaque abaissement traverse les deux panneaux
+ const ch=FIN.n.filter((x,i)=>FIN.n.slice(0,i).some(p=>p.ag===x.ag));
+ ch.forEach(c=>{const x=xs(t(c.d));s+=`<line x1="${x}" x2="${x}" y1="${A1[0]}" y2="${A2[1]}" stroke="var(--mut)" stroke-opacity=".35" stroke-width="1"/>`});
+ // IRNP
+ s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+xs(p.t).toFixed(1)+' '+yI(p.v).toFixed(1)).join('')}" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ pts.forEach(p=>{s+=`<circle cx="${xs(p.t)}" cy="${yI(p.v)}" r="${p.p?4.5:3}" fill="${p.p?'var(--card)':'var(--s1)'}" stroke="var(--s1)" stroke-width="2"/>`});
+ const lp=pts[pts.length-1];s+=`<text x="${xs(lp.t)+8}" y="${yI(lp.v)+4}" font-size="12" font-weight="700" fill="var(--ink)">${f1(lp.v)}</text>`;
+ // notes
  const ends=[];
- ser.forEach((a,j)=>{let d='';a.forEach((p,i)=>{d+=i?`H${xs(p.t).toFixed(1)}V${ys(p.k).toFixed(1)}`:`M${xs(p.t).toFixed(1)} ${ys(p.k).toFixed(1)}`});d+=`H${xs(t1).toFixed(1)}`;
+ ser.forEach((a,j)=>{if(!a.length)return;let d='';a.forEach((p,i)=>{d+=i?`H${xs(p.t).toFixed(1)}V${yN(p.k).toFixed(1)}`:`M${xs(p.t).toFixed(1)} ${yN(p.k).toFixed(1)}`});d+=`H${xs(t1).toFixed(1)}`;
   s+=`<path d="${d}" fill="none" stroke="${CL[j]}" stroke-width="2.5" stroke-linejoin="round"${j?' stroke-dasharray="6 3"':''}/>`;
-  a.slice(1).forEach(p=>{s+=`<circle cx="${xs(p.t)}" cy="${ys(p.k)}" r="4" fill="${CL[j]}" stroke="var(--card)" stroke-width="2"/>`});
-  ends.push([ys(a[a.length-1].k),`${a[a.length-1].n}`,CL[j]])});
- if(Math.abs(ends[0][0]-ends[1][0])<14){ends[0][0]-=7;ends[1][0]+=7}
- ends.forEach(([y,l,c])=>{s+=`<text x="${W_-mr+6}" y="${y+4}" font-size="12" font-weight="700" fill="var(--ink)">${esc(l)}</text>`});
- s+=`<line id="xh-fn" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/><rect id="hit-fn" x="${ml}" y="0" width="${W_-ml-mr}" height="${H}" fill="transparent"/>`;
+  a.slice(1).forEach(p=>{s+=`<circle cx="${xs(p.t)}" cy="${yN(p.k)}" r="4" fill="${CL[j]}" stroke="var(--card)" stroke-width="2"/>`});
+  ends.push([yN(a[a.length-1].k),a[a.length-1].n])});
+ if(ends.length===2&&Math.abs(ends[0][0]-ends[1][0])<14){ends[0][0]-=7;ends[1][0]+=7}
+ ends.forEach(([y,l])=>{s+=`<text x="${W_-mr+6}" y="${y+4}" font-size="12" font-weight="700" fill="var(--ink)">${esc(l)}</text>`});
+ s+=`<line id="xh-fc" y1="${A1[0]}" y2="${A2[1]}" stroke="var(--ink)" stroke-opacity=".5" visibility="hidden"/><rect id="hit-fc" x="${ml}" y="0" width="${W_-ml-mr}" height="${H}" fill="transparent"/>`;
  sv.innerHTML=s;
- const tip=$('tip-fin-n'),xh=$('xh-fn');
- const mv=ev=>{const b=sv.getBoundingClientRect(),x=Math.max(ml,Math.min(W_-mr,ev.clientX-b.left)),tt=t0+(x-ml)/(W_-ml-mr)*(t1-t0),dd=new Date(tt).toISOString().slice(0,10);
-  let h=`<b>${dFr(dd)}</b>`;ser.forEach((a,j)=>{const p=a.filter(q=>q.t<=tt).pop();if(p)h+=`<br>${esc(AG[j])} : <b>${esc(p.n)}</b>${p.d>'2022-01-01'?' (since '+dFr(p.d)+')':''}`});
+ const tip=$('tip-fin-c'),xh=$('xh-fc');
+ const mv=ev=>{const b=sv.getBoundingClientRect(),x=Math.max(ml,Math.min(W_-mr,ev.clientX-b.left)),tt=t0+(x-ml)/(W_-ml-mr)*(t1-t0),dd=new Date(tt).toISOString().slice(0,10),q=qOf(dd);
+  const p=pts.find(z=>z.q===q);let h=`<b>${dFr(dd)}</b>`;
+  if(p)h+=`<br>CNRI ${q}${p.p?' (in progress)':''}: <b>${f1(p.v)}</b> · ${lev(p.v)[1]}`;
+  ser.forEach((a,j)=>{const r=a.filter(z=>z.t<=tt).pop();if(r)h+=`<br>${esc(AG[j])}: <b>${esc(r.n)}</b>${r.d>'2022-01-01'?' (since '+dFr(r.d)+')':''}`});
+  ch.filter(c=>Math.abs(xs(t(c.d))-x)<6).forEach(c=>{const pv=FIN.n.filter(z=>z.ag===c.ag&&z.d<c.d).pop();h+=`<br><span style="color:var(--g6);font-weight:600">${esc(c.ag)} downgrades: ${esc(pv?pv.n:'')} → ${esc(c.n)}</span>`});
   xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');
   tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth;let lx=x+12;if(lx+tw>W_)lx=x-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top='18px'};
  const lv=()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')};
- const hit=$('hit-fn');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',lv);
- const st=ser.map((a,j)=>({ag:AG[j],n0:a[0].n,n1:a[a.length-1].n,dk:a[a.length-1].k-a[0].k,f:a.length>1?a[1].d:null}));
- $('ana-fin-n').innerHTML=`<span class="al">Analysis</span><p>`+st.map(x=>`${esc(x.ag)} has moved from ${esc(x.n0)} to ${esc(x.n1)}, a loss of ${x.dk} notch${x.dk>1?'es':''}${x.f?`, with the first downgrade on ${dFr(x.f)}`:''}`).join('; ')+`. Both curves have stepped down in quick succession since late 2024: Senegal's rating now sits at the bottom of the scale, just above default levels, reflecting a repayment risk the agencies judge to be high.</p>`;
+ const hit=$('hit-fc');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',lv);
 }
-function drawFin(){if(!DATA||$('tab-finances').hidden)return;drawFinN();drawFinR();drawFinY()}
-function drawFinR(){
- const sv=$('sv-fin-r'),W_=sv.clientWidth||600,H=300,ml=30,mr=16,mt=16,mb=30,all=[...Q,NQ],n=all.length;
- const xs=i=>ml+(W_-ml-mr)*i/(n-1),ys=v=>mt+(H-mt-mb)*(1-v/100),vals=[...IR,IRN];
- let s='';[20,40,60,80].forEach(t=>{s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(t)}" y2="${ys(t)}" stroke="var(--ln)" stroke-dasharray="2 3"/><text x="${ml-6}" y="${ys(t)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${t}</text>`});
- s+=`<line x1="${ml}" x2="${W_-mr}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--mut)"/>`;
- all.forEach((q,i)=>{if(q.endsWith('Q1'))s+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${q.slice(0,4)}</text>`});
- s+=`<path d="${vals.map((v,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(v).toFixed(1)).join('')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`;
- const ch=FIN.n.filter((x,i)=>FIN.n.slice(0,i).some(p=>p.ag===x.ag)),stk={};
- ch.forEach(c=>{const i=all.indexOf(qOf(c.d));if(i<0)return;const k=stk[i]=(stk[i]||0)+1,y=ys(vals[i])-14-22*(k-1),sp=c.ag!=="Moody's";
-  s+=`<line x1="${xs(i)}" x2="${xs(i)}" y1="${y+9}" y2="${ys(vals[i])}" stroke="var(--mut)" stroke-width="1"/><rect x="${xs(i)-9}" y="${y-9}" width="18" height="18" rx="4" fill="${sp?'var(--card)':'var(--g8)'}" stroke="var(--card)" stroke-width="2"/>${sp?`<rect x="${xs(i)-8}" y="${y-8}" width="16" height="16" rx="3" fill="none" stroke="var(--g6)" stroke-width="2"/>`:''}<text x="${xs(i)}" y="${y+3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="${sp?'var(--g6)':'#fff'}">${sp?'S':'M'}</text>`});
- vals.forEach((v,i)=>{s+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="${i===n-1?4.5:3}" fill="${i===n-1?'var(--card)':'var(--s1)'}" stroke="var(--s1)" stroke-width="2"/>`});
- s+=`<line id="xh-fr" y1="${mt}" y2="${H-mb}" stroke="var(--mut)" visibility="hidden"/><rect id="hit-fr" x="${ml-8}" y="0" width="${W_-ml-mr+16}" height="${H}" fill="transparent"/>`;
- sv.innerHTML=s;
- const tip=$('tip-fin-r'),xh=$('xh-fr');
- const mv=ev=>{const b=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((ev.clientX-b.left-ml)/((W_-ml-mr)/(n-1)))));
-  const cc=ch.filter(c=>qOf(c.d)===all[i]);
-  let h=`<b>${all[i]}${i===n-1?' (in progress)':''}</b><br>CNRI ${f1(vals[i])} · ${lev(vals[i])[1]}`;cc.forEach(c=>{const p=FIN.n.filter(x=>x.ag===c.ag&&x.d<c.d).pop();h+=`<br>${esc(c.ag)} : ${esc(p?p.n:'')} → <b>${esc(c.n)}</b> (${dFr(c.d)})`});
-  xh.setAttribute('x1',xs(i));xh.setAttribute('x2',xs(i));xh.setAttribute('visibility','visible');
-  tip.innerHTML=h;tip.style.display='block';const tw=tip.offsetWidth;let lx=xs(i)+12;if(lx+tw>W_)lx=xs(i)-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top='18px'};
- const lv=()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')};
- const hit=$('hit-fr');hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',lv);
-}
+function drawFin(){if(!DATA||$('tab-finances').hidden)return;drawFinC();drawFinY()}
 function drawFinY(){
  const sv=$('sv-fin-y'),W_=sv.clientWidth||600,H=280,ml=40,mr=16,mt=14,mb=30,P=FIN.a.filter(x=>x.y!=null);
  if(!P.length){sv.innerHTML=`<text x="${W_/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--mut)">No yields entered</text>`;return}
@@ -1257,7 +1251,7 @@ async function finBoot(){
  if(!ta||!tn||!/^date,/.test(ta)){ta=$('fin-snap-a').textContent;tn=$('fin-snap-n').textContent}
  finParse(ta,tn);finRender();drawFin();
 }
-const roFin=new ResizeObserver(()=>drawFin());roFin.observe($('c-fin-r'));roFin.observe($('c-fin-n'));roFin.observe($('c-fin-y'));
+const roFin=new ResizeObserver(()=>drawFin());roFin.observe($('c-fin-c'));roFin.observe($('c-fin-y'));
 
 function start(d){
  let st=d&&d.sc?d:null;if(!st){try{st=JSON.parse(localStorage.getItem('irnp-sn-en-v1'))}catch(e){}}

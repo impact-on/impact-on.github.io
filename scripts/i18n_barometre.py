@@ -446,9 +446,7 @@ BODY += [
     ("<h2>Finances publiques : notations et coût d'emprunt de l'État</h2>", '<h2>Public finance: credit ratings and the cost of state borrowing</h2>'),
     ("<p class=\"m\">Le récit médiatique et les conditions de financement de l'État vont souvent de pair. Cet onglet rapproche l'IRNP des décisions des agences de notation et des résultats des adjudications du Trésor sénégalais sur le marché régional (UMOA-Titres).</p>",
      '<p class="m">Media narratives and the conditions under which the state borrows often move together. This tab sets the CNRI alongside credit rating decisions and the results of Senegalese Treasury auctions on the regional market (UMOA-Titres).</p>'),
-    ('<h3>IRNP et décisions des agences de notation</h3>', '<h3>CNRI and credit rating decisions</h3>'),
     ('IRNP trimestriel</span>', 'Quarterly CNRI</span>'),
-    ('aria-label="IRNP trimestriel et changements de notation souveraine"', 'aria-label="Quarterly CNRI and sovereign rating changes"'),
     ('<h3>Rendement des titres publics émis par adjudication</h3>', '<h3>Yield on government securities issued at auction</h3>'),
     ('</span>12 mois</span>', '</span>12 months</span>'),
     ('</span>3 ans</span>', '</span>3 years</span>'),
@@ -478,11 +476,6 @@ JS += [
     ("(r.m<=13?r.m+' mois':Math.round(r.m/12)+' ans')", "(r.m<=13?r.m+' months':Math.round(r.m/12)+' years')"),
     ('<th>Date</th><th>Agence</th><th>Note</th>', '<th>Date</th><th>Agency</th><th>Rating</th>'),
     ("r.d==='2022-01-01'?'Début 2022'", "r.d==='2022-01-01'?'Early 2022'"),
-    ("Depuis 2022, les deux agences ont modifié ${ch.length} fois la note du Sénégal${", "Since 2022, the two agencies have changed Senegal's rating ${ch.length} times${"),
-    ("?', toujours à la baisse':''}${cur[0]&&cur[1]?`, jusqu'à ${esc(cur[0].n)} chez Moody's et ${esc(cur[1].n)} chez S&amp;P`:''}.`;",
-     "?', always downwards':''}${cur[0]&&cur[1]?`, to ${esc(cur[0].n)} at Moody's and ${esc(cur[1].n)} at S&amp;P`:''}.`;"),
-    ("t+=` Les trimestres marqués par une dégradation affichent un IRNP moyen de ${f1(avg(wd))}, contre ${f1(avg(wo))} pour les autres trimestres clos : ${Math.abs(avg(wd)-avg(wo))<3?'l\\'écart est trop faible pour conclure à un récit plus tendu au moment des décisions':avg(wd)>avg(wo)?'le récit de risque est nettement plus intense lorsque les agences agissent':'le récit n\\'est pas plus tendu lorsque les agences agissent'}. Ce rapprochement est descriptif et ne dit pas lequel des deux précède l'autre.`;",
-     "t+=` Quarters with a downgrade show an average CNRI of ${f1(avg(wd))}, against ${f1(avg(wo))} for other closed quarters: ${Math.abs(avg(wd)-avg(wo))<3?'the gap is too small to conclude that the narrative is tenser when ratings change':avg(wd)>avg(wo)?'the risk narrative is markedly more intense when the agencies act':'the narrative is not tenser when the agencies act'}. This comparison is descriptive and does not say which comes first.`;"),
     ("u+='Aucun rendement saisi pour l\\'instant.';", "u+='No yields entered yet.';"),
     ("a.length?`${MG[g]} : ${pct(a[a.length-1].y)}`", "a.length?`${MG[g]}: ${pct(a[a.length-1].y)}`"),
     ("u+=`Aux dernières adjudications, le Trésor emprunte à ${parts.join(', ')}.`;", "u+=`At the latest auctions, the Treasury borrows at ${parts.join(', ')}.`;"),
@@ -494,7 +487,6 @@ JS += [
     ("const pct=x=>x==null?'—':f2(x)+' %';", "const pct=x=>x==null?'—':f2(x)+'%';"),
     ("<text x=\"${ml-6}\" y=\"${ys(v)+4}\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--mut)\">${v} %</text>", "<text x=\"${ml-6}\" y=\"${ys(v)+4}\" text-anchor=\"end\" font-size=\"11\" fill=\"var(--mut)\">${v}%</text>"),
     ('font-size="14" fill="var(--mut)">Aucun rendement saisi</text>', 'font-size="14" fill="var(--mut)">No yields entered</text>'),
-    ("let h=`<b>${all[i]}${i===n-1?' (en cours)':''}</b><br>IRNP ${f1(vals[i])} · ${lev(vals[i])[1]}`;", "let h=`<b>${all[i]}${i===n-1?' (in progress)':''}</b><br>CNRI ${f1(vals[i])} · ${lev(vals[i])[1]}`;"),
     ("${p.r!=null?' · '+f1(p.r)+' Mds retenus':''}", "${p.r!=null?' · '+f1(p.r)+' bn accepted':''}"),
     ("fetch('../data/adjudications_senegal.csv?v='", "fetch('../../data/adjudications_senegal.csv?v='"),
     ("fetch('../data/notations_senegal.csv?v='", "fetch('../../data/notations_senegal.csv?v='"),
@@ -502,13 +494,22 @@ JS += [
     ("<td class=\"n\">${r.cv==null?'—':f1(r.cv)+' %'}</td>", "<td class=\"n\">${r.cv==null?'—':f1(r.cv)+'%'}</td>"),
 ]
 
-# ---- Courbes des notations ----
+
+# ---- Graphique combiné IRNP et notations ----
 BODY += [
-    ('<h3>Évolution des notes souveraines du Sénégal</h3>', "<h3>Senegal's sovereign ratings over time</h3>"),
-    ('aria-label="Évolution des notes de Moody\'s et de S&amp;P depuis 2022"', 'aria-label="Moody\'s and S&amp;P ratings since 2022"'),
+    ('<h3>IRNP et notes souveraines du Sénégal</h3>', "<h3>CNRI and Senegal's sovereign ratings</h3>"),
+    ('</u>Abaissement de note</span>', '</u>Rating downgrade</span>'),
+    ('aria-label="IRNP trimestriel et notes de Moody\'s et de S&amp;P depuis 2022, sur un même axe du temps"', 'aria-label="Quarterly CNRI and Moody\'s and S&amp;P ratings since 2022, on a shared time axis"'),
 ]
 JS += [
-    ("${p.d>'2022-01-01'?' (depuis le '+dFr(p.d)+')':''}", "${p.d>'2022-01-01'?' (since '+dFr(p.d)+')':''}"),
-    ("st.map(x=>`${esc(x.ag)} est passée de ${esc(x.n0)} à ${esc(x.n1)}, soit ${x.dk} cran${x.dk>1?'s':''} perdu${x.dk>1?'s':''}${x.f?`, le premier abaissement datant du ${dFr(x.f)}`:''}`).join(' ; ')+`. Les deux courbes descendent par paliers rapprochés depuis fin 2024 : la note du Sénégal se situe désormais au bas de l'échelle, juste au-dessus des niveaux de défaut, ce qui traduit un risque de non-remboursement jugé élevé par les agences.</p>`;",
-     "st.map(x=>`${esc(x.ag)} has moved from ${esc(x.n0)} to ${esc(x.n1)}, a loss of ${x.dk} notch${x.dk>1?'es':''}${x.f?`, with the first downgrade on ${dFr(x.f)}`:''}`).join('; ')+`. Both curves have stepped down in quick succession since late 2024: Senegal's rating now sits at the bottom of the scale, just above default levels, reflecting a repayment risk the agencies judge to be high.</p>`;"),
+    ('letter-spacing=".04em">IRNP (0–100)</text>', 'letter-spacing=".04em">CNRI (0–100)</text>'),
+    ('letter-spacing=".04em">NOTE SOUVERAINE (Moody\'s / S&amp;P)</text>', 'letter-spacing=".04em">SOVEREIGN RATING (Moody\'s / S&amp;P)</text>'),
+    ("est passée de ${esc(x.n0)} à ${esc(x.n1)} (${x.dk} cran${x.dk>1?'s':''} perdu${x.dk>1?'s':''}${x.f?`, premier abaissement le ${dFr(x.f)}`:''})`).join(' et ')", "moved from ${esc(x.n0)} to ${esc(x.n1)} (${x.dk} notch${x.dk>1?'es':''} lost${x.f?`, first downgrade on ${dFr(x.f)}`:''})`).join(' and ')"),
+    ("t+=` Depuis la première dégradation, l'IRNP moyen est de ${f1(avg(aft))}, contre ${f1(avg(bef))} auparavant : ${Math.abs(d)<3?'le niveau du récit a peu changé pendant que les notes chutaient':d<0?'le récit s\\'est plutôt apaisé malgré la chute des notes':d<6?'le récit de risque est un peu plus tendu depuis que les notes reculent':'le récit de risque s\\'est nettement durci en même temps que les notes reculaient'}.`}",
+     "t+=` Since the first downgrade, the average CNRI has been ${f1(avg(aft))}, against ${f1(avg(bef))} before: ${Math.abs(d)<3?'the narrative has barely changed while ratings fell':d<0?'the narrative has eased despite the falling ratings':d<6?'the risk narrative has been somewhat tenser since ratings started falling':'the risk narrative has hardened markedly as ratings fell'}.`}"),
+    ("t+=` Les trimestres mêmes d'une décision affichent un IRNP moyen de ${f1(avg(wd))}, contre ${f1(avg(wo))} pour les autres : ${Math.abs(avg(wd)-avg(wo))<3?'pas de pic net au moment des annonces':avg(wd)>avg(wo)?'le récit culmine au moment des annonces':'pas de pic au moment des annonces'}. Ce rapprochement est descriptif et ne dit pas lequel des deux entraîne l'autre.`;",
+     "t+=` Quarters in which a decision was made show an average CNRI of ${f1(avg(wd))}, against ${f1(avg(wo))} for the others: ${Math.abs(avg(wd)-avg(wo))<3?'no clear peak when announcements are made':avg(wd)>avg(wo)?'the narrative peaks when announcements are made':'no peak when announcements are made'}. This comparison is descriptive and does not say which drives the other.`;"),
+    ("if(p)h+=`<br>IRNP ${q}${p.p?' (en cours)':''} : <b>", "if(p)h+=`<br>CNRI ${q}${p.p?' (in progress)':''}: <b>"),
+    ("h+=`<br>${esc(AG[j])} : <b>${esc(r.n)}</b>${r.d>'2022-01-01'?' (depuis le '+dFr(r.d)+')':''}`", "h+=`<br>${esc(AG[j])}: <b>${esc(r.n)}</b>${r.d>'2022-01-01'?' (since '+dFr(r.d)+')':''}`"),
+    ("${esc(c.ag)} abaisse la note : ${esc(pv?pv.n:'')} → ${esc(c.n)}</span>", "${esc(c.ag)} downgrades: ${esc(pv?pv.n:'')} → ${esc(c.n)}</span>"),
 ]
