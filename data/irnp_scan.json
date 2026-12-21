@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T12:38Z",
+ "generated": "2026-12-21T14:13Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,15 +382,15 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 887,
+   "articles": 889,
    "tone": -0.33,
-   "C": 76.1,
-   "I": 41.6,
+   "C": 75.8,
+   "I": 41.5,
    "E": 36.3,
-   "M": 60.4,
-   "O": 23.3,
-   "T": 65.0,
-   "IRNP": 58.3
+   "M": 60.2,
+   "O": 23.2,
+   "T": 64.8,
+   "IRNP": 58.2
   }
  ],
  "weeks": [
@@ -686,18 +686,18 @@
    {
     "name": "Dette et restructuration",
     "last30": 2,
-    "prev30": 6,
+    "prev30": 5,
     "tone": null,
-    "share": 3.9,
-    "share_prev": 11.1
+    "share": 4.1,
+    "share_prev": 10.9
    },
    {
     "name": "FMI et bailleurs",
     "last30": 2,
-    "prev30": 1,
+    "prev30": 0,
     "tone": null,
-    "share": 3.9,
-    "share_prev": 1.9
+    "share": 4.1,
+    "share_prev": 0.0
    },
    {
     "name": "Notation et marchés",
@@ -705,23 +705,23 @@
     "prev30": 1,
     "tone": null,
     "share": 0.0,
-    "share_prev": 1.9
+    "share_prev": 2.2
    },
    {
     "name": "Politique et institutions",
-    "last30": 35,
-    "prev30": 31,
+    "last30": 34,
+    "prev30": 27,
     "tone": null,
-    "share": 68.6,
-    "share_prev": 57.4
+    "share": 69.4,
+    "share_prev": 58.7
    },
    {
     "name": "Budget et fiscalité",
-    "last30": 5,
+    "last30": 4,
     "prev30": 6,
     "tone": null,
-    "share": 9.8,
-    "share_prev": 11.1
+    "share": 8.2,
+    "share_prev": 13.0
    },
    {
     "name": "Hydrocarbures et énergie",
@@ -729,30 +729,30 @@
     "prev30": 1,
     "tone": null,
     "share": 2.0,
-    "share_prev": 1.9
+    "share_prev": 2.2
    },
    {
     "name": "Investissement et croissance",
     "last30": 3,
     "prev30": 3,
     "tone": null,
-    "share": 5.9,
-    "share_prev": 5.6
+    "share": 6.1,
+    "share_prev": 6.5
    },
    {
     "name": "Social et emploi",
     "last30": 3,
-    "prev30": 5,
+    "prev30": 3,
     "tone": null,
-    "share": 5.9,
-    "share_prev": 9.3
+    "share": 6.1,
+    "share_prev": 6.5
    }
   ],
-  "tone_last30": 0.21,
-  "tone_prev30": -0.1,
+  "tone_last30": 0.23,
+  "tone_prev30": -0.11,
   "volume_last30": 239,
-  "titles_last30": 76,
-  "titles_prev30": 75
+  "titles_last30": 72,
+  "titles_prev30": 68
  },
  "articles": [
   {
@@ -1257,34 +1257,6 @@
    "url": "https://www.seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-les-maires-de-kiiraay-font-bloc-autour-de-diomaye-faye-et-chargent-pastef_n_999004319.html",
    "domain": "seneweb.com",
    "date": "20261122T103000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Face à la confirmation de Diomaye , révélations sur la contre - offensive de Ousmane Sonko",
-   "url": "https://www.senenews.com/actualites/face-a-la-confirmation-de-diomaye-revelations-sur-la-contre-offensive-de-ousmane-sonko_607125.html",
-   "domain": "senenews.com",
-   "date": "20261121T123000Z",
-   "lang": "French"
-  },
-  {
-   "title": "At Dakar Biennale , African artists explore how to turn fragility into power",
-   "url": "https://www.wsls.com/entertainment/2026/11/20/at-dakars-biennale-african-artists-explore-how-to-turn-fragility-into-power/",
-   "domain": "wsls.com",
-   "date": "20261121T003000Z",
-   "lang": "English"
-  },
-  {
-   "title": "At Dakar Biennale , African artists explore how to turn fragility into power",
-   "url": "https://www.pentictonherald.ca/entertainment/national_entertainment/article_cb3b32c9-ba49-5fc6-b6a6-0b40dc763800.html",
-   "domain": "pentictonherald.ca",
-   "date": "20261120T214500Z",
-   "lang": "English"
-  },
-  {
-   "title": "Continuité budgétaire , mécanismes constitutionnels et gouvernance financière : au Sénégal , le chef de l  État active par décret la loi de finances rectificative 2026 ! – Mali Actu",
-   "url": "https://maliactu.net/continuite-budgetaire-mecanismes-constitutionnels-et-gouvernance-financiere-au-senegal-le-chef-de-letat-active-par-decret-la-loi-de-finances-rectificative-2026/",
-   "domain": "maliactu.net",
-   "date": "20261119T193000Z",
    "lang": "French"
   }
  ],
