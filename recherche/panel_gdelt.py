@@ -112,9 +112,9 @@ def build():
             if e < 5:
                 continue
             tn = S["ton"].get(m, [0, 0])
-            rows.append(f"{c},{m},{int(e)},{S['dette'].get(m,[0])[0]/e:.5f},{S['cred'].get(m,[0])[0]/e:.5f},"
-                        f"{S['pol'].get(m,[0])[0]/e:.5f},{(tn[0]/tn[1]) if tn[1] else '':.4}" if tn[1] else
-                        f"{c},{m},{int(e)},{S['dette'].get(m,[0])[0]/e:.5f},{S['cred'].get(m,[0])[0]/e:.5f},{S['pol'].get(m,[0])[0]/e:.5f},")
+            ton = f"{tn[0] / tn[1]:.4f}" if tn[1] else ""
+            sh = lambda t: f"{S[t].get(m, [0])[0] / e:.5f}"
+            rows.append(f"{c},{m},{int(e)},{sh('dette')},{sh('cred')},{sh('pol')},{ton}")
     open(OUT, "w").write("\n".join(rows) + "\n")
     print(len(rows) - 1, "lignes ->", OUT)
 
