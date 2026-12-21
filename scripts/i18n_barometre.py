@@ -70,7 +70,7 @@ BODY = [
     ('opacity:.32"></u>Intervalle 80 %</span>', 'opacity:.32"></u>80% interval</span>'),
     ('opacity:.14"></u>Intervalle 95 %</span>', 'opacity:.14"></u>95% interval</span>'),
     ("aria-label=\"Évolution et prévision de l'IRNP\"", 'aria-label="CNRI trend and forecast"'),
-    ('<h3 style="margin-top:28px" id="dbh">Diagnostic par composante</h3>', '<h3 style="margin-top:28px" id="dbh">Component diagnosis</h3>'),
+    ('<h3 id="dbh" style="margin-top:0">Diagnostic par composante</h3>', '<h3 id="dbh" style="margin-top:0">Component diagnosis</h3>'),
     ('<h3>Prévisions 2027</h3>', '<h3>2027 forecasts</h3>'),
     ("Choisissez un scénario. Les intervalles mesurent l'erreur de prévision attendue autour de la trajectoire.", 'Choose a scenario. The intervals show the expected forecast error around the path.'),
     ('data-sc="fav">Favorable</button><button class="btn" data-sc="defav">Défavorable</button>', 'data-sc="fav">Favourable</button><button class="btn" data-sc="defav">Adverse</button>'),
@@ -576,7 +576,7 @@ JS += [
 
 # ---- Évolution de l'IRNP par dimension ----
 BODY += [
-    ("<h3 style=\"margin-top:28px\">Évolution de l'IRNP par dimension</h3>", '<h3 style="margin-top:28px">CNRI by dimension over time</h3>'),
+    ("<h3 style=\"margin-top:0\">Évolution de l'IRNP par dimension</h3>", '<h3 style="margin-top:0">CNRI by dimension over time</h3>'),
     ("<p class=\"m sm\" style=\"margin:2px 0 8px\">Chaque dimension sur la même échelle que l'indice : 50 correspond à un trimestre moyen depuis 2022. En gris clair, l'IRNP pour comparaison. La vue par semaine écarte les semaines trop pauvres en articles.</p>",
      '<p class="m sm" style="margin:2px 0 8px">Each dimension on the same scale as the index: 50 is an average quarter since 2022. Light grey shows the CNRI for comparison. The weekly view leaves out weeks with too few articles.</p>'),
     ('aria-label="Pas de temps"><button type="button" data-dim="q" class="on">Par trimestre</button><button type="button" data-dim="w">Par semaine (6 derniers mois)</button>',

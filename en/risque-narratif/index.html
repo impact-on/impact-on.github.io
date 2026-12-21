@@ -107,9 +107,11 @@ html a[hreflang='en'][lang='en']:hover,html a[hreflang='fr'][lang='fr']:hover{te
 .aud .who{font-family:var(--cond);font-size:20px;color:var(--g8)}:root[data-theme=dark] .aud .who{color:var(--g3)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .aud .who{color:var(--g3)}}
 .aud .q{font-size:14.5px;line-height:1.45}.aud .go{font-size:13px;color:var(--g6);font-weight:600;margin-top:auto}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--pg);border-bottom:1px solid var(--ln);margin-top:0}
-nav.tabs .w{display:flex;gap:4px;overflow-x:auto}
+nav.tabs .w{display:flex;flex-wrap:wrap;gap:0 2px;overflow:visible}
 [id]{scroll-margin-top:64px}
-nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;min-height:52px;padding:0 14px;color:var(--mut);flex:none;cursor:pointer;font-weight:600;font-size:15px}
+nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;min-height:48px;padding:0 12px;color:var(--mut);flex:none;cursor:pointer;font-weight:600;font-size:14.5px}
+@media(max-width:1100px){nav.tabs button{min-height:42px;padding:0 9px;font-size:13.5px}}
+@media(max-width:640px){nav.tabs .w{gap:0;justify-content:flex-start;padding-left:6px;padding-right:6px}nav.tabs button{min-height:36px;padding:0 7px;font-size:12.5px;border-bottom-width:2px}}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
 .ddm{position:fixed;z-index:20;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.16);padding:6px;min-width:280px;display:flex;flex-direction:column}
 .ddm[hidden]{display:none}
@@ -224,7 +226,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
 .db b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .scen p{font-size:14.5px;margin:10px 0 0}
 .ft td:nth-child(n+2){font-variant-numeric:tabular-nums}
-.dimgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin-top:12px}
+.dimgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin-top:12px}
 .dimc{border:1px solid var(--ln);border-radius:12px;padding:10px 12px 4px;position:relative}.dimc h4{margin:0;font-size:13.5px;font-weight:600;line-height:1.25}.dimc .dw{font-size:11.5px;color:var(--mut);font-weight:400}
 .dimc .dv{font-family:var(--cond);font-size:26px;font-weight:500;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}.dimc .dv small{font-size:12.5px;color:var(--mut);font-family:inherit;margin-left:6px}
 .dimc svg{display:block;width:100%}
@@ -243,14 +245,6 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <div class="ana" id="ana-line" aria-live="polite"></div>
     <div class="artstat" id="artstat"></div>
     <ol class="ev" id="evlist"></ol>
-    <h3 style="margin-top:28px" id="dbh">Component diagnosis</h3>
-    <div class="db" id="dumb"></div>
-    <div class="ana" id="ana-comp" aria-live="polite"></div>
-    <h3 style="margin-top:28px">CNRI by dimension over time</h3>
-    <p class="m sm" style="margin:2px 0 8px">Each dimension on the same scale as the index: 50 is an average quarter since 2022. Light grey shows the CNRI for comparison. The weekly view leaves out weeks with too few articles.</p>
-    <div class="seg" role="group" aria-label="Time step"><button type="button" data-dim="q" class="on">Quarterly</button><button type="button" data-dim="w">Weekly (last 6 months)</button></div>
-    <div class="dimgrid" id="dimgrid"></div>
-    <div class="ana" id="ana-dims" aria-live="polite"></div>
    </div>
    <div>
     <div class="card scen">
@@ -262,7 +256,19 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
      <div class="ana" id="ana-fc" aria-live="polite"></div>
      <p class="m sm">Full method in the <a href="#apropos" data-go-link="apropos">About</a> tab.</p>
     </div>
+    <div class="card" style="margin-top:16px">
+    <h3 id="dbh" style="margin-top:0">Component diagnosis</h3>
+    <div class="db" id="dumb"></div>
+    <div class="ana" id="ana-comp" aria-live="polite"></div>
+    </div>
    </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3 style="margin-top:0">CNRI by dimension over time</h3>
+    <p class="m sm" style="margin:2px 0 8px">Each dimension on the same scale as the index: 50 is an average quarter since 2022. Light grey shows the CNRI for comparison. The weekly view leaves out weeks with too few articles.</p>
+    <div class="seg" role="group" aria-label="Time step"><button type="button" data-dim="q" class="on">Quarterly</button><button type="button" data-dim="w">Weekly (last 6 months)</button></div>
+    <div class="dimgrid" id="dimgrid"></div>
+    <div class="ana" id="ana-dims" aria-live="polite"></div>
   </div>
  </div>
 </section>
