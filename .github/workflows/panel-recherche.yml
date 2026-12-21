@@ -1,0 +1,31 @@
+name: Recherche - panel récit et notations (GDELT)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan-irnp          # jamais en même temps que le scan quotidien : une seule file de requêtes vers GDELT
+  cancel-in-progress: false
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 185
+    steps:
+      - uses: actions/checkout@v4
+      - name: Interroger GDELT (une requête à la fois)
+        run: python3 -u recherche/panel_gdelt.py fetch --budget 170
+      - name: Construire les séries mensuelles
+        run: python3 -u recherche/panel_gdelt.py build
+      - name: Publier
+        if: always()
+        run: |
+          git config user.name "impact-on-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add recherche/
+          if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
+          git commit -m "Recherche : séries GDELT du panel ($(date -u '+%Y-%m-%d %H:%M') UTC)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
