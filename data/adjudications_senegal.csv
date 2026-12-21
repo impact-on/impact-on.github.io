@@ -1,0 +1,13 @@
+date,instrument,maturite_mois,coupon_pct,rendement_pct,soumissions_mds,retenu_mds,offert_mds,couverture_pct,source
+2022-01-14,OAT,60,5.50,4.25,179.63,40.00,37.50,479.02,https://umoatitres.org/emission/emission-dobligations-assimilables-du-tresor-du-senegal-du-14-01-2022/
+2026-03-09,BAT,12,,7.51,,,108.24,100.00,https://www.umoatitres.org/wp-content/uploads/2026/03/Compte-Rendu-SN-EC-09.03.2026.pdf
+2026-03-09,OAT,36,6.30,7.89,,,108.24,100.00,https://www.umoatitres.org/wp-content/uploads/2026/03/Compte-Rendu-SN-EC-09.03.2026.pdf
+2026-11-20,BAT,12,,,14.50,0.00,50.00,220.06,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-20-11-2026/
+2026-11-20,OAT,36,6.30,7.24,47.51,31.77,50.00,220.06,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-20-11-2026/
+2026-11-20,OAT,60,6.45,8.33,48.03,23.23,50.00,220.06,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-20-11-2026/
+2026-12-04,BAT,12,,7.97,37.56,37.52,70.00,109.40,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-04-12-2026/
+2026-12-04,OAT,36,6.30,8.24,17.48,13.00,70.00,109.40,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-04-12-2026/
+2026-12-04,OAT,60,6.45,8.41,32.48,29.48,70.00,109.40,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-04-12-2026/
+2026-12-11,BAT,12,,8.12,10.20,10.20,75.00,100.56,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-11-12-2026/
+2026-12-11,OAT,36,6.30,8.35,21.63,21.63,75.00,100.56,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-11-12-2026/
+2026-12-11,OAT,60,6.45,8.22,43.60,43.60,75.00,100.56,https://umoatitres.org/emission/emission-simultanee-de-bons-et-dobligations-du-tresor-du-senegal-du-11-12-2026/
