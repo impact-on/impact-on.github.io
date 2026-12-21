@@ -47,6 +47,12 @@ aside nav{position:sticky;top:20px;font-size:15px}aside b{display:block;margin-b
 footer{background:var(--g9);color:rgba(255,255,255,.85);font-size:15px;padding:26px 0}footer p{margin:0 0 8px}footer a{color:#fff}
 @media(max-width:900px){.g{grid-template-columns:minmax(0,1fr);gap:0}aside{order:-1;margin-bottom:28px}aside nav{position:static}}
 @media print{.bar,aside,.acts,.new{display:none}header{background:none;color:#000}header p,.meta{color:#333}}
+/* sélecteur de langue avec drapeau */
+html a[hreflang='en'][lang='en'],html a[hreflang='fr'][lang='fr']{display:inline-flex;align-items:center;gap:6px;padding:2px 9px 2px 5px;border:1px solid currentColor;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.04em;line-height:1.5;text-decoration:none;vertical-align:middle;min-height:0;white-space:nowrap;flex-shrink:0}
+html a[hreflang='en'][lang='en']::before,html a[hreflang='fr'][lang='fr']::before{content:'';width:21px;height:14px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18);background:center/cover no-repeat}
+html a[hreflang='en'][lang='en']::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30 15h30v15zv15H0zH0V0zV0h30z'/%3E%3C/clipPath%3E%3Cpath d='M0 0v30h60V0z' fill='%23012169'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}
+html a[hreflang='fr'][lang='fr']::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Cpath fill='%23002395' d='M0 0h1v2H0z'/%3E%3Cpath fill='%23fff' d='M1 0h1v2H1z'/%3E%3Cpath fill='%23ED2939' d='M2 0h1v2H2z'/%3E%3C/svg%3E")}
+html a[hreflang='en'][lang='en']:hover,html a[hreflang='fr'][lang='fr']:hover{text-decoration:none;opacity:.85}
 </style>
 <script data-goatcounter="https://impact-on.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
