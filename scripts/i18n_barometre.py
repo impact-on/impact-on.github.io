@@ -35,15 +35,15 @@ HEAD = [
 ]
 
 BODY = [
-    ('<a href="https://impact-on.github.io/">← Retour au carnet de recherche</a>', '<a href="https://impact-on.github.io/en/">← Back to the research notebook</a>'),
+    ('<a href="https://impact-on.github.io/"><span class="tret">← Carnet de recherche</span></a>', '<a href="https://impact-on.github.io/en/"><span class="tret">← Research notebook</span></a>'),
     ('<a class="brand" href="https://impact-on.github.io/">', '<a class="brand" href="https://impact-on.github.io/en/">'),
     ('>Indice et prévisions</button>', '>Index and forecasts</button>'),
     ('>Veille en direct</button>', '>Live monitoring</button>'),
     ('data-t="secteurs">Secteurs</button>', 'data-t="secteurs">Sectors</button>'),
-    ('>Impact sur la croissance</button>', '>Growth impact</button>'),
+    ('>Impact croissance</button>', '>Growth impact</button>'),
     ('>Chiffres clés</button>', '>Key figures</button>'),
-    ('data-t="offre">Offre</button>', 'data-t="offre">Services</button>'),
-    ('data-t="apropos">À propos</button>', 'data-t="apropos">About</button>'),
+    ('data-go="offre">Offre</a>', 'data-go="offre">Services</a>'),
+    ('data-go="apropos">À propos</a>', 'data-go="apropos">About</a>'),
     ('Baromètre du risque narratif · Sénégal · mise à jour trimestrielle', 'Narrative risk barometer · Senegal · quarterly update'),
     ("Le récit de risque domine l'image du Sénégal auprès des investisseurs", "The risk narrative dominates Senegal's image among investors"),
     ("<p>L'Indice de Risque Narratif Pays (IRNP) mesure, sur 100, la pression que le récit médiatique international exerce sur la crédibilité financière du pays, et ce qu'elle coûte en croissance à ses secteurs.</p>",
@@ -599,9 +599,9 @@ JS += [
 
 # ---- Indicateur de vigilance ----
 BODY += [
-    ('<h3 style="margin-top:0">Indicateur de vigilance : la tonalité négative dure-t-elle ?</h3>', '<h3 style="margin-top:0">Vigilance indicator: is negative tone lasting?</h3>'),
-    ("Nombre de mois, sur les six derniers, où la tonalité de la presse sur l'économie sénégalaise a été plus négative que la normale (au-dessus de 50 sur la dimension « Tonalité médiatique »). Seuils calibrés sur huit pays africains, 2022-2026.</p>",
-     'Number of months, out of the last six, in which press coverage of the Senegalese economy was more negative than normal (above 50 on the “Media tone” dimension). Thresholds calibrated on eight African countries, 2022-2026.</p>'),
+    ('<h3 style="margin-top:0">Indicateur de vigilance : la tonalité négative dure-t-elle ? <span class="exp">', '<h3 style="margin-top:0">Vigilance indicator: is negative tone lasting? <span class="exp">'),
+    ("Nombre de mois, sur les six derniers, où la tonalité de la presse sur l'économie sénégalaise a été plus négative que la normale (au-dessus de 50 sur la dimension « Tonalité médiatique »). Seuils calibrés sur huit pays africains, 2022-2026. Cet indicateur, issu de travaux de recherche en cours, s'appuie sur une seule des cinq dimensions de l'IRNP et ne modifie pas l'indice.</p>",
+     'Number of months, out of the last six, in which press coverage of the Senegalese economy was more negative than normal (above 50 on the “Media tone” dimension). Thresholds calibrated on eight African countries, 2022-2026. This indicator comes from ongoing research, relies on only one of the CNRI\'s five dimensions and does not change the index.</p>'),
     ('<span>mois sur 6</span>', '<span>months out of 6</span>'),
     ('<b>0 à 2 mois, normal</b> : une dégradation a suivi dans 11 % des cas', '<b>0 to 2 months, normal</b>: a downgrade followed in 11% of cases'),
     ('<b>3 ou 4 mois, vigilance</b> : 18 % des cas', '<b>3 or 4 months, vigilance</b>: 18% of cases'),
@@ -656,4 +656,14 @@ JS += [
     ("t+=only.length===1&&only[0]==='SEN'?`. Le Sénégal est le seul pays du panel à n'avoir connu que des abaissements sur la période.`:'.';", "t+=only.length===1&&only[0]==='SEN'?`. Senegal is the only country in the panel to have seen nothing but downgrades over the period.`:'.';"),
     ("tip.innerHTML=`<b>${PAYS[c]}, ${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}</b><br>Tonalité négative : ${f1(x.i)}${x.k!=null?`<br>Vigilance : ${x.k}/6`:''}`", "tip.innerHTML=`<b>${PAYS[c]}, ${MOIS[+x.m.slice(5,7)-1]} ${x.m.slice(0,4)}</b><br>Negative tone: ${f1(x.i)}${x.k!=null?`<br>Vigilance: ${x.k}/6`:''}`"),
     ("${esc(z.ag)} : ${esc(z.b)} → ${esc(z.f)}</span>`", "${esc(z.ag)}: ${esc(z.b)} → ${esc(z.f)}</span>`"),
+]
+
+# ---- Bandeau, indicateur expérimental, historique des versions ----
+BODY += [
+    ('<span class="exp">Expérimental</span>', '<span class="exp">Experimental</span>'),
+    ('<h3>Historique des versions</h3>', '<h3>Version history</h3>'),
+    ("<li><b>Décembre 2026</b> : ajout de l'onglet « Finances publiques » (adjudications UMOA-Titres, prime de risque face à la Côte d'Ivoire, notations Moody's et S&amp;P), de l'onglet « Comparaison régionale » (huit pays africains), de l'évolution de l'IRNP par dimension et d'un indicateur de vigilance expérimental. Version anglaise du site. <b>La formule et les pondérations de l'IRNP sont inchangées.</b></li>",
+     "<li><b>December 2026</b>: added the “Public finance” tab (UMOA-Titres auctions, risk premium over Côte d'Ivoire, Moody's and S&amp;P ratings), the “Regional comparison” tab (eight African countries), the CNRI by dimension over time and an experimental vigilance indicator. English version of the site. <b>The CNRI formula and weights are unchanged.</b></li>"),
+    ("<li><b>Décembre 2026</b> : lancement du baromètre, scan quotidien de la presse mondiale (GDELT), prévisions 2027, secteurs et impact sur la croissance, notes trimestrielles.</li>",
+     "<li><b>December 2026</b>: launch of the barometer, daily scan of the global press (GDELT), 2027 forecasts, sectors and growth impact, quarterly notes.</li>"),
 ]

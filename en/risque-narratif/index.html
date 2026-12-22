@@ -58,7 +58,9 @@ html a[hreflang='en'][lang='en']:hover,html a[hreflang='fr'][lang='fr']:hover{te
 .top{background:var(--g9);color:#fff}
 .top .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-size:14px}
 .top a{color:#fff;text-decoration:none;opacity:.9}.top a:hover{opacity:1;text-decoration:underline}
-.tr-r{display:flex;align-items:center;gap:16px}.top a.lang{border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;letter-spacing:.04em}.top a.lang:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.tr-r{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}.top a.toplink{font-weight:600;font-size:14.5px;opacity:.92;padding:4px 0;border-bottom:2px solid transparent}.top a.toplink.on{border-bottom-color:#fff;opacity:1;text-decoration:none}.tsep{width:1px;height:18px;background:rgba(255,255,255,.35)}@media(max-width:640px){.tret{display:none}.tr-r{gap:12px}.top a.toplink{font-size:13.5px}}
+.exp{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--g6);border:1.5px solid var(--g6);border-radius:999px;padding:2px 8px}.vers{padding-left:1.1em;margin:6px 0 14px}.vers li{margin-bottom:6px}
+.top a.lang{border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600;letter-spacing:.04em}.top a.lang:hover{background:rgba(255,255,255,.12);text-decoration:none}
 @media(max-width:600px){.tr-r{gap:10px}.tr-r a:not(.lang){font-size:13px}}
 .brand{font-family:var(--cond);font-size:26px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px;opacity:1!important}.brand:hover{text-decoration:none!important}.brand .bt>span{color:var(--g3)}
 .bm{width:46px;height:46px;flex:none;display:block;border-radius:50%;box-shadow:0 0 0 2px rgba(143,221,184,.55),0 4px 10px rgba(0,0,0,.3)}.bm svg{display:block;width:100%;height:100%}.bm svg *{transform-box:fill-box}
@@ -109,7 +111,7 @@ html a[hreflang='en'][lang='en']:hover,html a[hreflang='fr'][lang='fr']:hover{te
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--pg);border-bottom:1px solid var(--ln);margin-top:0}
 nav.tabs .w{display:flex;flex-wrap:wrap;gap:0 2px;overflow:visible}
 [id]{scroll-margin-top:64px}
-nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;min-height:48px;padding:0 12px;color:var(--mut);flex:none;cursor:pointer;font-weight:600;font-size:14.5px}
+nav.tabs button{border:0;border-bottom:3px solid transparent;background:none;min-height:44px;padding:0 12px;color:var(--mut);flex:none;cursor:pointer;font-weight:600;font-size:14px}
 @media(max-width:1100px){nav.tabs button{min-height:42px;padding:0 9px;font-size:13.5px}}
 @media(max-width:640px){nav.tabs .w{gap:0;justify-content:flex-start;padding-left:6px;padding-right:6px}nav.tabs button{min-height:36px;padding:0 7px;font-size:12.5px;border-bottom-width:2px}}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
@@ -161,7 +163,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
           <path class="lm-glint" d="M39.5 32.5a4.5 4.5 0 0 1 4-2.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
         </g>
       </g>
-    </svg></span><span class="bt">Impact <span>ON</span></span> <small style="font-family:var(--sans);font-size:14px;opacity:.8;margin-left:2px">× Cabinet GAC</small></a><span class="tr-r"><a class="lang" href="https://impact-on.github.io/risque-narratif/" hreflang="fr" lang="fr">FR</a><a href="https://impact-on.github.io/en/">← Back to the research notebook</a></span></div></div>
+    </svg></span><span class="bt">Impact <span>ON</span></span> <small style="font-family:var(--sans);font-size:14px;opacity:.8;margin-left:2px">× Cabinet GAC</small></a><span class="tr-r"><a class="toplink" href="#offre" data-go="offre">Services</a><a class="toplink" href="#apropos" data-go="apropos">About</a><span class="tsep" aria-hidden="true"></span><a class="lang" href="https://impact-on.github.io/risque-narratif/" hreflang="fr" lang="fr">FR</a><a href="https://impact-on.github.io/en/"><span class="tret">← Research notebook</span></a></span></div></div>
 <nav class="tabs" role="tablist" aria-label="Sections"><div class="w">
  <button role="tab" data-t="indice" aria-selected="true">Index and forecasts</button>
  <button role="tab" data-t="veille">Live monitoring</button>
@@ -171,8 +173,6 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--g6)}
  <button role="tab" data-t="region">Regional comparison</button>
  <button role="tab" data-t="medias">Key figures</button>
  <button role="tab" data-t="publications" data-dd aria-haspopup="menu" aria-expanded="false" id="b-pubs">Publications ▾</button>
- <button role="tab" data-t="offre">Services</button>
- <button role="tab" data-t="apropos">About</button>
 </div></nav>
 <header class="hero">
  <div class="w hg">
@@ -274,8 +274,8 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    </div>
   </div>
   <div class="card vig" style="margin-top:20px">
-   <h3 style="margin-top:0">Vigilance indicator: is negative tone lasting?</h3>
-   <p class="m sm" style="margin:2px 0 10px">Number of months, out of the last six, in which press coverage of the Senegalese economy was more negative than normal (above 50 on the “Media tone” dimension). Thresholds calibrated on eight African countries, 2022-2026.</p>
+   <h3 style="margin-top:0">Vigilance indicator: is negative tone lasting? <span class="exp">Experimental</span></h3>
+   <p class="m sm" style="margin:2px 0 10px">Number of months, out of the last six, in which press coverage of the Senegalese economy was more negative than normal (above 50 on the “Media tone” dimension). Thresholds calibrated on eight African countries, 2022-2026. This indicator comes from ongoing research, relies on only one of the CNRI's five dimensions and does not change the index.</p>
    <div class="vig2">
     <div>
      <div class="vig-v"><b id="vig-n">–</b><span>months out of 6</span><em id="vig-lvl" class="vig-lvl">–</em></div>
@@ -787,6 +787,11 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <p>Threat<sub>s,t</sub> = CNRI<sub>t</sub> × (0.5 + 0.5 × visibility<sub>s</sub>/5). Vulnerability<sub>s</sub> = 100 × Σ weight<sub>c</sub> × exposure<sub>s,c</sub>/5, over six channels: external financing and FDI (25%), public procurement and arrears (20%), balance sheet exposed to sovereign risk (20%), demand sensitive to the country's image (15%), long horizon (10%), fragility (10%). Exposures (0 to 5) are set by expert judgement, to be calibrated with the 2022 SAM/IOT, the BDEF company database and BCEAO data. Impact<sub>s,t</sub> = −0.35 × vulnerability<sub>s</sub>/100 × (threat<sub>s,t</sub> − threat<sub>s,calm</sub>)/10, in annual growth points, where the calm narrative is the average of the four calmest quarters since 2022.</p>
     <h3>Limitations</h3>
     <p>GDELT mainly covers the online press; Senegal's print and broadcast media are under-represented. Market reaction measures attention to Eurobonds, not their yields: a Bloomberg or Refinitiv subscription would allow yields themselves to be used. Sector scores and the growth elasticity remain assumptions to be validated against ANSD quarterly accounts.</p>
+    <h3>Version history</h3>
+    <ul class="vers">
+     <li><b>December 2026</b>: added the “Public finance” tab (UMOA-Titres auctions, risk premium over Côte d'Ivoire, Moody's and S&amp;P ratings), the “Regional comparison” tab (eight African countries), the CNRI by dimension over time and an experimental vigilance indicator. English version of the site. <b>The CNRI formula and weights are unchanged.</b></li>
+     <li><b>December 2026</b>: launch of the barometer, daily scan of the global press (GDELT), 2027 forecasts, sectors and growth impact, quarterly notes.</li>
+    </ul>
     <div class="row"><button class="btn" id="b-copy">Copy the data (CSV)</button><button class="btn" id="b-dl">Download the data (CSV)</button></div>
    </div>
    <div class="card">
@@ -2324,8 +2329,9 @@ function openNote(id){const n=$(id);if(!n)return;showRub('rub-notes');n.open=tru
 document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>{try{window.print()}catch(e){}}));
 document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',e=>{const u=location.href.split('#')[0]+'#'+b.dataset.link;copy(u,e.currentTarget)}));
 document.querySelectorAll('.note').forEach(n=>n.addEventListener('toggle',()=>{if(n.open){try{history.replaceState(null,'','#'+n.id)}catch(e){}}}));
-function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice'){drawLine();drawDims();drawVig()}if(t==='veille')drawWeeks()}if(t==='finances')drawFin();if(t==='region')drawRg()}
-function go(t){tab(t);try{history.replaceState(null,'','#'+t)}catch(e){}}
+function tab(t){{const h=document.querySelector('.hero');if(h)h.hidden=t!=='indice'}document.querySelectorAll('[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===t));document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);if(DATA){if(t==='indice'){drawLine();drawDims();drawVig()}if(t==='veille')drawWeeks()}if(t==='finances')drawFin();if(t==='region')drawRg()}
+function go(t){tab(t);document.querySelectorAll('[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===t));try{history.replaceState(null,'','#'+t)}catch(e){}}
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closeDD();go(a.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}));
 document.querySelectorAll('nav.tabs button:not([data-dd])').forEach(b=>b.addEventListener('click',()=>{closeDD();go(b.dataset.t)}));
 const RUBS=['rub-notes','rub-approfondies','rub-articles','rub-autres'];
 function closeDD(){$('ddm').hidden=true;$('b-pubs').setAttribute('aria-expanded','false')}
