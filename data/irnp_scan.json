@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T14:13Z",
+ "generated": "2026-12-22T12:37Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,14 +382,14 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 889,
+   "articles": 891,
    "tone": -0.33,
-   "C": 75.8,
+   "C": 75.9,
    "I": 41.5,
    "E": 36.3,
-   "M": 60.2,
-   "O": 23.2,
-   "T": 64.8,
+   "M": 60.0,
+   "O": 23.1,
+   "T": 65.1,
    "IRNP": 58.2
   }
  ],
@@ -685,18 +685,18 @@
   "frames": [
    {
     "name": "Dette et restructuration",
-    "last30": 2,
+    "last30": 3,
     "prev30": 5,
     "tone": null,
-    "share": 4.1,
-    "share_prev": 10.9
+    "share": 6.2,
+    "share_prev": 11.9
    },
    {
     "name": "FMI et bailleurs",
     "last30": 2,
     "prev30": 0,
     "tone": null,
-    "share": 4.1,
+    "share": 4.2,
     "share_prev": 0.0
    },
    {
@@ -705,56 +705,63 @@
     "prev30": 1,
     "tone": null,
     "share": 0.0,
-    "share_prev": 2.2
+    "share_prev": 2.4
    },
    {
     "name": "Politique et institutions",
-    "last30": 34,
-    "prev30": 27,
+    "last30": 32,
+    "prev30": 22,
     "tone": null,
-    "share": 69.4,
-    "share_prev": 58.7
+    "share": 66.7,
+    "share_prev": 52.4
    },
    {
     "name": "Budget et fiscalité",
     "last30": 4,
     "prev30": 6,
     "tone": null,
-    "share": 8.2,
-    "share_prev": 13.0
+    "share": 8.3,
+    "share_prev": 14.3
    },
    {
     "name": "Hydrocarbures et énergie",
     "last30": 1,
-    "prev30": 1,
+    "prev30": 2,
     "tone": null,
-    "share": 2.0,
-    "share_prev": 2.2
+    "share": 2.1,
+    "share_prev": 4.8
    },
    {
     "name": "Investissement et croissance",
     "last30": 3,
     "prev30": 3,
     "tone": null,
-    "share": 6.1,
-    "share_prev": 6.5
+    "share": 6.2,
+    "share_prev": 7.1
    },
    {
     "name": "Social et emploi",
     "last30": 3,
     "prev30": 3,
     "tone": null,
-    "share": 6.1,
-    "share_prev": 6.5
+    "share": 6.2,
+    "share_prev": 7.1
    }
   ],
-  "tone_last30": 0.23,
-  "tone_prev30": -0.11,
-  "volume_last30": 239,
-  "titles_last30": 72,
-  "titles_prev30": 68
+  "tone_last30": 0.03,
+  "tone_prev30": -0.18,
+  "volume_last30": 229,
+  "titles_last30": 69,
+  "titles_prev30": 64
  },
  "articles": [
+  {
+   "title": "Sénégal / Dette interne : Promesse présidentielle autour du calendrier de règlement de la dette de lEtat au titre de lannée 2026 – Le Magazine du Manager",
+   "url": "https://lemagazinedumanager.com/29060-senegal-dette-interne-promesse-presidentielle-autour-du-calendrier-de-reglement-de-la-dette-de-letat-au-titre-de-lannee-2026.html",
+   "domain": "lemagazinedumanager.com",
+   "date": "20261221T231500Z",
+   "lang": "French"
+  },
   {
    "title": "Sénégal : Nouveau Code général des impôts - Elargir subtilement lassiette",
    "url": "https://fr.allafrica.com/stories/202612140641.html",
@@ -1229,34 +1236,6 @@
    "url": "https://sixactualites.fr/actualites/cop31-le-senegal-appelle-lafrique-a-prendre-en-main-son-avenir-ecologique/134339/",
    "domain": "sixactualites.fr",
    "date": "20261123T023000Z",
-   "lang": "French"
-  },
-  {
-   "title": "JOJ Dakar 2026 : Comment lAPR revendique la paternité du succès de l  événement",
-   "url": "https://www.seneweb.com/fr/news/Politique/joj-dakar-2026-comment-lapr-revendique-la-paternite-du-succes-de-levenement_n_999004320.html",
-   "domain": "seneweb.com",
-   "date": "20261122T103000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Surfers in Senegal seeking to reclaim the waves | Northwest Arkansas Democrat - Gazette",
-   "url": "https://www.nwaonline.com/news/2026/nov/22/surfers-in-senegal-seeking-to-reclaim-the-waves/",
-   "domain": "nwaonline.com",
-   "date": "20261122T103000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Décret sur la LFR 2026 : les maires de Kiiraay font bloc autour de Diomaye Faye et chargent PASTEF",
-   "url": "http://www.seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-les-maires-de-kiiraay-font-bloc-autour-de-diomaye-faye-et-chargent-pastef_n_999004319.html",
-   "domain": "seneweb.com",
-   "date": "20261122T103000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Décret sur la LFR 2026 : les maires de Kiiraay font bloc autour de Diomaye Faye et chargent PASTEF",
-   "url": "https://www.seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-les-maires-de-kiiraay-font-bloc-autour-de-diomaye-faye-et-chargent-pastef_n_999004319.html",
-   "domain": "seneweb.com",
-   "date": "20261122T103000Z",
    "lang": "French"
   }
  ],
