@@ -1,1 +1,1 @@
-{"fetched": "2026-12-22T12:37:02Z", "query": "(senegal OR sénégal OR senegalese) (domain:reuters.com OR domain:bloomberg.com OR domain:ft.com OR domain:economist.com OR domain:wsj.com)", "mode": "artlist", "params": {"timespan": "30d", "maxrecords": "30", "sort": "datedesc"}, "data": {}}
+{"fetched": "2026-12-23T12:47:07Z", "query": "(senegal OR sénégal OR senegalese) (domain:reuters.com OR domain:bloomberg.com OR domain:ft.com OR domain:economist.com OR domain:wsj.com)", "mode": "artlist", "params": {"timespan": "30d", "maxrecords": "30", "sort": "datedesc"}, "data": {}}

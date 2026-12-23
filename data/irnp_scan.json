@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T12:37Z",
+ "generated": "2026-12-23T12:47Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,29 +382,18 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 891,
-   "tone": -0.33,
-   "C": 75.9,
-   "I": 41.5,
+   "articles": 894,
+   "tone": -0.34,
+   "C": 76.5,
+   "I": 41.3,
    "E": 36.3,
-   "M": 60.0,
-   "O": 23.1,
+   "M": 59.7,
+   "O": 22.9,
    "T": 65.1,
-   "IRNP": 58.2
+   "IRNP": 58.3
   }
  ],
  "weeks": [
-  {
-   "week": "2026-06-01",
-   "articles": 400,
-   "C": 81.4,
-   "I": 36.9,
-   "E": 50.8,
-   "M": 47.2,
-   "O": 42.1,
-   "T": 35.4,
-   "IRNP": 50.7
-  },
   {
    "week": "2026-06-08",
    "articles": 482,
@@ -679,6 +668,17 @@
    "O": 51.3,
    "T": 29.7,
    "IRNP": 30.4
+  },
+  {
+   "week": "2026-12-14",
+   "articles": 11,
+   "C": 0.0,
+   "I": 4.6,
+   "E": 36.3,
+   "M": 0.0,
+   "O": 100.0,
+   "T": 0.0,
+   "IRNP": 6.4
   }
  ],
  "narrative": {
@@ -688,15 +688,15 @@
     "last30": 3,
     "prev30": 5,
     "tone": null,
-    "share": 6.2,
-    "share_prev": 11.9
+    "share": 5.8,
+    "share_prev": 13.2
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 2,
+    "last30": 4,
     "prev30": 0,
     "tone": null,
-    "share": 4.2,
+    "share": 7.7,
     "share_prev": 0.0
    },
    {
@@ -705,56 +705,70 @@
     "prev30": 1,
     "tone": null,
     "share": 0.0,
-    "share_prev": 2.4
+    "share_prev": 2.6
    },
    {
     "name": "Politique et institutions",
-    "last30": 32,
+    "last30": 34,
     "prev30": 22,
     "tone": null,
-    "share": 66.7,
-    "share_prev": 52.4
+    "share": 65.4,
+    "share_prev": 57.9
    },
    {
     "name": "Budget et fiscalité",
     "last30": 4,
     "prev30": 6,
     "tone": null,
-    "share": 8.3,
-    "share_prev": 14.3
+    "share": 7.7,
+    "share_prev": 15.8
    },
    {
     "name": "Hydrocarbures et énergie",
     "last30": 1,
     "prev30": 2,
     "tone": null,
-    "share": 2.1,
-    "share_prev": 4.8
+    "share": 1.9,
+    "share_prev": 5.3
    },
    {
     "name": "Investissement et croissance",
     "last30": 3,
-    "prev30": 3,
+    "prev30": 1,
     "tone": null,
-    "share": 6.2,
-    "share_prev": 7.1
+    "share": 5.8,
+    "share_prev": 2.6
    },
    {
     "name": "Social et emploi",
     "last30": 3,
-    "prev30": 3,
+    "prev30": 1,
     "tone": null,
-    "share": 6.2,
-    "share_prev": 7.1
+    "share": 5.8,
+    "share_prev": 2.6
    }
   ],
-  "tone_last30": 0.03,
+  "tone_last30": 0.02,
   "tone_prev30": -0.18,
-  "volume_last30": 229,
-  "titles_last30": 69,
-  "titles_prev30": 64
+  "volume_last30": 232,
+  "titles_last30": 70,
+  "titles_prev30": 53
  },
  "articles": [
+  {
+   "title": "Accord avec le FMI : Ousmane Sonko prendra la parole ce mardi à 17 heures",
+   "url": "https://xalimasn.com/2026/12/22/accord-avec-le-fmi-ousmane-sonko-prendra-la-parole-ce-mardi-a-17-heures/",
+   "domain": "xalimasn.com",
+   "date": "20261222T181500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Accord avec le FMI : Diomaye revendique la souveraineté du programme et promet de protéger les acquis sociaux",
+   "url": "https://xalimasn.com/2026/12/22/accord-avec-le-fmi-diomaye-revendique-la-souverainete-du-programme-et-promet-de-proteger-les-acquis-sociaux/",
+   "domain": "xalimasn.com",
+   "date": "20261222T181500Z",
+   "lang": "French"
+  },
   {
    "title": "Sénégal / Dette interne : Promesse présidentielle autour du calendrier de règlement de la dette de lEtat au titre de lannée 2026 – Le Magazine du Manager",
    "url": "https://lemagazinedumanager.com/29060-senegal-dette-interne-promesse-presidentielle-autour-du-calendrier-de-reglement-de-la-dette-de-letat-au-titre-de-lannee-2026.html",
@@ -1230,13 +1244,6 @@
    "domain": "tag911.ae",
    "date": "20261124T061500Z",
    "lang": "English"
-  },
-  {
-   "title": "COP31 : le Sénégal appelle lAfrique à prendre en main son avenir écologique",
-   "url": "https://sixactualites.fr/actualites/cop31-le-senegal-appelle-lafrique-a-prendre-en-main-son-avenir-ecologique/134339/",
-   "domain": "sixactualites.fr",
-   "date": "20261123T023000Z",
-   "lang": "French"
   }
  ],
  "articles_investors": []
