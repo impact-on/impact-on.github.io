@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T12:47Z",
+ "generated": "2026-12-24T13:57Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,14 +382,14 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 894,
-   "tone": -0.34,
-   "C": 76.5,
-   "I": 41.3,
+   "articles": 896,
+   "tone": -0.33,
+   "C": 76.6,
+   "I": 41.2,
    "E": 36.3,
-   "M": 59.7,
-   "O": 22.9,
-   "T": 65.1,
+   "M": 60.0,
+   "O": 22.8,
+   "T": 65.0,
    "IRNP": 58.3
   }
  ],
@@ -688,7 +688,7 @@
     "last30": 3,
     "prev30": 5,
     "tone": null,
-    "share": 5.8,
+    "share": 5.7,
     "share_prev": 13.2
    },
    {
@@ -696,7 +696,7 @@
     "last30": 4,
     "prev30": 0,
     "tone": null,
-    "share": 7.7,
+    "share": 7.5,
     "share_prev": 0.0
    },
    {
@@ -712,7 +712,7 @@
     "last30": 34,
     "prev30": 22,
     "tone": null,
-    "share": 65.4,
+    "share": 64.2,
     "share_prev": 57.9
    },
    {
@@ -720,15 +720,15 @@
     "last30": 4,
     "prev30": 6,
     "tone": null,
-    "share": 7.7,
+    "share": 7.5,
     "share_prev": 15.8
    },
    {
     "name": "Hydrocarbures et énergie",
-    "last30": 1,
+    "last30": 2,
     "prev30": 2,
     "tone": null,
-    "share": 1.9,
+    "share": 3.8,
     "share_prev": 5.3
    },
    {
@@ -736,7 +736,7 @@
     "last30": 3,
     "prev30": 1,
     "tone": null,
-    "share": 5.8,
+    "share": 5.7,
     "share_prev": 2.6
    },
    {
@@ -744,17 +744,24 @@
     "last30": 3,
     "prev30": 1,
     "tone": null,
-    "share": 5.8,
+    "share": 5.7,
     "share_prev": 2.6
    }
   ],
-  "tone_last30": 0.02,
-  "tone_prev30": -0.18,
-  "volume_last30": 232,
+  "tone_last30": 0.13,
+  "tone_prev30": -0.21,
+  "volume_last30": 222,
   "titles_last30": 70,
   "titles_prev30": 53
  },
  "articles": [
+  {
+   "title": "Soutien à l  énergie et à lagriculture La Bad accorde un prêt de 196 , 7 milliards de FCFA au Sénégal",
+   "url": "https://www.lejecos.com/Soutien-a-l-energie-et-a-l-agriculture-La-Bad-accorde-un-pret-de-1967-milliards-de-FCFA-au-Senegal_a32093.html",
+   "domain": "lejecos.com",
+   "date": "20261224T011500Z",
+   "lang": "French"
+  },
   {
    "title": "Accord avec le FMI : Ousmane Sonko prendra la parole ce mardi à 17 heures",
    "url": "https://xalimasn.com/2026/12/22/accord-avec-le-fmi-ousmane-sonko-prendra-la-parole-ce-mardi-a-17-heures/",
@@ -1237,13 +1244,6 @@
    "domain": "xalimasn.com",
    "date": "20261126T030000Z",
    "lang": "French"
-  },
-  {
-   "title": "UN water conferences to be held every 3 years under UAE - Senegal resolution",
-   "url": "https://www.tag911.ae/news/local-news/un-water-conferences-to-be-held-every-3-years-under-landmark-uae-senegal-resolution/",
-   "domain": "tag911.ae",
-   "date": "20261124T061500Z",
-   "lang": "English"
   }
  ],
  "articles_investors": []
