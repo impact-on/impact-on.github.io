@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T13:57Z",
+ "generated": "2026-12-25T12:05Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,15 +382,15 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 896,
-   "tone": -0.33,
-   "C": 76.6,
-   "I": 41.2,
+   "articles": 901,
+   "tone": -0.34,
+   "C": 76.7,
+   "I": 42.0,
    "E": 36.3,
-   "M": 60.0,
-   "O": 22.8,
-   "T": 65.0,
-   "IRNP": 58.3
+   "M": 59.5,
+   "O": 22.6,
+   "T": 65.1,
+   "IRNP": 58.5
   }
  ],
  "weeks": [
@@ -686,75 +686,103 @@
    {
     "name": "Dette et restructuration",
     "last30": 3,
-    "prev30": 5,
+    "prev30": 1,
     "tone": null,
-    "share": 5.7,
-    "share_prev": 13.2
+    "share": 5.3,
+    "share_prev": 5.9
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 4,
+    "last30": 5,
     "prev30": 0,
     "tone": null,
-    "share": 7.5,
+    "share": 8.8,
     "share_prev": 0.0
    },
    {
     "name": "Notation et marchés",
     "last30": 0,
-    "prev30": 1,
+    "prev30": 0,
     "tone": null,
     "share": 0.0,
-    "share_prev": 2.6
+    "share_prev": 0.0
    },
    {
     "name": "Politique et institutions",
-    "last30": 34,
-    "prev30": 22,
+    "last30": 37,
+    "prev30": 9,
     "tone": null,
-    "share": 64.2,
-    "share_prev": 57.9
+    "share": 64.9,
+    "share_prev": 52.9
    },
    {
     "name": "Budget et fiscalité",
     "last30": 4,
-    "prev30": 6,
+    "prev30": 5,
     "tone": null,
-    "share": 7.5,
-    "share_prev": 15.8
+    "share": 7.0,
+    "share_prev": 29.4
    },
    {
     "name": "Hydrocarbures et énergie",
     "last30": 2,
-    "prev30": 2,
+    "prev30": 1,
     "tone": null,
-    "share": 3.8,
-    "share_prev": 5.3
+    "share": 3.5,
+    "share_prev": 5.9
    },
    {
     "name": "Investissement et croissance",
     "last30": 3,
-    "prev30": 1,
+    "prev30": 0,
     "tone": null,
-    "share": 5.7,
-    "share_prev": 2.6
+    "share": 5.3,
+    "share_prev": 0.0
    },
    {
     "name": "Social et emploi",
     "last30": 3,
     "prev30": 1,
     "tone": null,
-    "share": 5.7,
-    "share_prev": 2.6
+    "share": 5.3,
+    "share_prev": 5.9
    }
   ],
-  "tone_last30": 0.13,
-  "tone_prev30": -0.21,
-  "volume_last30": 222,
-  "titles_last30": 70,
-  "titles_prev30": 53
+  "tone_last30": 0.06,
+  "tone_prev30": -0.24,
+  "volume_last30": 221,
+  "titles_last30": 74,
+  "titles_prev30": 26
  },
  "articles": [
+  {
+   "title": "Sénégal : Ousmane Sonko réagit à louverture de lenquête anti - corruption à son encontre",
+   "url": "https://fr.allafrica.com/stories/202612250014.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261225T101500Z",
+   "lang": "French"
+  },
+  {
+   "title": "SENEGAL - FMI : Recalibrage Economique et Clarification Politique",
+   "url": "https://xalimasn.com/2026/12/24/senegal-fmi-recalibrage-economique-et-clarification-politique/",
+   "domain": "xalimasn.com",
+   "date": "20261224T164500Z",
+   "lang": "French"
+  },
+  {
+   "title": "OFNAC : Sonko livre ses informations , renvoie la balle à linstitution et prépare son « Tera meeting » du 2 janvier",
+   "url": "https://xalimasn.com/2026/12/24/ofnac-sonko-livre-ses-informations-renvoie-la-balle-a-linstitution-et-prepare-son-tera-meeting-du-2-janvier/",
+   "domain": "xalimasn.com",
+   "date": "20261224T164500Z",
+   "lang": "French"
+  },
+  {
+   "title": "De la corruption à la diffamation : le risque dune nouvelle bataille judiciaire autour dOusmane Sonko",
+   "url": "https://xalimasn.com/2026/12/24/de-la-corruption-a-la-diffamation-le-risque-dune-nouvelle-bataille-judiciaire-autour-dousmane-sonko/",
+   "domain": "xalimasn.com",
+   "date": "20261224T164500Z",
+   "lang": "French"
+  },
   {
    "title": "Soutien à l  énergie et à lagriculture La Bad accorde un prêt de 196 , 7 milliards de FCFA au Sénégal",
    "url": "https://www.lejecos.com/Soutien-a-l-energie-et-a-l-agriculture-La-Bad-accorde-un-pret-de-1967-milliards-de-FCFA-au-Senegal_a32093.html",
