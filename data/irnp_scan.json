@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T11:46Z",
+ "generated": "2026-12-27T11:33Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,15 +382,15 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 901,
-   "tone": -0.34,
-   "C": 76.7,
-   "I": 42.0,
+   "articles": 927,
+   "tone": -0.31,
+   "C": 75.5,
+   "I": 41.3,
    "E": 36.3,
-   "M": 59.5,
+   "M": 58.5,
    "O": 22.6,
-   "T": 65.1,
-   "IRNP": 58.5
+   "T": 64.3,
+   "IRNP": 57.7
   }
  ],
  "weeks": [
@@ -688,15 +688,15 @@
     "last30": 3,
     "prev30": 1,
     "tone": null,
-    "share": 5.8,
-    "share_prev": 3.8
+    "share": 6.0,
+    "share_prev": 3.1
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 5,
+    "last30": 7,
     "prev30": 0,
     "tone": null,
-    "share": 9.6,
+    "share": 14.0,
     "share_prev": 0.0
    },
    {
@@ -709,52 +709,101 @@
    },
    {
     "name": "Politique et institutions",
-    "last30": 32,
-    "prev30": 16,
+    "last30": 30,
+    "prev30": 22,
     "tone": null,
-    "share": 61.5,
-    "share_prev": 61.5
+    "share": 60.0,
+    "share_prev": 68.8
    },
    {
     "name": "Budget et fiscalité",
     "last30": 4,
     "prev30": 5,
     "tone": null,
-    "share": 7.7,
-    "share_prev": 19.2
+    "share": 8.0,
+    "share_prev": 15.6
    },
    {
     "name": "Hydrocarbures et énergie",
-    "last30": 2,
+    "last30": 3,
     "prev30": 1,
     "tone": null,
-    "share": 3.8,
-    "share_prev": 3.8
+    "share": 6.0,
+    "share_prev": 3.1
    },
    {
     "name": "Investissement et croissance",
-    "last30": 3,
+    "last30": 2,
     "prev30": 1,
     "tone": null,
-    "share": 5.8,
-    "share_prev": 3.8
+    "share": 4.0,
+    "share_prev": 3.1
    },
    {
     "name": "Social et emploi",
-    "last30": 3,
+    "last30": 1,
     "prev30": 2,
     "tone": null,
-    "share": 5.8,
-    "share_prev": 7.7
+    "share": 2.0,
+    "share_prev": 6.2
    }
   ],
-  "tone_last30": 0.03,
+  "tone_last30": 0.08,
   "tone_prev30": -0.21,
-  "volume_last30": 208,
-  "titles_last30": 69,
-  "titles_prev30": 34
+  "volume_last30": 222,
+  "titles_last30": 63,
+  "titles_prev30": 46
  },
  "articles": [
+  {
+   "title": "Senegal vatandaşı Cissé , Gazzede zulme karşı Müslümanlara birlik çağrısı yaptı",
+   "url": "https://www.haberler.com/yerel/senegal-vatandasi-cisse-gazze-de-zulme-karsi-20565346-haberi/",
+   "domain": "haberler.com",
+   "date": "20261227T064500Z",
+   "lang": "Turkish"
+  },
+  {
+   "title": "Parcelles : Fifi Diakhaté charge Sonko , dénonce une « corruption parlementaire » et réclame la majorité pour Diomaye",
+   "url": "http://www.seneweb.com/fr/news/Politique/parcelles-fifi-diakhate-charge-sonko-denonce-une-corruption-parlementaire-et-reclame-la-majorite-pour-diomaye_n_999007505.html",
+   "domain": "seneweb.com",
+   "date": "20261227T024500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Parcelles : Fifi Diakhaté charge Sonko , dénonce une « corruption parlementaire » et réclame la majorité pour Diomaye",
+   "url": "https://www.seneweb.com/fr/news/Politique/parcelles-fifi-diakhate-charge-sonko-denonce-une-corruption-parlementaire-et-reclame-la-majorite-pour-diomaye_n_999007505.html",
+   "domain": "seneweb.com",
+   "date": "20261227T020000Z",
+   "lang": "French"
+  },
+  {
+   "title": " [ LET DIT TÔT DO . N . G ] L  ÉCO DES SAVANES , FMI  IN ZE POCKET ! : LES SÉNÉGALAIS PEUVENT - ILS ENFIN VOIR  LA VIE EN ROSE  SUR TROIS ANS ? ( Par Ousseynou Nar Gueye , Président , NRJ ) ",
+   "url": "https://www.seneweb.com/fr/news/Contribution/let-dit-tot-dong-leco-des-savanes-fmi-in-ze-pocket-les-senegalais-peuvent-ils-enfin-voir-la-vie-en-rose-sur-trois-ans-par-ousseynou-nar-gueye-president-nrj_n_999007502.html",
+   "domain": "seneweb.com",
+   "date": "20261227T020000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Parcelles : Fifi Diakhaté charge Sonko , dénonce une « corruption parlementaire » et réclame la majorité pour Diomaye",
+   "url": "http://seneweb.com/fr/news/Politique/parcelles-fifi-diakhate-charge-sonko-denonce-une-corruption-parlementaire-et-reclame-la-majorite-pour-diomaye_n_999007505.html",
+   "domain": "seneweb.com",
+   "date": "20261227T020000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Le Sénégal termine 2026 avec 44 milliards F CFA dans le marché financier",
+   "url": "https://www.senenews.com/actualites/le-senegal-termine-2026-avec-44-milliards-f-cfa-dans-le-marche-financier_610696.html",
+   "domain": "senenews.com",
+   "date": "20261227T014500Z",
+   "lang": "French"
+  },
+  {
+   "title": " « Corruption parlementaire » : Fifi Diakhaté attaque la majorité de Sonko et vante laccord avec le FMI",
+   "url": "https://www.senenews.com/actualites/corruption-parlementaire-fifi-diakhate-attaque-la-majorite-de-sonko-et-vante-laccord-avec-le-fmi_610700.html",
+   "domain": "senenews.com",
+   "date": "20261227T014500Z",
+   "lang": "French"
+  },
   {
    "title": "Sénégal : Ousmane Sonko réagit à louverture de lenquête anti - corruption à son encontre",
    "url": "https://fr.allafrica.com/stories/202612250014.html",
@@ -1146,97 +1195,6 @@
    "domain": "heraldo.es",
    "date": "20261127T224500Z",
    "lang": "Spanish"
-  },
-  {
-   "title": "Senegal Speaker Urges Parliament Dissolution",
-   "url": "https://www.riotimesonline.com/sonko-says-senegal-elections-2027-dissolve-assembly/",
-   "domain": "riotimesonline.com",
-   "date": "20261127T063000Z",
-   "lang": "English"
-  },
-  {
-   "title": "  No future here : Why Senegal young people risk their lives to reach Europe",
-   "url": "https://mymotherlode.com/news/world/11342967/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe.html",
-   "domain": "mymotherlode.com",
-   "date": "20261127T053000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Kédougou : Diomaye Faye inaugure la troisième mine industrielle dor du Sénégal",
-   "url": "https://xalimasn.com/2026/11/27/kedougou-diomaye-faye-inaugure-la-troisieme-mine-industrielle-dor-du-senegal/",
-   "domain": "xalimasn.com",
-   "date": "20261127T021500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Crise institutionnelle : Ousmane Sonko évoque la démission de Diomaye Faye ou la dissolution de lAssemblée nationale",
-   "url": "https://xalimasn.com/2026/11/27/crise-institutionnelle-ousmane-sonko-evoque-la-demission-de-diomaye-faye-ou-la-dissolution-de-lassemblee-nationale/",
-   "domain": "xalimasn.com",
-   "date": "20261127T021500Z",
-   "lang": "French"
-  },
-  {
-   "title": "  No future , little hope : Why Senegal youth are risking their lives to reach Europe",
-   "url": "https://www.hindustantimes.com/world-news/no-future-little-hope-why-senegal-s-youth-are-risking-their-lives-to-reach-europe-101795743538045.html",
-   "domain": "hindustantimes.com",
-   "date": "20261127T021500Z",
-   "lang": "English"
-  },
-  {
-   "title": "  No future here : Why Senegal young people risk their lives to reach Europe | World News",
-   "url": "https://www.2news.com/news/world/no-future-here-why-senegal-s-young-people-risk-their-lives-to-reach-europe/article_8fb24b61-a78f-57e1-a9fa-ddbb989743b6.html",
-   "domain": "2news.com",
-   "date": "20261127T021500Z",
-   "lang": "English"
-  },
-  {
-   "title": "  No future here : Why Senegal young people risk their lives to reach Europe – Winnipeg Free Press",
-   "url": "https://www.winnipegfreepress.com/world/2026/11/26/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe",
-   "domain": "winnipegfreepress.com",
-   "date": "20261127T014500Z",
-   "lang": "English"
-  },
-  {
-   "title": "  No future here : Why Senegal young people risk their lives to reach Europe | Health",
-   "url": "http://www.goskagit.com/community/health/no-future-here-why-senegal-s-young-people-risk-their-lives-to-reach-europe/article_2dd84a34-0d89-5f8a-b6fa-ef41c35aeaab.html",
-   "domain": "goskagit.com",
-   "date": "20261127T014500Z",
-   "lang": "English"
-  },
-  {
-   "title": "Fer de la Falémé : Diomaye Faye pose la première pierre dun projet de 530 milliards FCFA",
-   "url": "https://www.leral.net/Fer-de-la-Faleme-Diomaye-Faye-pose-la-premiere-pierre-d-un-projet-de-530-milliards-FCFA_a412284.html",
-   "domain": "leral.net",
-   "date": "20261127T003000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Finance islamique : Le ministre Cheikh Diba annonce une nouvelle émission de soukouk du Sénégal",
-   "url": "https://www.dakaractu.com/Finance-islamique-Le-ministre-Cheikh-Diba-annonce-une-nouvelle-emission-de-soukouk-du-Senegal_a278615.html",
-   "domain": "dakaractu.com",
-   "date": "20261127T001500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Duel au sommet : Comment Bassirou Diomaye Faye a repris la main devant le Pastef",
-   "url": "https://www.senenews.com/premium/duel-au-sommet-comment-bassirou-diomaye-faye-a-repris-la-main-devant-le-pastef_607742.html",
-   "domain": "senenews.com",
-   "date": "20261126T234500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Mine dor de Boto : Bassirou Diomaye Faye inaugure un investissement de 270 milliards de FCFA à Kédougou",
-   "url": "https://www.seneweb.com/fr/news/Energie/mine-dor-de-boto-bassirou-diomaye-faye-inaugure-un-investissement-de-270-milliards-de-fcfa-a-kedougou_n_999004773.html",
-   "domain": "seneweb.com",
-   "date": "20261126T221500Z",
-   "lang": "French"
-  },
-  {
-   "title": "La nouvelle ambassadrice de lUE au Sénégal sur la migration irrégulière :  Les retours sont indispensables  ",
-   "url": "http://www.seneweb.com/fr/news/Diplomatie/la-nouvelle-ambassadrice-de-lue-au-senegal-sur-la-migration-irreguliere-les-retours-sont-indispensables_n_999004754.html",
-   "domain": "seneweb.com",
-   "date": "20261126T221500Z",
-   "lang": "French"
   }
  ],
  "articles_investors": []
