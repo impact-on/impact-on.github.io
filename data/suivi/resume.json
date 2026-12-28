@@ -1,0 +1,146 @@
+{
+ "dernier_scan": "2026-12-27",
+ "total": 166,
+ "depuis": "2026-10-21",
+ "nouveaux": 7,
+ "medias": 54,
+ "couverture_gdelt_pct": 10,
+ "semaines": [
+  {
+   "semaine": "2026-10-19",
+   "articles": 59,
+   "themes": {
+    "Politique et institutions": 25,
+    "Dette et restructuration": 5,
+    "FMI et bailleurs": 1,
+    "Social et emploi": 4,
+    "Budget et fiscalité": 2,
+    "Investissement et croissance": 3,
+    "Hydrocarbures et énergie": 1,
+    "Notation et marchés": 1
+   }
+  },
+  {
+   "semaine": "2026-10-26",
+   "articles": 1,
+   "themes": {
+    "Social et emploi": 1
+   }
+  },
+  {
+   "semaine": "2026-11-02",
+   "articles": 10,
+   "themes": {
+    "Budget et fiscalité": 3,
+    "Politique et institutions": 3,
+    "Dette et restructuration": 1
+   }
+  },
+  {
+   "semaine": "2026-11-09",
+   "articles": 4,
+   "themes": {
+    "Politique et institutions": 2,
+    "Budget et fiscalité": 1
+   }
+  },
+  {
+   "semaine": "2026-11-16",
+   "articles": 9,
+   "themes": {
+    "Politique et institutions": 4,
+    "Budget et fiscalité": 1,
+    "Hydrocarbures et énergie": 1
+   }
+  },
+  {
+   "semaine": "2026-11-23",
+   "articles": 41,
+   "themes": {
+    "Social et emploi": 2,
+    "Politique et institutions": 22,
+    "Investissement et croissance": 1
+   }
+  },
+  {
+   "semaine": "2026-11-30",
+   "articles": 20,
+   "themes": {
+    "Politique et institutions": 10,
+    "Budget et fiscalité": 2,
+    "FMI et bailleurs": 1,
+    "Social et emploi": 1,
+    "Dette et restructuration": 2,
+    "Investissement et croissance": 1
+   }
+  },
+  {
+   "semaine": "2026-12-07",
+   "articles": 6,
+   "themes": {
+    "Investissement et croissance": 1,
+    "FMI et bailleurs": 1,
+    "Budget et fiscalité": 1
+   }
+  },
+  {
+   "semaine": "2026-12-14",
+   "articles": 1,
+   "themes": {
+    "Budget et fiscalité": 1
+   }
+  },
+  {
+   "semaine": "2026-12-21",
+   "articles": 15,
+   "themes": {
+    "Dette et restructuration": 1,
+    "Hydrocarbures et énergie": 3,
+    "FMI et bailleurs": 5,
+    "Politique et institutions": 9
+   }
+  }
+ ],
+ "journal": [
+  {
+   "jour": "2026-12-18",
+   "trimestre": "2026T4",
+   "IRNP": 58.3
+  },
+  {
+   "jour": "2026-12-21",
+   "trimestre": "2026T4",
+   "IRNP": 58.2
+  },
+  {
+   "jour": "2026-12-22",
+   "trimestre": "2026T4",
+   "IRNP": 58.2
+  },
+  {
+   "jour": "2026-12-23",
+   "trimestre": "2026T4",
+   "IRNP": 58.3
+  },
+  {
+   "jour": "2026-12-24",
+   "trimestre": "2026T4",
+   "IRNP": 58.3
+  },
+  {
+   "jour": "2026-12-25",
+   "trimestre": "2026T4",
+   "IRNP": 58.5
+  },
+  {
+   "jour": "2026-12-26",
+   "trimestre": "2026T4",
+   "IRNP": 58.5
+  },
+  {
+   "jour": "2026-12-27",
+   "trimestre": "2026T4",
+   "IRNP": 57.7
+  }
+ ]
+}

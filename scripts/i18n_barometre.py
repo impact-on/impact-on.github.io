@@ -86,8 +86,8 @@ BODY = [
     ('<h3 style="margin:0">Articles récents</h3>', '<h3 style="margin:0">Recent articles</h3>'),
     ('Titres retenus par le scan, mis à jour chaque jour. Période couverte : 30 derniers jours. GDELT référence les articles avec quelques jours de décalage : les dernières 24 heures peuvent être vides.',
      'Headlines selected by the scan, updated daily. Period covered: last 30 days. GDELT indexes articles with a lag of a few days, so the last 24 hours may be empty.'),
-    ('aria-label="Période"><span class="lab">Période</span><button data-pd="1">24 heures</button><button data-pd="7">7 jours</button><button data-pd="30">30 jours</button><button data-pd="c">Choisir les dates</button>',
-     'aria-label="Period"><span class="lab">Period</span><button data-pd="1">24 hours</button><button data-pd="7">7 days</button><button data-pd="30">30 days</button><button data-pd="c">Choose dates</button>'),
+    ('aria-label="Période"><span class="lab">Période</span><button data-pd="1">24 heures</button><button data-pd="7">7 jours</button><button data-pd="30">30 jours</button><button data-pd="a" id="pd-a" hidden>Toute l\'archive</button><button data-pd="c">Choisir les dates</button>',
+     'aria-label="Period"><span class="lab">Period</span><button data-pd="1">24 hours</button><button data-pd="7">7 days</button><button data-pd="30">30 days</button><button data-pd="a" id="pd-a" hidden>Full archive</button><button data-pd="c">Choose dates</button>'),
     ('<label for="d-from">Du</label>', '<label for="d-from">From</label>'),
     ('<label for="d-to">au</label>', '<label for="d-to">to</label>'),
     ('<p class="lab" style="margin:10px 0 0">Thème</p>', '<p class="lab" style="margin:10px 0 0">Theme</p>'),
@@ -637,8 +637,8 @@ BODY += [
     ('</i>Tonalité négative (50 = normale du pays)</span>', '</i>Negative tone (50 = country normal)</span>'),
     ('</b>Abaissement</span>', '</b>Downgrade</span>'),
     ('</b>Relèvement</span>', '</b>Upgrade</span>'),
-    ("Sources : GDELT (couverture économique de chaque pays, tonalité moyenne mensuelle) ; S&amp;P, Moody's et Fitch (abaissements et relèvements de note). Données mises à jour périodiquement, dernier mois : <span id=\"rg-last\">–</span>.</p>",
-     "Sources: GDELT (economic coverage of each country, average monthly tone); S&amp;P, Moody's and Fitch (rating downgrades and upgrades). Data updated periodically; latest month: <span id=\"rg-last\">–</span>.</p>"),
+    ("Sources : GDELT (couverture économique de chaque pays, tonalité moyenne mensuelle) ; S&amp;P, Moody's et Fitch (abaissements et relèvements de note). Données complétées chaque mois, dernier mois : <span id=\"rg-last\">–</span>.</p>",
+     "Sources: GDELT (economic coverage of each country, average monthly tone); S&amp;P, Moody's and Fitch (rating downgrades and upgrades). Data extended every month; latest month: <span id=\"rg-last\">–</span>.</p>"),
 ]
 JS += [
     ("const PAYS={SEN:'Sénégal',CIV:\"Côte d'Ivoire\",GHA:'Ghana',KEN:'Kenya',NGA:'Nigeria',EGY:'Égypte',ZMB:'Zambie',AGO:'Angola'};", "const PAYS={SEN:'Senegal',CIV:\"Côte d'Ivoire\",GHA:'Ghana',KEN:'Kenya',NGA:'Nigeria',EGY:'Egypt',ZMB:'Zambia',AGO:'Angola'};"),
@@ -667,3 +667,30 @@ BODY += [
     ("<li><b>Décembre 2026</b> : lancement du baromètre, scan quotidien de la presse mondiale (GDELT), prévisions 2027, secteurs et impact sur la croissance, notes trimestrielles.</li>",
      "<li><b>December 2026</b>: launch of the barometer, daily scan of the global press (GDELT), 2027 forecasts, sectors and growth impact, quarterly notes.</li>"),
 ]
+
+# ---- Suivi jour après jour ----
+BODY += [
+    ('Suivi jour après jour</h3>', 'Day-by-day tracking</h3>'),
+    ('Articles retenus par semaine</h4>', 'Articles selected per week</h4>'),
+    ('Date de parution. La dernière semaine est en cours.', 'By publication date. The last week is still in progress.'),
+    ("aria-label=\"Nombre d'articles retenus par semaine\"", 'aria-label="Number of articles selected per week"'),
+    ('IRNP du trimestre en cours, scan après scan</h4>', 'IRNP for the current quarter, scan by scan</h4>'),
+    ('Valeur publiée chaque jour, avant la clôture du trimestre.', 'Value published each day, before the quarter closes.'),
+    ('aria-label="IRNP du trimestre en cours, valeur publiée à chaque scan"', 'aria-label="IRNP for the current quarter, value published at each scan"'),
+    ('Télécharger : <a href="../data/suivi/articles.csv" download>archive des articles (CSV)</a> · <a href="../data/suivi/journal.csv" download>journal de l\'indice (CSV)</a>', 'Download: <a href="../../data/suivi/articles.csv" download>article archive (CSV)</a> · <a href="../../data/suivi/journal.csv" download>index log (CSV)</a>'),
+    ("<li><b>Décembre 2026</b> : archive permanente des articles et suivi jour après jour dans l'onglet « Veille en direct » ; comparaison régionale complétée automatiquement chaque mois. <b>La formule et le calcul de l'IRNP sont inchangés.</b></li>",
+     "<li><b>December 2026</b>: permanent article archive and day-by-day tracking in the live monitoring tab; regional comparison extended automatically every month. <b>The IRNP formula and calculation are unchanged.</b></li>"),
+]
+JS += [
+    ("fetch('../data/suivi/resume.json", "fetch('../../data/suivi/resume.json"),
+    ("fetch('../data/suivi/articles.csv", "fetch('../../data/suivi/articles.csv"),
+    ("`${nfmt(SUI.total)} articles conservés depuis le ${dFr(SUI.depuis)}, issus de ${SUI.medias} médias. Dernier scan le ${dFr(SUI.dernier_scan)} : ${n} ${n>1?'nouveaux articles':'nouvel article'}.`", "`${nfmt(SUI.total)} articles kept since ${dFr(SUI.depuis)}, from ${SUI.medias} outlets. Latest scan on ${dFr(SUI.dernier_scan)}: ${n} new article${n===1?'':'s'}.`"),
+    ("`Au ${b.trimestre}, l'IRNP est passé de ${f1(a.IRNP)} (${dFr(a.jour)}) à ${f1(b.IRNP)} (${dFr(b.jour)}), soit ${d>0?'+':d<0?'−':''}${f1(Math.abs(d))} point${Math.abs(d)>=2?'s':''}. `", "`In ${b.trimestre}, the IRNP moved from ${f1(a.IRNP)} (${dFr(a.jour)}) to ${f1(b.IRNP)} (${dFr(b.jour)}), a change of ${d>0?'+':d<0?'−':''}${f1(Math.abs(d))} points. `"),
+    ("`Sur les quatre dernières semaines complètes, le thème le plus présent est « ${esc(top[0])} » (${top[1]} titres sur ${F.reduce((s,w)=>s+w.articles,0)}). `", "`Over the last four full weeks, the most frequent theme is “${esc(FRN[top[0]]||top[0])}” (${top[1]} of ${F.reduce((s,w)=>s+w.articles,0)} headlines). `"),
+    ("`<b>Prudence :</b> GDELT ne recense en ce moment qu'environ ${cv} % de son volume habituel d'articles, tous pays et tous sujets confondus. La baisse du nombre d'articles vient donc surtout de la source, et les valeurs hebdomadaires récentes sont fragiles.`", "`<b>Caution:</b> GDELT is currently indexing only about ${cv}% of its usual volume of articles, across all countries and topics. The drop in article numbers therefore comes mainly from the source, and recent weekly values are fragile.`"),
+    ("`<b>Semaine du ${dFr(A[i].semaine)}</b><br>", "`<b>Week of ${dFr(A[i].semaine)}</b><br>"),
+    ("`<br>${esc(k)} : ${v}`", "`<br>${esc(FRN[k]||k)}: ${v}`"),
+    ("`<b>Scan du ${dFr(J[i].jour)}</b><br>IRNP ${J[i].trimestre} : ${f1(J[i].IRNP)}`", "`<b>Scan of ${dFr(J[i].jour)}</b><br>IRNP ${J[i].trimestre}: ${f1(J[i].IRNP)}`"),
+]
+JS += [("if(S.fk&&S.fk!=='Tous'&&!cnt[S.fk])S.fk='Tous';", "if(S.fk&&S.fk!=='All'&&!cnt[S.fk])S.fk='All';")]
+JS += [("''}, du ${fdate(list[list.length-1].date)} au ${fdate(list[0].date)}`", "''}, from ${fdate(list[list.length-1].date)} to ${fdate(list[0].date)}`")]

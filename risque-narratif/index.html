@@ -376,11 +376,29 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <div class="ana" id="ana-wk" aria-live="polite"></div>
    </div>
   </div>
+  <div class="card" id="suivi" style="margin-top:20px" hidden>
+   <h3 style="margin-top:0">Suivi jour après jour</h3>
+   <p class="m sm" id="sv-res"></p>
+   <div class="g2">
+    <div>
+     <h4 style="margin:0 0 4px">Articles retenus par semaine</h4>
+     <p class="m sm">Date de parution. La dernière semaine est en cours.</p>
+     <div class="chart" id="c-sva"><svg id="sv-sva" height="200" role="img" aria-label="Nombre d'articles retenus par semaine"></svg><div class="tip" id="tip-sva"></div></div>
+    </div>
+    <div>
+     <h4 style="margin:0 0 4px">IRNP du trimestre en cours, scan après scan</h4>
+     <p class="m sm">Valeur publiée chaque jour, avant la clôture du trimestre.</p>
+     <div class="chart" id="c-svj"><svg id="sv-svj" height="200" role="img" aria-label="IRNP du trimestre en cours, valeur publiée à chaque scan"></svg><div class="tip" id="tip-svj"></div></div>
+    </div>
+   </div>
+   <div class="ana" id="ana-sv" aria-live="polite"></div>
+   <p class="m sm" style="margin:10px 0 0">Télécharger : <a href="../data/suivi/articles.csv" download>archive des articles (CSV)</a> · <a href="../data/suivi/journal.csv" download>journal de l'indice (CSV)</a></p>
+  </div>
   <div class="g2" style="margin-top:20px">
    <div class="card" id="art-card">
     <h3 style="margin:0">Articles récents</h3>
     <p class="m sm" id="livemsg" style="margin-top:6px">Titres retenus par le scan, mis à jour chaque jour. Période couverte : 30 derniers jours. GDELT référence les articles avec quelques jours de décalage : les dernières 24 heures peuvent être vides.</p>
-    <div class="per" role="group" aria-label="Période"><span class="lab">Période</span><button data-pd="1">24 heures</button><button data-pd="7">7 jours</button><button data-pd="30">30 jours</button><button data-pd="c">Choisir les dates</button></div>
+    <div class="per" role="group" aria-label="Période"><span class="lab">Période</span><button data-pd="1">24 heures</button><button data-pd="7">7 jours</button><button data-pd="30">30 jours</button><button data-pd="a" id="pd-a" hidden>Toute l'archive</button><button data-pd="c">Choisir les dates</button></div>
     <div class="dates" id="dates" hidden><label for="d-from">Du</label><input type="date" id="d-from"><label for="d-to">au</label><input type="date" id="d-to"></div>
     <p class="lab" style="margin:10px 0 0">Thème</p>
     <div class="chips" id="chips"></div>
@@ -611,7 +629,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
    <h3 style="margin-top:0">Tonalité de la presse et décisions de notation, pays par pays</h3>
    <div class="leg"><span><i style="background:var(--g6)"></i>Tonalité négative (50 = normale du pays)</span><span><b style="color:var(--cr);margin-right:6px">▼</b>Abaissement</span><span><b style="color:var(--ok);margin-right:6px">▲</b>Relèvement</span></div>
    <div class="rg-grid" id="rg-grid"></div>
-   <p class="m sm" style="margin-top:10px">Sources : GDELT (couverture économique de chaque pays, tonalité moyenne mensuelle) ; S&amp;P, Moody's et Fitch (abaissements et relèvements de note). Données mises à jour périodiquement, dernier mois : <span id="rg-last">–</span>.</p>
+   <p class="m sm" style="margin-top:10px">Sources : GDELT (couverture économique de chaque pays, tonalité moyenne mensuelle) ; S&amp;P, Moody's et Fitch (abaissements et relèvements de note). Données complétées chaque mois, dernier mois : <span id="rg-last">–</span>.</p>
   </div>
  </div>
 </section>
@@ -789,6 +807,7 @@ section.tab{padding:32px 0 56px}section.tab[hidden]{display:none}
     <p>GDELT couvre surtout la presse en ligne ; la presse écrite et audiovisuelle sénégalaise y est sous-représentée. La réaction de marché mesure l'attention portée aux eurobonds, pas leurs rendements : un abonnement Bloomberg ou Refinitiv permettrait d'utiliser les rendements eux-mêmes. Les notes sectorielles et l'élasticité de croissance restent des hypothèses à valider sur les comptes trimestriels de l'ANSD.</p>
     <h3>Historique des versions</h3>
     <ul class="vers">
+     <li><b>Décembre 2026</b> : archive permanente des articles et suivi jour après jour dans l'onglet « Veille en direct » ; comparaison régionale complétée automatiquement chaque mois. <b>La formule et le calcul de l'IRNP sont inchangés.</b></li>
      <li><b>Décembre 2026</b> : ajout de l'onglet « Finances publiques » (adjudications UMOA-Titres, prime de risque face à la Côte d'Ivoire, notations Moody's et S&amp;P), de l'onglet « Comparaison régionale » (huit pays africains), de l'évolution de l'IRNP par dimension et d'un indicateur de vigilance expérimental. Version anglaise du site. <b>La formule et les pondérations de l'IRNP sont inchangées.</b></li>
      <li><b>Décembre 2026</b> : lancement du baromètre, scan quotidien de la presse mondiale (GDELT), prévisions 2027, secteurs et impact sur la croissance, notes trimestrielles.</li>
     </ul>
@@ -2017,14 +2036,15 @@ function renderVeille(){
 }
 const adate=a=>{const d=a.date||'';return new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8),+d.slice(9,11)||0,+d.slice(11,13)||0))};
 const iso=d=>d.toISOString().slice(0,10);
-function allArts(){const seen=new Set();return (DATA.articles||[]).filter(a=>a.url&&!seen.has(a.url)&&seen.add(a.url)).map(a=>({...a,fr:frameOf(a.title),t:adate(a)})).sort((x,y)=>y.t-x.t)}
+function allArts(arc){const seen=new Set();return (DATA.articles||[]).concat(arc?ARC:[]).filter(a=>a.url&&!seen.has(a.url)&&seen.add(a.url)).map(a=>({...a,fr:frameOf(a.title),t:adate(a)})).sort((x,y)=>y.t-x.t)}
 function periodArts(arts){
  const ref=new Date(DATA.generated),pd=S.pd||'30';
+ if(pd==='a')return arts;
  if(pd==='c'){const f=S.df?new Date(S.df+'T00:00:00Z'):null,t=S.dt?new Date(S.dt+'T23:59:59Z'):null;return arts.filter(a=>(!f||a.t>=f)&&(!t||a.t<=t))}
  const from=new Date(ref-(+pd)*864e5);return arts.filter(a=>a.t>=from)
 }
 function renderArts(){
- const every=allArts(),arts=periodArts(every);
+ const every=allArts(true),arts=periodArts(every);
  document.querySelectorAll('[data-pd]').forEach(b=>b.classList.toggle('on',b.dataset.pd===(S.pd||'30')));
  $('dates').hidden=(S.pd||'30')!=='c';
  if(every.length){const mn=iso(every[every.length-1].t),mx=iso(every[0].t);['d-from','d-to'].forEach(id=>{$(id).min=mn;$(id).max=mx});$('d-from').value=S.df||mn;$('d-to').value=S.dt||mx}
@@ -2041,6 +2061,45 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pd]');if(!
 ['d-from','d-to'].forEach(id=>$(id).addEventListener('change',()=>{S.df=$('d-from').value;S.dt=$('d-to').value;if(S.df&&S.dt&&S.df>S.dt){[S.df,S.dt]=[S.dt,S.df]}S.more=false;save();renderArts()}));
 $('b-more').addEventListener('click',()=>{S.more=true;renderArts()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(!b)return;S.fk=b.dataset.fk;save();renderArts()});
+/* suivi : archive des articles et journal quotidien de l'indice */
+let ARC=[],SUI=null;
+async function suiviBoot(){
+ try{const [a,b]=await Promise.all([fetch('../data/suivi/resume.json?v='+Date.now(),{cache:'no-store'}),fetch('../data/suivi/articles.csv?v='+Date.now(),{cache:'no-store'})]);
+  if(!a.ok||!b.ok)return;const j=await a.json(),t=await b.text();if(!/^premiere_detection,/.test(t)||!j.semaines)return;
+  ARC=csvQ(t).map(r=>({title:r.titre,url:r.url,domain:r.domaine,lang:r.langue,date:r.date.replace(/-/g,'')+'T000000Z'}));SUI=j}catch(e){return}
+ $('suivi').hidden=false;$('pd-a').hidden=false;renderSuivi();renderArts();
+}
+/* CSV avec guillemets : les titres contiennent des virgules */
+function csvQ(t){const R=[];let c='',l=[],q=false;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===','){l.push(c);c=''}else if(x==='\n'){l.push(c);R.push(l);l=[];c=''}else if(x!=='\r')c+=x}
+ if(c||l.length){l.push(c);R.push(l)}const h=R.shift();return R.filter(z=>z.length===h.length).map(z=>Object.fromEntries(h.map((k,i)=>[k,z[i]])))}
+function renderSuivi(){
+ const n=SUI.nouveaux,A=SUI.semaines,J=SUI.journal,cv=SUI.couverture_gdelt_pct;
+ $('sv-res').textContent=`${nfmt(SUI.total)} articles conservés depuis le ${dFr(SUI.depuis)}, issus de ${SUI.medias} médias. Dernier scan le ${dFr(SUI.dernier_scan)} : ${n} ${n>1?'nouveaux articles':'nouvel article'}.`;
+ const K=J.filter(x=>x.trimestre===J[J.length-1].trimestre),a=K[0],b=K[K.length-1],d=b.IRNP-a.IRNP;let t='<span class="al">Analyse</span><p>';
+ t+=K.length>1?`Au ${b.trimestre}, l'IRNP est passé de ${f1(a.IRNP)} (${dFr(a.jour)}) à ${f1(b.IRNP)} (${dFr(b.jour)}), soit ${d>0?'+':d<0?'−':''}${f1(Math.abs(d))} point${Math.abs(d)>=2?'s':''}. `:'';
+ const F=A.slice(-5,-1),th={};F.forEach(w=>Object.entries(w.themes).forEach(([k,v])=>th[k]=(th[k]||0)+v));const top=Object.entries(th).sort((x,y)=>y[1]-x[1])[0];
+ if(top)t+=`Sur les quatre dernières semaines complètes, le thème le plus présent est « ${esc(top[0])} » (${top[1]} titres sur ${F.reduce((s,w)=>s+w.articles,0)}). `;
+ if(cv!=null&&cv!==''&&cv<60)t+=`<b>Prudence :</b> GDELT ne recense en ce moment qu'environ ${cv} % de son volume habituel d'articles, tous pays et tous sujets confondus. La baisse du nombre d'articles vient donc surtout de la source, et les valeurs hebdomadaires récentes sont fragiles.`;
+ $('ana-sv').innerHTML=t+'</p>';drawSuivi();
+}
+function drawSuivi(){
+ if(!SUI)return;const H=200,ml=30,mr=12,mt=14,mb=24;
+ const hov=(id,n,at,xs,txt)=>{const sv=$('sv-'+id),tip=$('tip-'+id),W=sv.clientWidth,h=sv.querySelector('.hit'),mv=ev=>{const i=Math.max(0,Math.min(n-1,at(ev.clientX-sv.getBoundingClientRect().left)));tip.innerHTML=txt(i);tip.style.display='block';const tw=tip.offsetWidth;let lx=xs(i)+10;if(lx+tw>W)lx=xs(i)-tw-10;tip.style.left=Math.max(0,lx)+'px';tip.style.top='10px'};h.addEventListener('pointermove',mv);h.addEventListener('pointerdown',mv);h.addEventListener('pointerleave',()=>tip.style.display='none')};
+ {const A=SUI.semaines,sv=$('sv-sva'),W=sv.clientWidth||500,n=A.length,bw=(W-ml-mr)/n,mx=Math.max(4,...A.map(x=>x.articles)),st=mx>100?50:mx>40?20:mx>16?10:mx>8?4:2,tp=Math.ceil(mx/st)*st,xs=i=>ml+bw*(i+.5),ys=v=>mt+(H-mt-mb)*(1-v/tp),b=Math.min(bw-2,28);let s='';
+  for(let v=0;v<=tp;v+=st)s+=`<line x1="${ml}" x2="${W-mr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--ln)"/><text x="${ml-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`;
+  const ev=Math.max(1,Math.ceil(n*44/(W-ml-mr)));
+  A.forEach((x,i)=>{const h=ys(0)-ys(x.articles),k=Math.min(4,h,b/2),X=xs(i)-b/2,Y=ys(x.articles);if(h>0)s+=`<path d="M${X} ${ys(0)}V${Y+k}Q${X} ${Y} ${X+k} ${Y}H${X+b-k}Q${X+b} ${Y} ${X+b} ${Y+k}V${ys(0)}Z" fill="var(--g6)" fill-opacity="${i===n-1?.55:1}"/>`;if((n-1-i)%ev===0)s+=`<text x="${xs(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--mut)">${x.semaine.slice(8,10)}/${x.semaine.slice(5,7)}</text>`});
+  sv.innerHTML=s+`<rect class="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+  hov('sva',n,x=>Math.floor((x-ml)/bw),xs,i=>`<b>Semaine du ${dFr(A[i].semaine)}</b><br>${A[i].articles} article${A[i].articles>1?'s':''}`+Object.entries(A[i].themes).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k,v])=>`<br>${esc(k)} : ${v}`).join(''))}
+ {const J=SUI.journal.filter(x=>x.trimestre===SUI.journal[SUI.journal.length-1].trimestre),sv=$('sv-svj'),W=sv.clientWidth||500,n=J.length,t0=+new Date(J[0].jour),t1=+new Date(J[n-1].jour),R=52,xs=i=>n>1?ml+6+(W-ml-mr-R)*(+new Date(J[i].jour)-t0)/(t1-t0):ml+6,v=J.map(x=>x.IRNP),lo=Math.floor((Math.min(...v)-2)/5)*5,hi=Math.ceil((Math.max(...v)+2)/5)*5,ys=z=>mt+(H-mt-mb)*(1-(z-lo)/(hi-lo));let s='';
+  for(let z=lo;z<=hi;z+=5)s+=`<line x1="${ml}" x2="${W-mr}" y1="${ys(z)}" y2="${ys(z)}" stroke="var(--ln)"/><text x="${ml-6}" y="${ys(z)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${z}</text>`;
+  s+=`<path d="${J.map((x,i)=>(i?'L':'M')+xs(i)+' '+ys(x.IRNP)).join('')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>`;
+  if(n<=31)J.forEach((x,i)=>s+=`<circle cx="${xs(i)}" cy="${ys(x.IRNP)}" r="4" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>`);
+  s+=`<text x="${xs(n-1)+9}" y="${ys(v[n-1])+5}" font-size="14" font-weight="600" fill="var(--ink)">${f1(v[n-1])}</text>`;
+  (n>1?[0,n-1]:[0]).forEach(i=>s+=`<text x="${xs(i)}" y="${H-6}" text-anchor="${i?'middle':'start'}" font-size="11" fill="var(--mut)">${J[i].jour.slice(8,10)}/${J[i].jour.slice(5,7)}</text>`);
+  sv.innerHTML=s+`<rect class="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;
+  hov('svj',n,x=>{let k=0;J.forEach((_,i)=>{if(Math.abs(xs(i)-x)<Math.abs(xs(k)-x))k=i});return k},xs,i=>`<b>Scan du ${dFr(J[i].jour)}</b><br>IRNP ${J[i].trimestre} : ${f1(J[i].IRNP)}`)}
+}
 function drawWeeks(){
  const W=DATA.weeks||[],sv=$('sv-wk');if(!W.length){sv.innerHTML='';return}
  const Wd=sv.clientWidth||500,H=230,ml=28,mr=14,mt=10,mb=26,n=W.length,xs=i=>ml+(Wd-ml-mr)*i/Math.max(n-1,1),ys=v=>mt+(H-mt-mb)*(1-v/100);
@@ -2351,6 +2410,7 @@ $('b-quote').addEventListener('click',e=>copy($('quote').textContent+' Source : 
 $('b-copy').addEventListener('click',e=>copy(csv(),e.currentTarget));
 $('b-dl').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv()],{type:'text/csv'}));a.download='irnp_senegal.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
 const roLine=new ResizeObserver(()=>{if(DATA&&!$('tab-indice').hidden){drawLine();drawDims();drawVig()}});const roRg=new ResizeObserver(()=>{if(RG&&!$('tab-region').hidden)drawRg()});roRg.observe($('rg-grid'));roLine.observe($('c-line'));
+const roSv=new ResizeObserver(()=>{if(SUI&&!$('tab-veille').hidden)drawSuivi()});roSv.observe($('c-sva'));roSv.observe($('c-svj'));
 const roWk=new ResizeObserver(()=>{if(DATA&&!$('tab-veille').hidden)drawWeeks()});roWk.observe($('c-wk'));
 
 // ---- Finances publiques ----
@@ -2560,7 +2620,7 @@ async function boot(d){
  try{const r=await fetch('../data/irnp_scan.json?v='+Date.now(),{cache:'no-store'});if(r.ok)data=await r.json()}catch(e){}
  if(!data||!data.quarters){try{data=JSON.parse($('snap').textContent)}catch(e){}}
  if(!data||!data.quarters){$('headline').textContent='Données momentanément indisponibles';return}
- init(data);start(d);finBoot();
+ init(data);start(d);finBoot();suiviBoot();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }

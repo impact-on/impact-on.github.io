@@ -15,13 +15,16 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Interroger GDELT (une requête à la fois, en respectant sa limite de débit)
         run: python3 -u scripts/scan_irnp.py fetch --budget 150
       - name: Construire l'indice
         run: python3 -u scripts/scan_irnp.py build
+      - name: Archiver les articles et tenir le journal de l'indice (aucune requête)
+        continue-on-error: true
+        run: python3 -u scripts/suivi.py maj
       - name: Publier
         run: |
           git config user.name "impact-on-bot"
@@ -29,4 +32,15 @@ jobs:
           git add data/
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
           git commit -m "Scan IRNP du $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
+      - name: Compléter le panel régional (une fois le mois clos, 3 pays par jour au plus)
+        continue-on-error: true
+        run: |
+          python3 -u scripts/panel_tonalite.py fetch --max 3 --budget 45
+          python3 -u scripts/panel_tonalite.py build
+      - name: Publier le panel régional
+        run: |
+          git add data/
+          if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
+          git commit -m "Panel régional du $(date -u '+%Y-%m-%d')"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
