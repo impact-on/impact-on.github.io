@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T11:33Z",
+ "generated": "2026-12-28T14:41Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,29 +382,18 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 927,
-   "tone": -0.31,
-   "C": 75.5,
-   "I": 41.3,
+   "articles": 970,
+   "tone": -0.37,
+   "C": 76.8,
+   "I": 42.7,
    "E": 36.3,
-   "M": 58.5,
-   "O": 22.6,
-   "T": 64.3,
-   "IRNP": 57.7
+   "M": 58.4,
+   "O": 21.9,
+   "T": 66.3,
+   "IRNP": 58.9
   }
  ],
  "weeks": [
-  {
-   "week": "2026-06-08",
-   "articles": 482,
-   "C": 89.2,
-   "I": 58.3,
-   "E": 36.3,
-   "M": 92.5,
-   "O": 22.8,
-   "T": 51.8,
-   "IRNP": 64.2
-  },
   {
    "week": "2026-06-15",
    "articles": 437,
@@ -679,24 +668,35 @@
    "O": 100.0,
    "T": 0.0,
    "IRNP": 6.4
+  },
+  {
+   "week": "2026-12-21",
+   "articles": 55,
+   "C": 79.8,
+   "I": 47.9,
+   "E": 36.3,
+   "M": 37.4,
+   "O": 6.2,
+   "T": 76.0,
+   "IRNP": 61.5
   }
  ],
  "narrative": {
   "frames": [
    {
     "name": "Dette et restructuration",
-    "last30": 3,
+    "last30": 4,
     "prev30": 1,
     "tone": null,
-    "share": 6.0,
-    "share_prev": 3.1
+    "share": 7.1,
+    "share_prev": 2.7
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 7,
+    "last30": 10,
     "prev30": 0,
     "tone": null,
-    "share": 14.0,
+    "share": 17.9,
     "share_prev": 0.0
    },
    {
@@ -709,52 +709,157 @@
    },
    {
     "name": "Politique et institutions",
-    "last30": 30,
-    "prev30": 22,
+    "last30": 28,
+    "prev30": 27,
     "tone": null,
-    "share": 60.0,
-    "share_prev": 68.8
+    "share": 50.0,
+    "share_prev": 73.0
    },
    {
     "name": "Budget et fiscalité",
-    "last30": 4,
+    "last30": 5,
     "prev30": 5,
     "tone": null,
-    "share": 8.0,
-    "share_prev": 15.6
+    "share": 8.9,
+    "share_prev": 13.5
    },
    {
     "name": "Hydrocarbures et énergie",
     "last30": 3,
     "prev30": 1,
     "tone": null,
-    "share": 6.0,
-    "share_prev": 3.1
+    "share": 5.4,
+    "share_prev": 2.7
    },
    {
     "name": "Investissement et croissance",
-    "last30": 2,
+    "last30": 4,
     "prev30": 1,
     "tone": null,
-    "share": 4.0,
-    "share_prev": 3.1
+    "share": 7.1,
+    "share_prev": 2.7
    },
    {
     "name": "Social et emploi",
-    "last30": 1,
+    "last30": 2,
     "prev30": 2,
     "tone": null,
-    "share": 2.0,
-    "share_prev": 6.2
+    "share": 3.6,
+    "share_prev": 5.4
    }
   ],
-  "tone_last30": 0.08,
-  "tone_prev30": -0.21,
-  "volume_last30": 222,
-  "titles_last30": 63,
-  "titles_prev30": 46
+  "tone_last30": 0.02,
+  "tone_prev30": -0.23,
+  "volume_last30": 236,
+  "titles_last30": 70,
+  "titles_prev30": 59
  },
  "articles": [
+  {
+   "title": "Sénégal : Douanes - La digitalisation , un levier de mobilisation des recettes",
+   "url": "https://fr.allafrica.com/stories/202612280196.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261228T120000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Après laccord du FMI , le Sénégal doit négocier un allègement massif de sa dette",
+   "url": "https://www.latribune.fr/article/afrique/45496877326727/apres-l-accord-du-fmi-le-senegal-doit-negocier-un-allegement-massif-de-sa-dette",
+   "domain": "latribune.fr",
+   "date": "20261228T111500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Netflix , Amazon , Qatar Airways … Khaby Lame traîné en justice à Dakar pour une affaire de contrats de 2 , 77 milliards de FCFA",
+   "url": "https://www.dakaractu.com/Netflix-Amazon-Qatar-Airways-Khaby-Lame-traine-en-justice-a-Dakar-pour-une-affaire-de-contrats-de-277-milliards-de_a279744.html",
+   "domain": "dakaractu.com",
+   "date": "20261228T110000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Actualité du Sénégal : lessentiel de ce lundi 28 décembre 2026",
+   "url": "https://www.senenews.com/essentiel-du-jour/actualite-senegal-28-decembre-2026_610739.html",
+   "domain": "senenews.com",
+   "date": "20261228T103000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Revue de presse du 28 décembre 2026 : le Code des impôts en plénière , Mimi Touré presse Sonko",
+   "url": "https://www.ndarinfo.com/Revue-de-presse-du-28-decembre-2026-le-Code-des-impots-en-pleniere-Mimi-Toure-presse-Sonko_a47688.html",
+   "domain": "ndarinfo.com",
+   "date": "20261228T074500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Yulia Rachinsky - Spivakov , nouvelle ambassadrice dIsraël au Sénégal , au cœur dune polémique",
+   "url": "https://senego.com/yulia-rachinsky-spivakov-nouvelle-ambassadrice-disrael-au-senegal-au-coeur-dune-polemique_2039430.html",
+   "domain": "senego.com",
+   "date": "20261228T073000Z",
+   "lang": "French"
+  },
+  {
+   "title": "La Matinale Senego : Cheikh Bara charge Diomaye , Cheikh Dieng réclame laudition de Sonko",
+   "url": "https://senego.com/la-matinale-senego-cheikh-bara-charge-diomaye-cheikh-dieng-reclame-laudition-de-sonko_2039423.html",
+   "domain": "senego.com",
+   "date": "20261228T073000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Alain Diouf : la vision Sénégal 2050 reste la même , sa mise en œuvre change",
+   "url": "https://senego.com/alain-diouf-la-vision-senegal-2050-reste-la-meme-sa-mise-en-oeuvre-change_2039358.html",
+   "domain": "senego.com",
+   "date": "20261228T023000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Juan Francisco Siverio :  Un joven senegalés llega en cayuco a Canarias y acaba siendo alcalde de París  ",
+   "url": "https://diariodeavisos.elespanol.com/2026/12/juan-francisco-siverio-joven-senegales-canarias-paris/",
+   "domain": "diariodeavisos.elespanol.com",
+   "date": "20261228T023000Z",
+   "lang": "Spanish"
+  },
+  {
+   "title": "FMI : la croissance du Sénégal tomberait à 2 , 7 % en 2027 avec le recul des hydrocarbures",
+   "url": "https://senego.com/fmi-la-croissance-du-senegal-tomberait-a-27-en-2027-avec-le-recul-des-hydrocarbures_2039374.html",
+   "domain": "senego.com",
+   "date": "20261228T023000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : le secteur primaire gagne 1 %, le PIB avance de 0 , 1 % ",
+   "url": "https://senego.com/senegal-le-secteur-primaire-gagne-1-le-pib-avance-de-01_2039309.html",
+   "domain": "senego.com",
+   "date": "20261227T214500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Enquête De LOFNAC Sur Ousmane Sonko : Cheikh Dieng Dénonce Un Calendrier Suspect Et Réclame La Transparence",
+   "url": "https://www.rewmi.com/enquete-de-lofnac-sur-ousmane-sonko-cheikh-dieng-denonce-un-calendrier-suspect-et-reclame-la-transparence/",
+   "domain": "rewmi.com",
+   "date": "20261227T190000Z",
+   "lang": "French"
+  },
+  {
+   "title": "2 milliards de dollars à environ 1 , 3 % : Ce que le FMI accorde au Sénégal et à quel prix … ",
+   "url": "https://www.dakaractu.com/2-milliards-de-dollars-a-environ-13-Ce-que-le-FMI-accorde-au-Senegal-et-a-quel-prix_a279722.html",
+   "domain": "dakaractu.com",
+   "date": "20261227T160000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Entretien / Khouraïchi Thiam à fond dans ses ambitions municipales : « Je connais Dakar mieux que quiconque … » ",
+   "url": "https://www.dakaractu.com/Entretien-Khouraichi-Thiam-a-fond-dans-ses-ambitions-municipales-Je-connais-Dakar-mieux-que-quiconque_a279721.html",
+   "domain": "dakaractu.com",
+   "date": "20261227T160000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Politique : Ousmane Noël Dieng alerte Diomaye sur la faiblesse de Kiiraay à Kaolack et appelle à une ouverture politique à Rahma , Bitèye et Mariama Sarr",
+   "url": "https://www.dakaractu.com/Politique-Ousmane-Noel-Dieng-alerte-Diomaye-sur-la-faiblesse-de-Kiiraay-a-Kaolack-et-appelle-a-une-ouverture-politique-a_a279716.html",
+   "domain": "dakaractu.com",
+   "date": "20261227T160000Z",
+   "lang": "French"
+  },
   {
    "title": "Senegal vatandaşı Cissé , Gazzede zulme karşı Müslümanlara birlik çağrısı yaptı",
    "url": "https://www.haberler.com/yerel/senegal-vatandasi-cisse-gazze-de-zulme-karsi-20565346-haberi/",
@@ -1139,62 +1244,6 @@
    "domain": "metropolisweb.it",
    "date": "20261128T144500Z",
    "lang": "Italian"
-  },
-  {
-   "title": "Sénégal : Saraya - Bassirou Diomaye Faye lance les travaux du projet aurifère de Douta",
-   "url": "https://fr.allafrica.com/stories/202611280034.html",
-   "domain": "fr.allafrica.com",
-   "date": "20261128T143000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Koumpentoum : Bassirou Diomaye Faye met en service un nouveau forage",
-   "url": "https://lesoleil.sn/actualites/economie/koumpentoum-bassirou-diomaye-faye-met-en-service-un-nouveau-forage/",
-   "domain": "lesoleil.sn",
-   "date": "20261128T141500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sénégal : Ousmane Sonko appelle à dissoudre lAssemblée",
-   "url": "https://libnanews.com/senegal-ousmane-sonko-appelle-a-dissoudre-lassemblee/",
-   "domain": "libnanews.com",
-   "date": "20261128T104500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Pr François Joseph Cabral , Recteur de lUniversité du Sénégal oriental : « Sur le plan pédagogique , nous sommes fin prêts » ",
-   "url": "https://lesoleil.sn/actualites/education/pr-francois-joseph-cabral-recteur-de-luniversite-du-senegal-oriental-sur-le-plan-pedagogique-nous-sommes-fin-prets/",
-   "domain": "lesoleil.sn",
-   "date": "20261128T103000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Dakar accueille la première Assemblée générale des alumni de lENA et de lINSP en Afrique de lOuest",
-   "url": "https://www.dakaractu.com/Dakar-accueille-la-premiere-Assemblee-generale-des-alumni-de-l-ENA-et-de-l-INSP-en-Afrique-de-l-Ouest_a278665.html",
-   "domain": "dakaractu.com",
-   "date": "20261128T044500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Assemblée : Ousmane Sonko repasse à lattaque avec 4 commissions denquête parlementaires",
-   "url": "https://www.senenews.com/actualites/assemblee-ousmane-sonko-repasse-a-lattaque-avec-4-commissions-denquete-parlementaires_607866.html",
-   "domain": "senenews.com",
-   "date": "20261127T234500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sénégal : Ousmane Sonko demande à Bassirou Diomaye Faye de dissoudre lAssemblée",
-   "url": "https://www.mediacongo.net/article-actualite-170026_senegal_ousmane_sonko_demande_a_bassirou_diomaye_faye_de_dissoudre_l_assemblee.html",
-   "domain": "mediacongo.net",
-   "date": "20261127T224500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Frontex vigilancia aérea Senegal Canarias",
-   "url": "https://www.heraldo.es/noticias/internacional/2026/11/27/frontex-vigilancia-aerea-senegal-canarias-peticion-espana-2072721.html",
-   "domain": "heraldo.es",
-   "date": "20261127T224500Z",
-   "lang": "Spanish"
   }
  ],
  "articles_investors": []
