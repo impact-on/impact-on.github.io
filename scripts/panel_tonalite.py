@@ -27,6 +27,23 @@ PAYS = {
     "EGY": "(egypt OR égypte OR egyptian)",
     "ZMB": "(zambia OR zambie OR zambian)",
     "AGO": "(angola OR angolan)",
+    "ZAF": '("south africa" OR "afrique du sud" OR "south african" OR "sud-africain")',
+    "MAR": "(morocco OR maroc OR moroccan OR marocain)",
+    "TUN": "(tunisia OR tunisie OR tunisian OR tunisien)",
+    "CMR": "(cameroon OR cameroun OR cameroonian OR camerounais)",
+    "GAB": "(gabon OR gabonese OR gabonais)",
+    "COG": '("republic of congo" OR "congo-brazzaville" OR "congo brazzaville" OR brazzaville)',
+    "BEN": "(benin OR bénin OR beninese OR béninois)",
+    "BFA": '("burkina faso" OR burkinabe OR burkinabè)',
+    "TGO": "(togo OR togolese OR togolais)",
+    "NAM": "(namibia OR namibie OR namibian)",
+    "BWA": "(botswana OR botswanan OR batswana)",
+    "MOZ": "(mozambique OR moçambique OR mozambican)",
+    "RWA": "(rwanda OR rwandan OR rwandais)",
+    "UGA": "(uganda OR ouganda OR ugandan)",
+    "ETH": "(ethiopia OR éthiopie OR ethiopian)",
+    "TZA": "(tanzania OR tanzanie OR tanzanian)",
+    "MUS": '(mauritius OR "île maurice" OR mauritian)',
 }
 RECUL = 3      # mois clos relus à chaque passage, car GDELT complète ses données après coup
 DELAI = 2      # jours d'attente après la fin du mois
