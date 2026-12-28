@@ -33,11 +33,12 @@ jobs:
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
           git commit -m "Scan IRNP du $(date -u '+%Y-%m-%d %H:%M') UTC"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 10; done
-      - name: Compléter le panel régional (une fois le mois clos, 3 pays par jour au plus)
+      - name: Compléter les données par pays et leurs fichiers à télécharger (une fois le mois clos, 3 pays par jour au plus)
         continue-on-error: true
         run: |
           python3 -u scripts/panel_tonalite.py fetch --max 3 --budget 45
           python3 -u scripts/panel_tonalite.py build
+          python3 -u scripts/jeu_donnees.py
       - name: Publier le panel régional
         run: |
           git add data/

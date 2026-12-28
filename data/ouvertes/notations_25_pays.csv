@@ -1,0 +1,93 @@
+﻿code_pays,pays,country,date,agence,note_avant,note_apres,sens
+ZAF,Afrique du Sud,South Africa,2025-11-14,S&P,BB-,BB,relevement
+ZAF,Afrique du Sud,South Africa,2026-11-28,S&P,BB,BB+,relevement
+AGO,Angola,Angola,2022-01-21,Fitch,CCC,B-,relevement
+AGO,Angola,Angola,2022-02-04,S&P,CCC+,B-,relevement
+BWA,Botswana,Botswana,2025-09-12,S&P,BBB+,BBB,abaissement
+BWA,Botswana,Botswana,2025-10-17,Moody's,A3,Baa1,abaissement
+BWA,Botswana,Botswana,2026-03-13,S&P,BBB,BBB-,abaissement
+BWA,Botswana,Botswana,2026-09-25,Moody's,Baa1,Baa2,abaissement
+BFA,Burkina Faso,Burkina Faso,2022-01-26,S&P,B,CCC+,abaissement
+BFA,Burkina Faso,Burkina Faso,2026-11-06,S&P,CCC+,B-,relevement
+BEN,Bénin,Benin,2024-04-19,S&P,B+,BB-,relevement
+BEN,Bénin,Benin,2026-08-07,Moody's,B1,Ba3,relevement
+CMR,Cameroun,Cameroon,2023-07-27,Moody's,B2,Caa1,abaissement
+CMR,Cameroun,Cameroon,2023-08-08,S&P,B-,SD,abaissement
+CMR,Cameroun,Cameroon,2023-08-10,S&P,SD,CCC+,relevement
+CMR,Cameroun,Cameroon,2024-03-22,S&P,CCC+,B-,relevement
+COG,Congo,Congo (Rep.),2022-09-16,Fitch,CCC,CCC+,relevement
+COG,Congo,Congo (Rep.),2023-07-28,S&P,CCC+,B-,relevement
+COG,Congo,Congo (Rep.),2024-10-30,S&P,B-,CCC+,abaissement
+CIV,Côte d'Ivoire,Côte d'Ivoire,2024-03-01,Moody's,Ba3,Ba2,relevement
+CIV,Côte d'Ivoire,Côte d'Ivoire,2024-10-18,S&P,BB-,BB,relevement
+CIV,Côte d'Ivoire,Côte d'Ivoire,2025-12-12,Fitch,BB-,BB,relevement
+EGY,Égypte,Egypt,2023-02-07,Moody's,B2,B3,abaissement
+EGY,Égypte,Egypt,2023-10-05,Moody's,B3,Caa1,abaissement
+EGY,Égypte,Egypt,2023-10-20,S&P,B,B-,abaissement
+EGY,Égypte,Egypt,2023-11-03,Fitch,B+,B-,abaissement
+EGY,Égypte,Egypt,2025-10-10,S&P,B-,B,relevement
+EGY,Égypte,Egypt,2026-10-16,Moody's,Caa1,B3,relevement
+ETH,Éthiopie,Ethiopia,2022-12-20,Fitch,CCC,CCC-,abaissement
+ETH,Éthiopie,Ethiopia,2023-12-15,S&P,CCC,SD,abaissement
+GAB,Gabon,Gabon,2024-06-14,Moody's,Caa1,Caa2,abaissement
+GAB,Gabon,Gabon,2025-12-19,Fitch,B-,CCC-,abaissement
+GHA,Ghana,Ghana,2022-01-14,Fitch,B,B-,abaissement
+GHA,Ghana,Ghana,2022-02-04,Moody's,B3,Caa1,abaissement
+GHA,Ghana,Ghana,2022-08-05,S&P,B-,CCC+,abaissement
+GHA,Ghana,Ghana,2022-08-10,Fitch,B-,CCC,abaissement
+GHA,Ghana,Ghana,2022-09-23,Fitch,CCC,CC,abaissement
+GHA,Ghana,Ghana,2022-09-30,Moody's,Caa1,Caa2,abaissement
+GHA,Ghana,Ghana,2022-11-29,Moody's,Caa2,Ca,abaissement
+GHA,Ghana,Ghana,2022-12-06,S&P,CCC+,CC,abaissement
+GHA,Ghana,Ghana,2022-12-20,S&P,CC,SD,abaissement
+GHA,Ghana,Ghana,2022-12-21,Fitch,CC,C,abaissement
+GHA,Ghana,Ghana,2023-02-21,Fitch,C,RD,abaissement
+GHA,Ghana,Ghana,2025-05-09,S&P,SD,CCC+,relevement
+GHA,Ghana,Ghana,2025-06-18,Fitch,RD,B-,relevement
+GHA,Ghana,Ghana,2025-10-10,Moody's,Ca,Caa1,relevement
+GHA,Ghana,Ghana,2025-11-07,S&P,CCC+,B-,relevement
+GHA,Ghana,Ghana,2026-05-08,Fitch,B-,B,relevement
+GHA,Ghana,Ghana,2026-10-09,Moody's,Caa1,B3,relevement
+KEN,Kenya,Kenya,2022-12-14,Fitch,B+,B,abaissement
+KEN,Kenya,Kenya,2023-05-12,Moody's,B2,B3,abaissement
+KEN,Kenya,Kenya,2024-07-08,Moody's,B3,Caa1,abaissement
+KEN,Kenya,Kenya,2024-08-02,Fitch,B,B-,abaissement
+KEN,Kenya,Kenya,2024-08-23,S&P,B,B-,abaissement
+KEN,Kenya,Kenya,2025-08-22,S&P,B-,B,relevement
+KEN,Kenya,Kenya,2026-01-27,Moody's,Caa1,B3,relevement
+MAR,Maroc,Morocco,2025-09-26,S&P,BB+,BBB-,relevement
+MUS,Maurice,Mauritius,2022-07-28,Moody's,Baa2,Baa3,abaissement
+MOZ,Mozambique,Mozambique,2022-08-26,Fitch,CCC,CCC+,relevement
+MOZ,Mozambique,Mozambique,2026-09-18,Moody's,Caa2,Caa3,abaissement
+MOZ,Mozambique,Mozambique,2026-09-25,S&P,CCC+,CCC,abaissement
+NAM,Namibie,Namibia,2022-04-05,Moody's,Ba3,B1,abaissement
+NAM,Namibie,Namibia,2022-06-24,Fitch,BB,BB-,abaissement
+NGA,Nigeria,Nigeria,2022-10-21,Moody's,B2,B3,abaissement
+NGA,Nigeria,Nigeria,2022-11-11,Fitch,B,B-,abaissement
+NGA,Nigeria,Nigeria,2023-01-27,Moody's,B3,Caa1,abaissement
+NGA,Nigeria,Nigeria,2025-04-11,Fitch,B-,B,relevement
+NGA,Nigeria,Nigeria,2025-05-30,Moody's,Caa1,B3,relevement
+NGA,Nigeria,Nigeria,2026-05-15,S&P,B-,B,relevement
+UGA,Ouganda,Uganda,2023-10-06,S&P,B,B-,abaissement
+SEN,Sénégal,Senegal,2024-10-04,Moody's,Ba3,B1,abaissement
+SEN,Sénégal,Senegal,2025-02-21,Moody's,B1,B3,abaissement
+SEN,Sénégal,Senegal,2025-02-28,S&P,B+,B,abaissement
+SEN,Sénégal,Senegal,2025-07-14,S&P,B,B-,abaissement
+SEN,Sénégal,Senegal,2025-10-10,Moody's,B3,Caa1,abaissement
+SEN,Sénégal,Senegal,2025-11-14,S&P,B-,CCC+,abaissement
+SEN,Sénégal,Senegal,2026-08-28,Moody's,Caa1,Caa2,abaissement
+SEN,Sénégal,Senegal,2026-09-04,S&P,CCC+,CC,abaissement
+SEN,Sénégal,Senegal,2026-10-30,Moody's,Caa2,Ca,abaissement
+TGO,Togo,Togo,2025-04-18,S&P,B,B+,relevement
+TUN,Tunisie,Tunisia,2022-03-18,Fitch,B-,CCC,abaissement
+TUN,Tunisie,Tunisia,2022-12-01,Fitch,CCC,CCC+,relevement
+TUN,Tunisie,Tunisia,2023-01-27,Moody's,Caa1,Caa2,abaissement
+TUN,Tunisie,Tunisia,2023-06-09,Fitch,CCC+,CCC-,abaissement
+TUN,Tunisie,Tunisia,2024-09-16,Fitch,CCC-,CCC+,relevement
+TUN,Tunisie,Tunisia,2025-02-28,Moody's,Caa2,Caa1,relevement
+TUN,Tunisie,Tunisia,2025-09-12,Fitch,CCC+,B-,relevement
+ZMB,Zambie,Zambia,2024-06-14,Moody's,Ca,Caa2,relevement
+ZMB,Zambie,Zambia,2025-11-21,S&P,SD,CCC+,relevement
+ZMB,Zambie,Zambia,2025-11-28,Fitch,RD,B-,relevement
+ZMB,Zambie,Zambia,2026-10-30,Moody's,Caa2,Caa1,relevement
+ZMB,Zambie,Zambia,2026-11-20,S&P,CCC+,B-,relevement
