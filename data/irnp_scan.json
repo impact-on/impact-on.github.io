@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T13:06Z",
+ "generated": "2026-12-30T13:52Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,15 +382,15 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 1019,
-   "tone": -0.39,
+   "articles": 1070,
+   "tone": -0.41,
    "C": 76.2,
-   "I": 43.8,
+   "I": 46.9,
    "E": 36.3,
-   "M": 57.3,
-   "O": 23.0,
-   "T": 67.0,
-   "IRNP": 59.1
+   "M": 55.8,
+   "O": 24.4,
+   "T": 67.5,
+   "IRNP": 59.7
   }
  ],
  "weeks": [
@@ -685,76 +685,202 @@
   "frames": [
    {
     "name": "Dette et restructuration",
-    "last30": 5,
+    "last30": 8,
     "prev30": 1,
     "tone": null,
-    "share": 7.0,
-    "share_prev": 2.4
+    "share": 11.0,
+    "share_prev": 1.9
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 13,
-    "prev30": 0,
+    "last30": 14,
+    "prev30": 1,
     "tone": null,
-    "share": 18.3,
-    "share_prev": 0.0
+    "share": 19.2,
+    "share_prev": 1.9
    },
    {
     "name": "Notation et marchés",
-    "last30": 0,
+    "last30": 4,
     "prev30": 0,
     "tone": null,
-    "share": 0.0,
+    "share": 5.5,
     "share_prev": 0.0
    },
    {
     "name": "Politique et institutions",
-    "last30": 32,
-    "prev30": 31,
+    "last30": 25,
+    "prev30": 38,
     "tone": null,
-    "share": 45.1,
-    "share_prev": 75.6
+    "share": 34.2,
+    "share_prev": 73.1
    },
    {
     "name": "Budget et fiscalité",
-    "last30": 8,
-    "prev30": 5,
+    "last30": 9,
+    "prev30": 7,
     "tone": null,
-    "share": 11.3,
-    "share_prev": 12.2
+    "share": 12.3,
+    "share_prev": 13.5
    },
    {
     "name": "Hydrocarbures et énergie",
     "last30": 6,
     "prev30": 1,
     "tone": null,
-    "share": 8.5,
-    "share_prev": 2.4
+    "share": 8.2,
+    "share_prev": 1.9
    },
    {
     "name": "Investissement et croissance",
-    "last30": 5,
+    "last30": 6,
     "prev30": 1,
     "tone": null,
-    "share": 7.0,
-    "share_prev": 2.4
+    "share": 8.2,
+    "share_prev": 1.9
    },
    {
     "name": "Social et emploi",
-    "last30": 2,
-    "prev30": 2,
+    "last30": 1,
+    "prev30": 3,
     "tone": null,
-    "share": 2.8,
-    "share_prev": 4.9
+    "share": 1.4,
+    "share_prev": 5.8
    }
   ],
   "tone_last30": 0.06,
-  "tone_prev30": -0.27,
-  "volume_last30": 261,
-  "titles_last30": 81,
-  "titles_prev30": 64
+  "tone_prev30": -0.26,
+  "volume_last30": 270,
+  "titles_last30": 86,
+  "titles_prev30": 71
  },
  "articles": [
+  {
+   "title": " « Il doit se taire » : Ousmane Sonko subit une attaque frontale à cause du FMI",
+   "url": "https://www.senenews.com/actualites/il-doit-se-taire-ousmane-sonko-subit-une-attaque-frontale-a-cause-du-fmi_610917.html",
+   "domain": "senenews.com",
+   "date": "20261230T124500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Kédougou - Un budget de 1 , 18 milliard de FCFA adopté à lunanimité",
+   "url": "https://fr.allafrica.com/stories/202612300185.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261230T120000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Le double chantier dun retour de la confiance",
+   "url": "https://fr.allafrica.com/stories/202612300186.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261230T120000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Afrique de lOuest : BRVM - Les obligations du Sénégal font faire un grand bond de 338 , 78 milliards de FCFA au compartiment obligataire ce 29 décembre 2026",
+   "url": "https://fr.allafrica.com/stories/202612300161.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261230T120000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Cheikh Diba veut alléger le service de la dette extérieure du Sénégal",
+   "url": "https://senego.com/cheikh-diba-veut-alleger-le-service-de-la-dette-exterieure-du-senegal_2040438.html",
+   "domain": "senego.com",
+   "date": "20261230T113000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Afrique de lOuest : Coopération Sénégal - Sierra Leone - Les deux pays disposés à accélérer leur partenariat autour des ressources minières",
+   "url": "https://fr.allafrica.com/stories/202612300129.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261230T100000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Senegalde dilendirilen 120 çocuk için Hayal Kupası futbol turnuvası düzenlendi",
+   "url": "https://www.haberler.com/guncel/senegal-de-dilendirilen-120-cocuk-icin-hayal-20574848-haberi/",
+   "domain": "haberler.com",
+   "date": "20261230T091500Z",
+   "lang": "Turkish"
+  },
+  {
+   "title": "Niveau De La Dette , Tensions Diomaye - Sonko : Thierno Alassane Sall Tire La Sonnette Dalarme",
+   "url": "https://www.rewmi.com/niveau-de-la-dette-tensions-diomaye-sonko-thierno-alassane-sall-tire-la-sonnette-dalarme/",
+   "domain": "rewmi.com",
+   "date": "20261230T083000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Revue de presse Sénégal : les Unes du 30 décembre 2026",
+   "url": "https://www.senenews.com/actualites/revue-de-presse-actualites/revue-de-presse-senegal-mercredi-30-decembre-2026_610922.html",
+   "domain": "senenews.com",
+   "date": "20261230T074500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Doudou Ka appelle lopposition à se rassembler autour de Diomaye Faye contre Sonko",
+   "url": "https://www.ndarinfo.com/Doudou-Ka-appelle-l-opposition-a-se-rassembler-autour-de-Diomaye-Faye-contre-Sonko_a47706.html",
+   "domain": "ndarinfo.com",
+   "date": "20261230T021500Z",
+   "lang": "French"
+  },
+  {
+   "title": "White & Case LLP : Statement of Senegal Steering Committee of Bondholders",
+   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70486146-white-case-llp-statement-of-senegal-s-steering-committee-of-bondholders-008.htm",
+   "domain": "finanznachrichten.de",
+   "date": "20261229T221500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Télécommunications au Sénégal : Pourquoi la concurrence doit aussi reconnaître la valeur de linvestissement ( Par Abdoulaye Kane ) ",
+   "url": "https://www.senenews.com/actualites/telecommunications-au-senegal-pourquoi-la-concurrence-doit-aussi-reconnaitre-la-valeur-de-linvestissement-par-abdoulaye-kane_610905.html",
+   "domain": "senenews.com",
+   "date": "20261229T220000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Statement of Senegal Steering Committee of Bondholders",
+   "url": "https://www.prnewswire.com/news-releases/statement-of-senegals-steering-committee-of-bondholders-302976078.html",
+   "domain": "prnewswire.com",
+   "date": "20261229T214500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Senegal Bondholders Seek Parallel Talks on Debt Treatment",
+   "url": "https://econotimes.com/Senegal-Bondholders-Seek-Parallel-Talks-on-Debt-Treatment-1790585",
+   "domain": "econotimes.com",
+   "date": "20261229T213000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Coopération Sénégal - Sierra Leone : Les deux pays disposés à accélérer leur partenariat autour des ressources minières",
+   "url": "https://lesoleil.sn/actualites/cooperation-senegal-sierra-leone-les-deux-pays-disposes-a-accelerer-leur-partenariat-autour-des-ressources-minieres/",
+   "domain": "lesoleil.sn",
+   "date": "20261229T181500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Rapport ITIE 2025 - Industries extractives : Thiès pèse 171 milliards de FCFA et assure près du quart de la contribution nationale au budget de l  État",
+   "url": "https://www.dakaractu.com/Rapport-ITIE-2025-Industries-extractives-Thies-pese-171-milliards-de-FCFA-et-assure-pres-du-quart-de-la-contribution_a279838.html",
+   "domain": "dakaractu.com",
+   "date": "20261229T174500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Doudou Ka appelle à un « barrage républicain » contre Ousmane Sonko",
+   "url": "https://www.seneweb.com/fr/news/Politique/doudou-ka-appelle-a-un-barrage-republicain-contre-ousmane-sonko_n_999007740.html",
+   "domain": "seneweb.com",
+   "date": "20261229T174500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : La bataille des récits , nouvelle guerre du pouvoir",
+   "url": "https://fr.allafrica.com/stories/202612290327.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261229T144500Z",
+   "lang": "French"
+  },
   {
    "title": "Revue de presse du 29 décembre 2026 : Sonko met en garde le gouvernement , la BRM rejetée",
    "url": "https://www.ndarinfo.com/Revue-de-presse-du-29-decembre-2026-Sonko-met-en-garde-le-gouvernement-la-BRM-rejetee_a47696.html",
@@ -1230,97 +1356,6 @@
    "domain": "kenya-today.com",
    "date": "20261130T214500Z",
    "lang": "English"
-  },
-  {
-   "title": "Senegal parliament adopts resolution opposing president decision to implement budget",
-   "url": "http://www.businessghana.com/site/news/politics/360601/Senegal-parliament-adopts-resolution-opposing-president",
-   "domain": "businessghana.com",
-   "date": "20261130T051500Z",
-   "lang": "English"
-  },
-  {
-   "title": " « Le Président est demeuré imperturbable » : Les soutiens de Diomaye passent à loffensive et chargent les détracteurs",
-   "url": "https://www.seneweb.com/fr/news/Politique/le-president-est-demeure-imperturbable-les-soutiens-de-diomaye-passent-a-loffensive-et-chargent-les-detracteurs_n_999005051.html",
-   "domain": "seneweb.com",
-   "date": "20261130T024500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Dissolution : Bassirou Diomaye Faye entretient le suspense",
-   "url": "http://seneweb.com/fr/news/Politique/dissolution-bassirou-diomaye-faye-entretient-le-suspense_n_999005041.html",
-   "domain": "seneweb.com",
-   "date": "20261130T024500Z",
-   "lang": "French"
-  },
-  {
-   "title": " « Nous navons pas besoin de bavarder » : Diomaye Faye assume le décret sur la LFR",
-   "url": "https://www.ndarinfo.com/Nous-n-avons-pas-besoin-de-bavarder-Diomaye-Faye-assume-le-decret-sur-la-LFR_a47375.html",
-   "domain": "ndarinfo.com",
-   "date": "20261130T011500Z",
-   "lang": "French"
-  },
-  {
-   "title": "LFR 2026 : Bassirou Diomaye Faye invite les députés à attaquer son décret en justice",
-   "url": "https://www.pressafrik.com/LFR-2026-Bassirou-Diomaye-Faye-invite-les-deputes-a-attaquer-son-decret-en-justice_a315290.html",
-   "domain": "pressafrik.com",
-   "date": "20261130T011500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Prix de la viande , carburant : ce que le président Faye répond aux ménages",
-   "url": "https://www.ndarinfo.com/Prix-de-la-viande-carburant-ce-que-le-president-Faye-repond-aux-menages_a47374.html",
-   "domain": "ndarinfo.com",
-   "date": "20261130T011500Z",
-   "lang": "French"
-  },
-  {
-   "title": "  No future here : Why Senegal young people risk their lives to reach Europe",
-   "url": "https://www.ksl.com:443/article/51648343/no-future-here-why-senegals-young-people-risk-their-lives-to-reach-europe",
-   "domain": "ksl.com",
-   "date": "20261130T011500Z",
-   "lang": "English"
-  },
-  {
-   "title": "Bassirou Diomaye Faye : « aucun des blocages quils ont essayé de faire na abouti » ",
-   "url": "https://www.pressafrik.com/Bassirou-Diomaye-Faye-aucun-des-blocages-qu-ils-ont-essaye-de-faire-n-a-abouti_a315286.html",
-   "domain": "pressafrik.com",
-   "date": "20261130T004500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Dissolution : Bassirou Diomaye Faye entretient le suspense",
-   "url": "http://www.seneweb.com/fr/news/Politique/dissolution-bassirou-diomaye-faye-entretient-le-suspense_n_999005041.html",
-   "domain": "seneweb.com",
-   "date": "20261130T003000Z",
-   "lang": "French"
-  },
-  {
-   "title": "À Bakel , Diomaye Faye défend le décret au nom des hôpitaux et des inondations",
-   "url": "https://senego.com/a-bakel-diomaye-faye-defend-le-decret-au-nom-des-hopitaux-et-des-inondations_2029457.html",
-   "domain": "senego.com",
-   "date": "20261129T213000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Diomaye Faye face aux Sénégalais : une interview très attendue dans un contexte politique sensible",
-   "url": "https://xalimasn.com/2026/11/29/diomaye-faye-face-aux-senegalais-une-interview-tres-attendue-dans-un-contexte-politique-sensible/",
-   "domain": "xalimasn.com",
-   "date": "20261129T213000Z",
-   "lang": "French"
-  },
-  {
-   "title": "​ Blocage Parlementaire : La FNCL Appelle Diomaye Faye à Dissoudre LAssemblée",
-   "url": "https://www.rewmi.com/blocage-parlementaire-la-fncl-appelle-diomaye-faye-a-dissoudre-lassemblee/",
-   "domain": "rewmi.com",
-   "date": "20261129T193000Z",
-   "lang": "French"
-  },
-  {
-   "title": "​ Blocage parlementaire : la FNCL appelle Diomaye Faye à dissoudre lAssemblée",
-   "url": "https://www.pressafrik.com/%E2%80%8B-Blocage-parlementaire-la-FNCL-appelle-Diomaye-Faye-a-dissoudre-l-Assemblee_a315261.html",
-   "domain": "pressafrik.com",
-   "date": "20261129T174500Z",
-   "lang": "French"
   }
  ],
  "articles_investors": []
