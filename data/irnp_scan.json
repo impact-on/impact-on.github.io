@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T13:52Z",
+ "generated": "2026-12-31T14:38Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -382,15 +382,15 @@
   {
    "q": "2026T4",
    "partial": true,
-   "articles": 1070,
-   "tone": -0.41,
-   "C": 76.2,
-   "I": 46.9,
+   "articles": 1127,
+   "tone": -0.4,
+   "C": 74.2,
+   "I": 47.5,
    "E": 36.3,
-   "M": 55.8,
+   "M": 55.5,
    "O": 24.4,
-   "T": 67.5,
-   "IRNP": 59.7
+   "T": 67.3,
+   "IRNP": 59.2
   }
  ],
  "weeks": [
@@ -685,59 +685,59 @@
   "frames": [
    {
     "name": "Dette et restructuration",
-    "last30": 8,
-    "prev30": 1,
+    "last30": 6,
+    "prev30": 2,
     "tone": null,
-    "share": 11.0,
-    "share_prev": 1.9
+    "share": 8.7,
+    "share_prev": 3.6
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 14,
+    "last30": 12,
     "prev30": 1,
     "tone": null,
-    "share": 19.2,
-    "share_prev": 1.9
+    "share": 17.4,
+    "share_prev": 1.8
    },
    {
     "name": "Notation et marchés",
     "last30": 4,
     "prev30": 0,
     "tone": null,
-    "share": 5.5,
+    "share": 5.8,
     "share_prev": 0.0
    },
    {
     "name": "Politique et institutions",
-    "last30": 25,
-    "prev30": 38,
+    "last30": 27,
+    "prev30": 41,
     "tone": null,
-    "share": 34.2,
-    "share_prev": 73.1
+    "share": 39.1,
+    "share_prev": 74.5
    },
    {
     "name": "Budget et fiscalité",
-    "last30": 9,
-    "prev30": 7,
+    "last30": 6,
+    "prev30": 6,
     "tone": null,
-    "share": 12.3,
-    "share_prev": 13.5
+    "share": 8.7,
+    "share_prev": 10.9
    },
    {
     "name": "Hydrocarbures et énergie",
-    "last30": 6,
+    "last30": 8,
     "prev30": 1,
     "tone": null,
-    "share": 8.2,
-    "share_prev": 1.9
+    "share": 11.6,
+    "share_prev": 1.8
    },
    {
     "name": "Investissement et croissance",
-    "last30": 6,
+    "last30": 5,
     "prev30": 1,
     "tone": null,
-    "share": 8.2,
-    "share_prev": 1.9
+    "share": 7.2,
+    "share_prev": 1.8
    },
    {
     "name": "Social et emploi",
@@ -745,16 +745,107 @@
     "prev30": 3,
     "tone": null,
     "share": 1.4,
-    "share_prev": 5.8
+    "share_prev": 5.5
    }
   ],
-  "tone_last30": 0.06,
-  "tone_prev30": -0.26,
-  "volume_last30": 270,
-  "titles_last30": 86,
-  "titles_prev30": 71
+  "tone_last30": 0.1,
+  "tone_prev30": -0.28,
+  "volume_last30": 302,
+  "titles_last30": 81,
+  "titles_prev30": 74
  },
  "articles": [
+  {
+   "title": "Sénégal : la croissance révisée à 7 , 4 % en 2025 , dopée par le pétrole et le gaz",
+   "url": "https://www.financialafrik.com/2026/12/31/senegal-croissance-pib-2025-74-hydrocarbures-ansd/",
+   "domain": "financialafrik.com",
+   "date": "20261231T131500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Prisons sénégalaises : 15 721 détenus en 2025 , une hausse de près de 35 % en quatre ans",
+   "url": "https://www.dakaractu.com/Prisons-senegalaises-15-721-detenus-en-2025-une-hausse-de-pres-de-35-en-quatre-ans_a279936.html",
+   "domain": "dakaractu.com",
+   "date": "20261231T124500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Assemblée nationale : Ayib Daffé accuse Diomaye Faye d « usurpation du pouvoir législatif » ",
+   "url": "https://www.seneweb.com/fr/news/Politique/assemblee-nationale-ayib-daffe-accuse-diomaye-faye-d-usurpation-du-pouvoir-legislatif_n_999007893.html",
+   "domain": "seneweb.com",
+   "date": "20261231T123000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Or , pétrole , gaz , Suisse et Mali : Radiographie du commerce extérieur sénégalais en 2026",
+   "url": "https://www.seneweb.com/fr/news/Economie/or-petrole-gaz-suisse-et-mali-radiographie-du-commerce-exterieur-senegalais-en-2026_n_999007892.html",
+   "domain": "seneweb.com",
+   "date": "20261231T123000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Location de lEtat - La Sogepa annonce le paiement de 23 , 35 milliards de FCFA aux bailleurs",
+   "url": "https://fr.allafrica.com/stories/202612310297.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261231T111500Z",
+   "lang": "French"
+  },
+  {
+   "title": "BRVM : Première cotation de lAPE Etat du Sénégal 02 / 2026",
+   "url": "https://www.lejecos.com/BRVM-Premiere-cotation-de-l-APE-Etat-du-Senegal-02-2026_a32127.html",
+   "domain": "lejecos.com",
+   "date": "20261231T101500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Revue de presse du 31 décembre 2026 : Sonko entendu à lOFNAC , 1 049 détenus graciés",
+   "url": "https://www.ndarinfo.com/Revue-de-presse-du-31-decembre-2026-Sonko-entendu-a-l-OFNAC-1-049-detenus-gracies_a47717.html",
+   "domain": "ndarinfo.com",
+   "date": "20261231T073000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Ÿš¨Rétro : Lâ€™année de tous les chocs politiques , Sonko , Diomaye , APRâ€¦ ce qui sest vraiment passé en 2026",
+   "url": "https://www.pressafrik.com/%F0%9F%9A%A8Retro-L-annee-de-tous-les-chocs-politiques-Sonko-Diomaye--APR-ce-qui-s-est-vraiment-passe-en-2026_a316966.html",
+   "domain": "pressafrik.com",
+   "date": "20261230T233000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Les députés adoptent à lunanimité une nouvelle loi dorientation agro - sylvo - pastorale et halieutique",
+   "url": "https://fr.allafrica.com/stories/202612300292.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261230T204500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Offre de 200 millions : Sonko devant lOFNAC après avoir jugé lenquête « mort - née » ",
+   "url": "https://lanouvelletribune.info/2026/12/offre-de-200-millions-sonko-devant-lofnac-apres-avoir-juge-lenquete-mort-nee/",
+   "domain": "lanouvelletribune.info",
+   "date": "20261230T191500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sonko et Faye face à la corruption en 2026 Afriquinfos",
+   "url": "http://www.afriquinfos.com/article/senegal-que-reproche-office-national-contre-la-fraude-a-ex-pm-sonko",
+   "domain": "afriquinfos.com",
+   "date": "20261230T170000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Souveraineté spatiale - Le pays veut valoriser ses propres données satellitaires avec  NINKI - NANKA  ",
+   "url": "https://fr.allafrica.com/stories/202612300234.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261230T143000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : LAPIX lance une plateforme dématérialisée pour la création dentreprises et la gestion des agréments",
+   "url": "https://fr.allafrica.com/stories/202612300253.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261230T143000Z",
+   "lang": "French"
+  },
   {
    "title": " « Il doit se taire » : Ousmane Sonko subit une attaque frontale à cause du FMI",
    "url": "https://www.senenews.com/actualites/il-doit-se-taire-ousmane-sonko-subit-une-attaque-frontale-a-cause-du-fmi_610917.html",
@@ -1230,132 +1321,6 @@
    "domain": "lemagazinedumanager.com",
    "date": "20261221T231500Z",
    "lang": "French"
-  },
-  {
-   "title": "Sénégal : Nouveau Code général des impôts - Elargir subtilement lassiette",
-   "url": "https://fr.allafrica.com/stories/202612140641.html",
-   "domain": "fr.allafrica.com",
-   "date": "20261214T174500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sénégal : Le FMI conditionne son prêt de 2 , 2 milliards de dollars à ladoption du budget 2027",
-   "url": "https://www.financialafrik.com/2026/12/11/senegal-le-fmi-conditionne-son-pret-de-22-milliards-de-dollars-a-ladoption-du-budget-2027/",
-   "domain": "financialafrik.com",
-   "date": "20261212T013000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Traité sur la haute mer : Le Sénégal ratifie laccord et obtient une voix à la COP1",
-   "url": "https://www.seneweb.com/fr/news/Politique/traite-sur-la-haute-mer-le-senegal-ratifie-laccord-et-obtient-une-voix-a-la-cop1_n_999006054.html",
-   "domain": "seneweb.com",
-   "date": "20261210T150000Z",
-   "lang": "French"
-  },
-  {
-   "title": "SANTÉ MENTALE DES FEMMES : Absa Faye interpelle les décideurs sur la dépression , la maternité et les violences",
-   "url": "https://www.seneweb.com/fr/news/Sante/sante-mentale-des-femmes-absa-faye-interpelle-les-decideurs-sur-la-depression-la-maternite-et-les-violences_n_999006052.html",
-   "domain": "seneweb.com",
-   "date": "20261210T150000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Senegal meter maker eyes West African growth - Shafaqna English | International Shia News & Fatwas",
-   "url": "https://en.shafaqna.com/498208/senegal-meter-maker-eyes-west-african-growth/",
-   "domain": "en.shafaqna.com",
-   "date": "20261209T063000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Télécommunications : Sonatel renforce sa présence en Gambie",
-   "url": "https://xalimasn.com/2026/12/08/telecommunications-sonatel-renforce-sa-presence-en-gambie/",
-   "domain": "xalimasn.com",
-   "date": "20261208T171500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Lutte sénégalaise : la fédération suspend les face - à - face après les incidents entre Siteu et Sa Thiès",
-   "url": "https://xalimasn.com/2026/12/08/lutte-senegalaise-la-federation-suspend-les-face-a-face-apres-les-incidents-entre-siteu-et-sa-thies/",
-   "domain": "xalimasn.com",
-   "date": "20261208T171500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Bruised hearts and resignation as residents of Senegalese town await survivors of deadly shipwreck – Winnipeg Free Press",
-   "url": "https://www.winnipegfreepress.com/world/2026/12/04/bruised-hearts-and-resignation-as-residents-of-senegalese-town-await-survivors-of-deadly-shipwreck",
-   "domain": "winnipegfreepress.com",
-   "date": "20261204T063000Z",
-   "lang": "English"
-  },
-  {
-   "title": "Hydrocarbures : le groupe Energean affiche ses ambitions dinvestissement au Sénégal",
-   "url": "https://www.leral.net/Hydrocarbures-le-groupe-Energean-affiche-ses-ambitions-d-investissement-au-Senegal_a412505.html",
-   "domain": "leral.net",
-   "date": "20261204T013000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Handicap au Sénégal : 7 , 3 % de la population concernés , de nouvelles mesures annoncées à Thiès",
-   "url": "https://www.leral.net/Handicap-au-Senegal-73-de-la-population-concernes-de-nouvelles-mesures-annoncees-a-Thies_a412506.html",
-   "domain": "leral.net",
-   "date": "20261204T013000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Des Mamelles à la Grande Côte : le Sénégal face au défi de sa souveraineté hydrique",
-   "url": "https://xalimasn.com/2026/12/03/des-mamelles-a-la-grande-cote-le-senegal-face-au-defi-de-sa-souverainete-hydrique/",
-   "domain": "xalimasn.com",
-   "date": "20261203T233000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Traitement de la dette sénégalaise : La Chine et la France prennent les choses en main",
-   "url": "https://www.senenews.com/actualites/economie/traitement-de-la-dette-senegalaise-la-chine-et-la-france-prennent-les-choses-en-main_608450.html",
-   "domain": "senenews.com",
-   "date": "20261203T023000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Oxfam plaide pour des financements concessionnels au dialogue énergétique de Dakar , les 1er et 2 décembre 2026",
-   "url": "https://senego.com/oxfam-plaide-pour-des-financements-concessionnels-au-dialogue-energetique-de-dakar-les-1er-et-2-decembre-2026_2030479.html",
-   "domain": "senego.com",
-   "date": "20261202T023000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Diomaye Faye nexclut pas de dissoudre lAssemblée , malgré sa rupture avec Sonko",
-   "url": "https://senego.com/diomaye-faye-nexclut-pas-de-dissoudre-lassemblee-malgre-sa-rupture-avec-sonko_2030412.html",
-   "domain": "senego.com",
-   "date": "20261201T213000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Traitement de la dette : Révélations sur les rendez - vous manqués du Sénégal en novembre",
-   "url": "https://www.senenews.com/actualites/economie/traitement-de-la-dette-revelations-sur-les-rendez-vous-manques-du-senegal-en-novembre_608302.html",
-   "domain": "senenews.com",
-   "date": "20261201T213000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Décret sur la LFR 2026 : pourquoi Amadou Ba donne raison à Diomaye Faye",
-   "url": "http://seneweb.com/fr/news/Politique/decret-sur-la-lfr-2026-pourquoi-amadou-ba-donne-raison-a-diomaye-faye_n_999005155.html",
-   "domain": "seneweb.com",
-   "date": "20261201T033000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sonko réclame des législatives anticipées pour viser plus de 60 % et préparer 2029",
-   "url": "https://senego.com/sonko-reclame-des-legislatives-anticipees-pour-viser-plus-de-60-et-preparer-2029_2029994.html",
-   "domain": "senego.com",
-   "date": "20261201T023000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Senegal President threatens to dissolve parliament amid budget deadlock and IMF talks",
-   "url": "https://kenya-today.com/report-senegal-president-threatens-to-dissolve-parliament-amid-budget-deadlock-and-imf-talks-35722/",
-   "domain": "kenya-today.com",
-   "date": "20261130T214500Z",
-   "lang": "English"
   }
  ],
  "articles_investors": []
