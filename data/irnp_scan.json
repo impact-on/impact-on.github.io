@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T14:38Z",
+ "generated": "2027-01-01T15:11Z",
  "source": "GDELT DOC 2.0 API (https://api.gdeltproject.org/api/v2/doc/doc)",
  "weights": {
   "T": 0.3,
@@ -107,28 +107,28 @@
  },
  "bounds": {
   "C": {
-   "mean": 0.27652815082507326,
-   "sd": 0.052991445871429774
+   "mean": 0.2805769540763997,
+   "sd": 0.05466402020362574
   },
   "I": {
-   "mean": 0.2668425584741269,
-   "sd": 0.08815634229652339
+   "mean": 0.26682252161281517,
+   "sd": 0.0858051295634599
   },
   "E": {
-   "mean": 0.8780277695649115,
-   "sd": 0.9637433689628387
+   "mean": 0.8341263810866659,
+   "sd": 0.9583650877756659
   },
   "M": {
-   "mean": 0.17383726294547713,
-   "sd": 0.03382665895476455
+   "mean": 0.17442027332265522,
+   "sd": 0.03302752745555084
   },
   "O": {
-   "mean": 0.2452658079649245,
-   "sd": 0.05282645853361235
+   "mean": 0.2405067334182803,
+   "sd": 0.05564831552141998
   },
   "T": {
-   "mean": -0.09824309067207673,
-   "sd": 0.431323809588095
+   "mean": -0.07289311994960275,
+   "sd": 0.4348575146471047
   }
  },
  "quarters": [
@@ -137,548 +137,561 @@
    "partial": false,
    "articles": 7942,
    "tone": -0.13,
-   "C": 32.7,
-   "I": 38.7,
-   "E": 48.6,
-   "M": 58.4,
-   "O": 36.0,
-   "T": 58.0,
-   "IRNP": 46.4
+   "C": 32.2,
+   "I": 38.4,
+   "E": 49.3,
+   "M": 58.3,
+   "O": 38.0,
+   "T": 57.1,
+   "IRNP": 46.1
   },
   {
    "q": "2022T2",
    "partial": false,
    "articles": 11225,
    "tone": -0.54,
-   "C": 42.0,
-   "I": 27.1,
-   "E": 47.9,
-   "M": 35.7,
-   "O": 30.9,
-   "T": 72.1,
-   "IRNP": 48.3
+   "C": 41.1,
+   "I": 26.5,
+   "E": 48.6,
+   "M": 35.1,
+   "O": 33.2,
+   "T": 71.1,
+   "IRNP": 47.7
   },
   {
    "q": "2022T3",
    "partial": false,
    "articles": 6352,
    "tone": -0.0,
-   "C": 37.6,
-   "I": 37.4,
-   "E": 44.5,
-   "M": 36.8,
-   "O": 43.0,
-   "T": 53.5,
-   "IRNP": 43.3
+   "C": 36.9,
+   "I": 37.1,
+   "E": 45.1,
+   "M": 36.2,
+   "O": 44.6,
+   "T": 52.6,
+   "IRNP": 42.8
   },
   {
    "q": "2022T4",
    "partial": false,
    "articles": 9730,
    "tone": 0.5,
-   "C": 44.6,
-   "I": 33.8,
-   "E": 56.3,
-   "M": 39.6,
-   "O": 56.8,
-   "T": 36.1,
-   "IRNP": 41.1
+   "C": 43.7,
+   "I": 33.3,
+   "E": 57.0,
+   "M": 39.1,
+   "O": 57.7,
+   "T": 35.4,
+   "IRNP": 40.7
   },
   {
    "q": "2023T1",
    "partial": false,
    "articles": 11726,
    "tone": -0.89,
-   "C": 91.0,
+   "C": 88.6,
    "I": 50.2,
-   "E": 52.0,
-   "M": 77.6,
-   "O": 25.3,
-   "T": 84.5,
-   "IRNP": 73.7
+   "E": 52.7,
+   "M": 78.0,
+   "O": 27.8,
+   "T": 83.4,
+   "IRNP": 72.9
   },
   {
    "q": "2023T2",
    "partial": false,
    "articles": 5079,
    "tone": -0.02,
-   "C": 53.1,
-   "I": 46.8,
-   "E": 83.1,
-   "M": 52.5,
-   "O": 40.3,
-   "T": 53.9,
-   "IRNP": 56.5
+   "C": 51.9,
+   "I": 46.7,
+   "E": 83.9,
+   "M": 52.2,
+   "O": 42.1,
+   "T": 53.0,
+   "IRNP": 56.0
   },
   {
    "q": "2023T3",
    "partial": false,
    "articles": 5187,
    "tone": 0.33,
-   "C": 43.9,
-   "I": 42.4,
-   "E": 83.3,
-   "M": 44.7,
-   "O": 64.1,
-   "T": 41.9,
-   "IRNP": 49.0
+   "C": 42.9,
+   "I": 42.2,
+   "E": 84.1,
+   "M": 44.3,
+   "O": 64.6,
+   "T": 41.1,
+   "IRNP": 48.5
   },
   {
    "q": "2023T4",
    "partial": false,
    "articles": 4342,
    "tone": 0.59,
-   "C": 42.3,
-   "I": 40.8,
-   "E": 73.0,
-   "M": 31.9,
-   "O": 63.7,
-   "T": 33.0,
-   "IRNP": 42.8
+   "C": 41.4,
+   "I": 40.6,
+   "E": 73.8,
+   "M": 31.2,
+   "O": 64.3,
+   "T": 32.3,
+   "IRNP": 42.3
   },
   {
    "q": "2024T1",
    "partial": false,
    "articles": 3924,
    "tone": -0.05,
-   "C": 33.0,
-   "I": 94.5,
-   "E": 62.9,
-   "M": 44.8,
-   "O": 39.3,
-   "T": 55.1,
-   "IRNP": 57.6
+   "C": 32.4,
+   "I": 95.7,
+   "E": 63.7,
+   "M": 44.4,
+   "O": 41.2,
+   "T": 54.2,
+   "IRNP": 57.5
   },
   {
    "q": "2024T2",
    "partial": false,
    "articles": 3649,
    "tone": 0.29,
-   "C": 36.0,
-   "I": 63.5,
-   "E": 40.4,
-   "M": 39.5,
-   "O": 53.7,
-   "T": 43.3,
-   "IRNP": 44.7
+   "C": 35.3,
+   "I": 63.9,
+   "E": 41.1,
+   "M": 39.0,
+   "O": 54.8,
+   "T": 42.5,
+   "IRNP": 44.4
   },
   {
    "q": "2024T3",
    "partial": false,
    "articles": 4902,
    "tone": 1.11,
-   "C": 48.6,
-   "I": 36.6,
-   "E": 36.3,
-   "M": 27.5,
-   "O": 90.3,
-   "T": 14.7,
-   "IRNP": 32.1
+   "C": 47.5,
+   "I": 36.3,
+   "E": 36.9,
+   "M": 26.7,
+   "O": 89.5,
+   "T": 14.1,
+   "IRNP": 31.6
   },
   {
    "q": "2024T4",
    "partial": false,
    "articles": 3966,
    "tone": 0.02,
-   "C": 53.1,
-   "I": 51.5,
-   "E": 41.6,
-   "M": 47.6,
-   "O": 48.6,
-   "T": 52.8,
-   "IRNP": 50.4
+   "C": 51.9,
+   "I": 51.6,
+   "E": 42.2,
+   "M": 47.3,
+   "O": 49.9,
+   "T": 51.9,
+   "IRNP": 49.9
   },
   {
    "q": "2025T1",
    "partial": false,
    "articles": 3198,
    "tone": 0.33,
-   "C": 57.2,
-   "I": 55.6,
-   "E": 39.7,
-   "M": 57.1,
-   "O": 57.9,
-   "T": 42.0,
-   "IRNP": 49.7
+   "C": 55.9,
+   "I": 55.8,
+   "E": 40.4,
+   "M": 57.0,
+   "O": 58.8,
+   "T": 41.2,
+   "IRNP": 49.3
   },
   {
    "q": "2025T2",
    "partial": false,
    "articles": 2989,
    "tone": 0.47,
-   "C": 40.9,
-   "I": 54.5,
-   "E": 40.2,
-   "M": 50.9,
-   "O": 57.8,
-   "T": 37.0,
-   "IRNP": 43.3
+   "C": 40.0,
+   "I": 54.6,
+   "E": 40.9,
+   "M": 50.7,
+   "O": 58.7,
+   "T": 36.3,
+   "IRNP": 43.0
   },
   {
    "q": "2025T3",
    "partial": false,
    "articles": 4601,
    "tone": -0.07,
-   "C": 40.1,
-   "I": 47.1,
-   "E": 41.5,
-   "M": 40.0,
-   "O": 57.0,
-   "T": 55.7,
-   "IRNP": 46.4
+   "C": 39.3,
+   "I": 47.0,
+   "E": 42.1,
+   "M": 39.5,
+   "O": 57.9,
+   "T": 54.8,
+   "IRNP": 45.9
   },
   {
    "q": "2025T4",
    "partial": false,
    "articles": 4736,
    "tone": 0.12,
-   "C": 53.4,
-   "I": 65.7,
-   "E": 42.5,
-   "M": 56.2,
-   "O": 60.9,
-   "T": 49.1,
-   "IRNP": 53.2
+   "C": 52.2,
+   "I": 66.2,
+   "E": 43.1,
+   "M": 56.0,
+   "O": 61.7,
+   "T": 48.2,
+   "IRNP": 52.8
   },
   {
    "q": "2026T1",
    "partial": false,
    "articles": 3378,
    "tone": 0.06,
-   "C": 74.3,
-   "I": 63.1,
-   "E": 38.8,
-   "M": 85.2,
-   "O": 46.7,
-   "T": 51.3,
-   "IRNP": 60.9
+   "C": 72.4,
+   "I": 63.5,
+   "E": 39.4,
+   "M": 85.7,
+   "O": 48.1,
+   "T": 50.4,
+   "IRNP": 60.4
   },
   {
    "q": "2026T2",
    "partial": false,
    "articles": 4804,
    "tone": -0.22,
-   "C": 67.7,
+   "C": 66.0,
    "I": 50.5,
-   "E": 41.0,
-   "M": 63.9,
-   "O": 40.4,
-   "T": 61.0,
-   "IRNP": 57.9
+   "E": 41.7,
+   "M": 64.0,
+   "O": 42.1,
+   "T": 60.1,
+   "IRNP": 57.3
   },
   {
    "q": "2026T3",
    "partial": false,
    "articles": 3739,
    "tone": -0.03,
-   "C": 58.6,
+   "C": 57.3,
    "I": 50.0,
-   "E": 36.3,
+   "E": 36.9,
    "M": 60.2,
-   "O": 37.5,
-   "T": 54.6,
-   "IRNP": 52.5
+   "O": 39.5,
+   "T": 53.6,
+   "IRNP": 52.0
   },
   {
    "q": "2026T4",
+   "partial": false,
+   "articles": 1186,
+   "tone": -0.41,
+   "C": 71.1,
+   "I": 49.9,
+   "E": 36.9,
+   "M": 55.0,
+   "O": 25.6,
+   "T": 66.6,
+   "IRNP": 58.8
+  },
+  {
+   "q": "2027T1",
    "partial": true,
-   "articles": 1127,
-   "tone": -0.4,
-   "C": 74.2,
-   "I": 47.5,
-   "E": 36.3,
-   "M": 55.5,
-   "O": 24.4,
-   "T": 67.3,
-   "IRNP": 59.2
+   "articles": 33,
+   "tone": 0.67,
+   "C": 6.3,
+   "I": 29.8,
+   "E": 36.9,
+   "M": 25.8,
+   "O": 34.2,
+   "T": 29.5,
+   "IRNP": 24.5
   }
  ],
  "weeks": [
   {
    "week": "2026-06-15",
    "articles": 437,
-   "C": 76.0,
+   "C": 74.1,
    "I": 48.2,
-   "E": 36.3,
-   "M": 63.2,
-   "O": 39.5,
-   "T": 56.2,
-   "IRNP": 57.3
+   "E": 36.9,
+   "M": 63.3,
+   "O": 41.3,
+   "T": 55.2,
+   "IRNP": 56.6
   },
   {
    "week": "2026-06-22",
    "articles": 346,
-   "C": 75.6,
-   "I": 46.4,
-   "E": 36.3,
+   "C": 73.7,
+   "I": 46.3,
+   "E": 36.9,
    "M": 100.0,
-   "O": 66.5,
-   "T": 36.7,
-   "IRNP": 54.6
+   "O": 67.0,
+   "T": 35.9,
+   "IRNP": 54.0
   },
   {
    "week": "2026-06-29",
    "articles": 126,
-   "C": 61.6,
-   "I": 24.9,
-   "E": 36.3,
-   "M": 57.4,
-   "O": 57.0,
-   "T": 43.3,
-   "IRNP": 44.6
+   "C": 60.1,
+   "I": 24.2,
+   "E": 36.9,
+   "M": 57.3,
+   "O": 57.9,
+   "T": 42.5,
+   "IRNP": 43.9
   },
   {
    "week": "2026-07-06",
    "articles": 425,
-   "C": 25.0,
-   "I": 37.8,
-   "E": 36.3,
+   "C": 24.7,
+   "I": 37.5,
+   "E": 36.9,
    "M": 100.0,
-   "O": 25.1,
-   "T": 50.4,
-   "IRNP": 44.4
+   "O": 27.7,
+   "T": 49.5,
+   "IRNP": 44.1
   },
   {
    "week": "2026-07-13",
    "articles": 411,
-   "C": 59.9,
-   "I": 52.2,
-   "E": 36.3,
-   "M": 42.0,
-   "O": 41.8,
-   "T": 42.1,
-   "IRNP": 47.7
+   "C": 58.5,
+   "I": 52.3,
+   "E": 36.9,
+   "M": 41.5,
+   "O": 43.5,
+   "T": 41.3,
+   "IRNP": 47.2
   },
   {
    "week": "2026-07-20",
    "articles": 334,
-   "C": 53.1,
-   "I": 59.1,
-   "E": 36.3,
-   "M": 30.0,
-   "O": 37.3,
-   "T": 40.3,
-   "IRNP": 45.6
+   "C": 51.9,
+   "I": 59.4,
+   "E": 36.9,
+   "M": 29.3,
+   "O": 39.2,
+   "T": 39.5,
+   "IRNP": 45.2
   },
   {
    "week": "2026-07-27",
    "articles": 399,
-   "C": 59.7,
-   "I": 63.9,
-   "E": 36.3,
-   "M": 45.2,
-   "O": 43.0,
-   "T": 57.6,
-   "IRNP": 55.0
+   "C": 58.3,
+   "I": 64.3,
+   "E": 36.9,
+   "M": 44.8,
+   "O": 44.6,
+   "T": 56.6,
+   "IRNP": 54.4
   },
   {
    "week": "2026-08-03",
    "articles": 296,
-   "C": 42.5,
+   "C": 41.6,
    "I": 50.6,
-   "E": 36.3,
-   "M": 95.8,
-   "O": 58.1,
-   "T": 33.9,
-   "IRNP": 45.9
+   "E": 36.9,
+   "M": 96.6,
+   "O": 58.9,
+   "T": 33.2,
+   "IRNP": 45.7
   },
   {
    "week": "2026-08-10",
    "articles": 258,
-   "C": 46.3,
-   "I": 55.4,
-   "E": 36.3,
-   "M": 57.1,
-   "O": 68.4,
-   "T": 33.8,
-   "IRNP": 43.9
+   "C": 45.3,
+   "I": 55.5,
+   "E": 36.9,
+   "M": 57.0,
+   "O": 68.8,
+   "T": 33.0,
+   "IRNP": 43.6
   },
   {
    "week": "2026-08-17",
    "articles": 328,
-   "C": 68.4,
-   "I": 84.0,
-   "E": 36.3,
-   "M": 45.9,
-   "O": 19.3,
-   "T": 85.2,
-   "IRNP": 69.5
+   "C": 66.7,
+   "I": 84.9,
+   "E": 36.9,
+   "M": 45.6,
+   "O": 22.2,
+   "T": 84.0,
+   "IRNP": 69.0
   },
   {
    "week": "2026-08-24",
    "articles": 231,
-   "C": 42.8,
-   "I": 47.3,
-   "E": 36.3,
-   "M": 74.7,
-   "O": 24.6,
-   "T": 68.0,
-   "IRNP": 53.5
+   "C": 41.9,
+   "I": 47.2,
+   "E": 36.9,
+   "M": 75.0,
+   "O": 27.2,
+   "T": 67.0,
+   "IRNP": 53.0
   },
   {
    "week": "2026-08-31",
    "articles": 358,
    "C": 100.0,
-   "I": 36.0,
-   "E": 36.3,
-   "M": 53.4,
-   "O": 13.7,
-   "T": 91.5,
-   "IRNP": 70.4
+   "I": 35.6,
+   "E": 36.9,
+   "M": 53.2,
+   "O": 16.8,
+   "T": 90.3,
+   "IRNP": 70.1
   },
   {
    "week": "2026-09-07",
    "articles": 268,
-   "C": 81.6,
-   "I": 33.8,
-   "E": 36.3,
-   "M": 73.8,
-   "O": 46.0,
-   "T": 58.6,
-   "IRNP": 57.6
+   "C": 79.5,
+   "I": 33.4,
+   "E": 36.9,
+   "M": 74.2,
+   "O": 47.5,
+   "T": 57.7,
+   "IRNP": 56.8
   },
   {
    "week": "2026-09-14",
    "articles": 40,
-   "C": 63.7,
-   "I": 55.6,
-   "E": 36.3,
-   "M": 6.2,
-   "O": 15.9,
-   "T": 58.1,
-   "IRNP": 50.5
+   "C": 62.2,
+   "I": 55.8,
+   "E": 36.9,
+   "M": 4.8,
+   "O": 18.9,
+   "T": 57.1,
+   "IRNP": 49.9
   },
   {
    "week": "2026-09-21",
    "articles": 257,
-   "C": 53.2,
-   "I": 29.8,
-   "E": 36.3,
-   "M": 31.6,
-   "O": 47.8,
-   "T": 39.8,
-   "IRNP": 39.8
+   "C": 52.0,
+   "I": 29.2,
+   "E": 36.9,
+   "M": 30.9,
+   "O": 49.2,
+   "T": 39.0,
+   "IRNP": 39.2
   },
   {
    "week": "2026-09-28",
    "articles": 153,
-   "C": 30.9,
-   "I": 45.7,
-   "E": 36.3,
-   "M": 30.9,
-   "O": 62.0,
-   "T": 26.9,
-   "IRNP": 33.5
+   "C": 30.4,
+   "I": 45.6,
+   "E": 36.9,
+   "M": 30.2,
+   "O": 62.7,
+   "T": 26.2,
+   "IRNP": 33.1
   },
   {
    "week": "2026-10-12",
    "articles": 135,
    "C": 100.0,
-   "I": 53.8,
-   "E": 36.3,
-   "M": 81.3,
-   "O": 16.1,
-   "T": 58.2,
-   "IRNP": 66.8
+   "I": 53.9,
+   "E": 36.9,
+   "M": 81.8,
+   "O": 19.1,
+   "T": 57.3,
+   "IRNP": 66.7
   },
   {
    "week": "2026-10-19",
    "articles": 384,
-   "C": 78.6,
-   "I": 40.9,
-   "E": 36.3,
-   "M": 69.9,
-   "O": 15.1,
-   "T": 69.7,
-   "IRNP": 61.2
+   "C": 76.6,
+   "I": 40.7,
+   "E": 36.9,
+   "M": 70.1,
+   "O": 18.2,
+   "T": 68.7,
+   "IRNP": 60.4
   },
   {
    "week": "2026-11-02",
    "articles": 45,
-   "C": 97.5,
+   "C": 95.0,
    "I": 50.0,
-   "E": 36.3,
-   "M": 51.7,
-   "O": 18.2,
-   "T": 89.4,
-   "IRNP": 71.8
+   "E": 36.9,
+   "M": 51.5,
+   "O": 21.1,
+   "T": 88.2,
+   "IRNP": 70.9
   },
   {
    "week": "2026-11-09",
    "articles": 22,
-   "C": 61.8,
-   "I": 27.8,
-   "E": 36.3,
-   "M": 13.2,
-   "O": 6.2,
-   "T": 88.8,
-   "IRNP": 54.4
+   "C": 60.3,
+   "I": 27.2,
+   "E": 36.9,
+   "M": 12.1,
+   "O": 9.7,
+   "T": 87.6,
+   "IRNP": 53.5
   },
   {
    "week": "2026-11-16",
    "articles": 26,
-   "C": 80.6,
-   "I": 17.7,
-   "E": 36.3,
+   "C": 78.5,
+   "I": 16.8,
+   "E": 36.9,
    "M": 100.0,
-   "O": 24.0,
-   "T": 39.5,
-   "IRNP": 51.0
+   "O": 26.6,
+   "T": 38.7,
+   "IRNP": 50.1
   },
   {
    "week": "2026-11-23",
    "articles": 151,
-   "C": 65.5,
-   "I": 38.4,
-   "E": 36.3,
-   "M": 28.7,
-   "O": 14.2,
-   "T": 79.6,
-   "IRNP": 56.2
+   "C": 63.9,
+   "I": 38.1,
+   "E": 36.9,
+   "M": 27.9,
+   "O": 17.3,
+   "T": 78.5,
+   "IRNP": 55.5
   },
   {
    "week": "2026-11-30",
    "articles": 41,
-   "C": 82.2,
-   "I": 33.6,
-   "E": 36.3,
+   "C": 80.1,
+   "I": 33.2,
+   "E": 36.9,
    "M": 100.0,
-   "O": 49.6,
-   "T": 72.8,
-   "IRNP": 64.6
+   "O": 50.9,
+   "T": 71.7,
+   "IRNP": 63.7
   },
   {
    "week": "2026-12-07",
    "articles": 12,
-   "C": 18.9,
-   "I": 33.0,
-   "E": 36.3,
-   "M": 46.8,
-   "O": 51.3,
-   "T": 29.7,
-   "IRNP": 30.4
+   "C": 18.7,
+   "I": 32.5,
+   "E": 36.9,
+   "M": 46.5,
+   "O": 52.6,
+   "T": 29.0,
+   "IRNP": 30.1
   },
   {
    "week": "2026-12-14",
    "articles": 11,
    "C": 0.0,
-   "I": 4.6,
-   "E": 36.3,
+   "I": 3.4,
+   "E": 36.9,
    "M": 0.0,
    "O": 100.0,
    "T": 0.0,
-   "IRNP": 6.4
+   "IRNP": 6.2
   },
   {
    "week": "2026-12-21",
    "articles": 55,
-   "C": 79.8,
+   "C": 77.8,
    "I": 47.9,
-   "E": 36.3,
-   "M": 37.4,
-   "O": 6.2,
-   "T": 76.0,
-   "IRNP": 61.5
+   "E": 36.9,
+   "M": 36.8,
+   "O": 9.7,
+   "T": 74.9,
+   "IRNP": 60.7
   }
  ],
  "narrative": {
@@ -686,75 +699,327 @@
    {
     "name": "Dette et restructuration",
     "last30": 6,
-    "prev30": 2,
+    "prev30": 1,
     "tone": null,
-    "share": 8.7,
-    "share_prev": 3.6
+    "share": 9.1,
+    "share_prev": 1.9
    },
    {
     "name": "FMI et bailleurs",
-    "last30": 12,
+    "last30": 6,
     "prev30": 1,
     "tone": null,
-    "share": 17.4,
-    "share_prev": 1.8
+    "share": 9.1,
+    "share_prev": 1.9
    },
    {
     "name": "Notation et marchés",
-    "last30": 4,
+    "last30": 5,
     "prev30": 0,
     "tone": null,
-    "share": 5.8,
+    "share": 7.6,
     "share_prev": 0.0
    },
    {
     "name": "Politique et institutions",
-    "last30": 27,
-    "prev30": 41,
+    "last30": 24,
+    "prev30": 40,
     "tone": null,
-    "share": 39.1,
-    "share_prev": 74.5
+    "share": 36.4,
+    "share_prev": 75.5
    },
    {
     "name": "Budget et fiscalité",
     "last30": 6,
     "prev30": 6,
     "tone": null,
-    "share": 8.7,
-    "share_prev": 10.9
+    "share": 9.1,
+    "share_prev": 11.3
    },
    {
     "name": "Hydrocarbures et énergie",
-    "last30": 8,
-    "prev30": 1,
-    "tone": null,
-    "share": 11.6,
-    "share_prev": 1.8
-   },
-   {
-    "name": "Investissement et croissance",
     "last30": 5,
     "prev30": 1,
     "tone": null,
-    "share": 7.2,
-    "share_prev": 1.8
+    "share": 7.6,
+    "share_prev": 1.9
+   },
+   {
+    "name": "Investissement et croissance",
+    "last30": 11,
+    "prev30": 1,
+    "tone": null,
+    "share": 16.7,
+    "share_prev": 1.9
    },
    {
     "name": "Social et emploi",
-    "last30": 1,
+    "last30": 3,
     "prev30": 3,
     "tone": null,
-    "share": 1.4,
-    "share_prev": 5.5
+    "share": 4.5,
+    "share_prev": 5.7
    }
   ],
-  "tone_last30": 0.1,
-  "tone_prev30": -0.28,
-  "volume_last30": 302,
-  "titles_last30": 81,
-  "titles_prev30": 74
+  "tone_last30": 0.16,
+  "tone_prev30": -0.31,
+  "volume_last30": 378,
+  "titles_last30": 87,
+  "titles_prev30": 72
  },
  "articles": [
+  {
+   "title": "Sénégal : Plan pour la jeunesse - La phase durgence commencera le 1er février 2027",
+   "url": "https://fr.allafrica.com/stories/202701010100.html",
+   "domain": "fr.allafrica.com",
+   "date": "20270101T140000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Finances publiques - 740 milliards de FCFA décaissés pour soutenir la relance économique",
+   "url": "https://fr.allafrica.com/stories/202701010106.html",
+   "domain": "fr.allafrica.com",
+   "date": "20270101T131500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Traitement de la dette et nouvelles recettes : le plan de bataille du Sénégal pour 2027",
+   "url": "https://www.pressafrik.com/Traitement-de-la-dette-et-nouvelles-recettes-le-plan-de-bataille-du-Senegal-pour-2027_a317029.html",
+   "domain": "pressafrik.com",
+   "date": "20270101T130000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Senegal moves business registration and investment approvals online – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2027/01/01/senegal-moves-business-registration-and-investment-approvals-online-9/",
+   "domain": "ghanamma.com",
+   "date": "20270101T124500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Follia col morto a Catania : molotov e spari in un ristorante , colpiti tre senegalesi",
+   "url": "https://www.secoloditalia.it/2027/01/follia-col-morto-a-catania-molotov-e-spari-in-un-ristorante-a-capodanno-colpiti-tre-senegalesi/",
+   "domain": "secoloditalia.it",
+   "date": "20270101T123000Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "Senegal moves business registration and investment approvals online – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2027/01/01/senegal-moves-business-registration-and-investment-approvals-online-8/",
+   "domain": "ghanamma.com",
+   "date": "20270101T123000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Senegal moves business registration and investment approvals online – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2027/01/01/senegal-moves-business-registration-and-investment-approvals-online-7/",
+   "domain": "ghanamma.com",
+   "date": "20270101T121500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Actualité du Sénégal : lessentiel de ce vendredi 1 janvier 2027",
+   "url": "https://www.senenews.com/essentiel-du-jour/actualite-senegal-1-janvier-2027_611107.html",
+   "domain": "senenews.com",
+   "date": "20270101T120000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Da Dakar allattenzione dei top club europei : lascesa di Ibrahima Dione , il  Vampiro  ",
+   "url": "https://www.tuttomercatoweb.com/calciomercato/dakar-attenzione-top-club-europei-ascesa-ibrahima-dione-vampiro-2308764",
+   "domain": "tuttomercatoweb.com",
+   "date": "20270101T120000Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "Senegal moves business registration and investment approvals online – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2027/01/01/senegal-moves-business-registration-and-investment-approvals-online-5/",
+   "domain": "ghanamma.com",
+   "date": "20270101T114500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Senegal moves business registration and investment approvals online – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2027/01/01/senegal-moves-business-registration-and-investment-approvals-online-4/",
+   "domain": "ghanamma.com",
+   "date": "20270101T113000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Sénégal : Agro - sylvo - pastorale et halieutique - Les nouvelles ambitions du secteur primaire",
+   "url": "https://fr.allafrica.com/stories/202701010058.html",
+   "domain": "fr.allafrica.com",
+   "date": "20270101T110000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Économie productive - Mines , agriculture et industrie au service de la création demplois",
+   "url": "https://fr.allafrica.com/stories/202701010105.html",
+   "domain": "fr.allafrica.com",
+   "date": "20270101T110000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : Accord avec le FMI - Le Chef de lEtat annonce un décaissement de 740 milliards de FCFA",
+   "url": "https://fr.allafrica.com/stories/202701010098.html",
+   "domain": "fr.allafrica.com",
+   "date": "20270101T110000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Prima lancia una molotov , poi spara su un ristorante etnico : feriti tre senegalesi a Catania",
+   "url": "https://www.secoloditalia.it/2027/01/prima-lancia-una-molotov-poi-spara-su-un-ristorante-etnico-feriti-tre-senegalesi-a-catania/",
+   "domain": "secoloditalia.it",
+   "date": "20270101T104500Z",
+   "lang": "Italian"
+  },
+  {
+   "title": "Senegal moves business registration and investment approvals online – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2027/01/01/senegal-moves-business-registration-and-investment-approvals-online-3/",
+   "domain": "ghanamma.com",
+   "date": "20270101T103000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Senegal moves business registration and investment approvals online – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2027/01/01/senegal-moves-business-registration-and-investment-approvals-online/",
+   "domain": "ghanamma.com",
+   "date": "20270101T100000Z",
+   "lang": "English"
+  },
+  {
+   "title": "Discours à la Nation : Bassirou Diomaye Faye trace la voie dun Sénégal résilient , solidaire et tourné vers lavenir – Senepeople",
+   "url": "https://senepeople.com/2027/01/01/discours-a-la-nation-bassirou-diomaye-faye-trace-la-voie-dun-senegal-resilient-solidaire-et-tourne-vers-lavenir/",
+   "domain": "senepeople.com",
+   "date": "20270101T040000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Senegal Has Not Found Missing Migrant Boat",
+   "url": "https://www.riotimesonline.com/senegal-has-not-found-missing-migrant-boat/",
+   "domain": "riotimesonline.com",
+   "date": "20270101T001500Z",
+   "lang": "English"
+  },
+  {
+   "title": "Revue de presse : le Sénégal entre dans 2027 avec une crise institutionnelle et de grandes attentes",
+   "url": "https://xalimasn.com/2026/12/31/revue-de-presse-le-senegal-entre-dans-2027-avec-une-crise-institutionnelle-et-de-grandes-attentes/",
+   "domain": "xalimasn.com",
+   "date": "20270101T000000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Les 740 milliards annoncés par Diomaye Faye : les Sénégalais ont le droit de savoir",
+   "url": "https://xalimasn.com/2026/12/31/les-740-milliards-annonces-par-diomaye-faye-les-senegalais-ont-le-droit-de-savoir/",
+   "domain": "xalimasn.com",
+   "date": "20270101T000000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Intelligence artificielle et numérique : le Sénégal peut - il devenir autre chose quun marché de consommateurs ? ",
+   "url": "https://xalimasn.com/2026/12/31/intelligence-artificielle-et-numerique-le-senegal-peut-il-devenir-autre-chose-quun-marche-de-consommateurs/",
+   "domain": "xalimasn.com",
+   "date": "20270101T000000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Message à la Nation : Diomaye Faye annonce 740 milliards de FCFA pour la dette intérieure",
+   "url": "https://www.ndarinfo.com/Message-a-la-Nation-Diomaye-Faye-annonce-740-milliards-de-FCFA-pour-la-dette-interieure_a47727.html",
+   "domain": "ndarinfo.com",
+   "date": "20261231T223000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Programme du FMI : Le président Bassirou Diomaye Faye répond à Ousmane Sonko",
+   "url": "https://www.senenews.com/actualites/programme-du-fmi-le-president-bassirou-diomaye-faye-repond-a-ousmane-sonko_611099.html",
+   "domain": "senenews.com",
+   "date": "20261231T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": "ADRESSE À LA NATION DE S . E . M . BASSIROU DIOMAYE DIAKHAR FAYE DU 31 DÉCEMBRE 2026",
+   "url": "https://www.dakaractu.com/ADRESSE-A-LA-NATION-DE-S-E-M-BASSIROU-DIOMAYE-DIAKHAR-FAYE-DU-31-DECEMBRE-2026_a279962.html",
+   "domain": "dakaractu.com",
+   "date": "20261231T213000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Lintégralité du discours du président Bassirou Diomaye Faye à loccasion du Nouvel an",
+   "url": "https://www.pressafrik.com/L-integralite-du-discours-du-president-Bassirou-Diomaye-Faye-a-l-occasion-du-Nouvel-an_a317013.html",
+   "domain": "pressafrik.com",
+   "date": "20261231T210000Z",
+   "lang": "French"
+  },
+  {
+   "title": "LA DÉMOCRATIE À LA CROISÉE DES CHEMINS : LE SÉNÉGAL FACE AU CURRICULUM CACHÉ DE LORDRE MONDIAL PAR BOUBACAR TALL",
+   "url": "https://xalimasn.com/2026/12/31/la-democratie-a-la-croisee-des-chemins-le-senegal-face-au-curriculum-cache-de-lordre-mondial-par-boubacar-tall/",
+   "domain": "xalimasn.com",
+   "date": "20261231T191500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Affaire Sonko : à qui profite la fuite et qui tient réellement les commandes de l  État ? ",
+   "url": "https://xalimasn.com/2026/12/31/affaire-sonko-a-qui-profite-la-fuite-et-qui-tient-reellement-les-commandes-de-letat/",
+   "domain": "xalimasn.com",
+   "date": "20261231T191500Z",
+   "lang": "French"
+  },
+  {
+   "title": " [ Entretien ] – Kaolack : Moussa Fall dénonce la crise politique au Sénégal , pointe les maux de la commune et réaffirme sa candidature sous la bannière de la coalition And Liggeey Gox yi",
+   "url": "https://www.dakaractu.com/Entretien-Kaolack-Moussa-Fall-denonce-la-crise-politique-au-Senegal-pointe-les-maux-de-la-commune-et-reaffirme-sa_a279948.html",
+   "domain": "dakaractu.com",
+   "date": "20261231T170000Z",
+   "lang": "French"
+  },
+  {
+   "title": "Lemprunt obligataire de l  État du Sénégal fait son entrée à la cote de la BRVM",
+   "url": "https://www.seneweb.com/fr/news/Economie/lemprunt-obligataire-de-letat-du-senegal-fait-son-entree-a-la-cote-de-la-brvm_n_999007911.html",
+   "domain": "seneweb.com",
+   "date": "20261231T163000Z",
+   "lang": "French"
+  },
+  {
+   "title": "​Accusations de corruption contre Mansour Faye : une plainte annoncée , la classe politique réclame la vérité",
+   "url": "https://www.pressafrik.com/%E2%80%8BAccusations-de-corruption-contre-Mansour-Faye-une-plainte-annoncee-la-classe-politique-reclame-la-verite_a316992.html",
+   "domain": "pressafrik.com",
+   "date": "20261231T154500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Diomaye qui raye Pastef – Lequotidien – Journal dinformation Générale",
+   "url": "https://lequotidien.sn/diomaye-qui-raye-pastef/",
+   "domain": "lequotidien.sn",
+   "date": "20261231T151500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Discours à la Nation : Diomaye Faye face au bilan de ses propres engagements",
+   "url": "https://xalimasn.com/2026/12/31/discours-a-la-nation-diomaye-faye-face-au-bilan-de-ses-propres-engagements/",
+   "domain": "xalimasn.com",
+   "date": "20261231T144500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : derrière les chiffres de la croissance , une prospérité encore inégalement partagée",
+   "url": "https://xalimasn.com/2026/12/31/senegal-derriere-les-chiffres-de-la-croissance-une-prosperite-encore-inegalement-partagee/",
+   "domain": "xalimasn.com",
+   "date": "20261231T144500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : BRVM - Première cotation de lAPE Etat du Sénégal 02 / 2026",
+   "url": "https://fr.allafrica.com/stories/202612310453.html",
+   "domain": "fr.allafrica.com",
+   "date": "20261231T144500Z",
+   "lang": "French"
+  },
+  {
+   "title": "Sénégal : lAssemblée exige à lunanimité le retrait du décret sur le budget 2027",
+   "url": "https://lanouvelletribune.info/2026/12/senegal-lassemblee-exige-a-lunanimite-le-retrait-du-decret-sur-le-budget-2027/",
+   "domain": "lanouvelletribune.info",
+   "date": "20261231T134500Z",
+   "lang": "French"
+  },
   {
    "title": "Sénégal : la croissance révisée à 7 , 4 % en 2025 , dopée par le pétrole et le gaz",
    "url": "https://www.financialafrik.com/2026/12/31/senegal-croissance-pib-2025-74-hydrocarbures-ansd/",
@@ -1110,216 +1375,6 @@
    "url": "https://lanouvelletribune.info/2026/12/gazoduc-face-a-lalgerie-le-maroc-mise-dabord-sur-le-senegal-et-la-mauritanie/",
    "domain": "lanouvelletribune.info",
    "date": "20261228T170000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sénégal : Douanes - La digitalisation , un levier de mobilisation des recettes",
-   "url": "https://fr.allafrica.com/stories/202612280196.html",
-   "domain": "fr.allafrica.com",
-   "date": "20261228T120000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Après laccord du FMI , le Sénégal doit négocier un allègement massif de sa dette",
-   "url": "https://www.latribune.fr/article/afrique/45496877326727/apres-l-accord-du-fmi-le-senegal-doit-negocier-un-allegement-massif-de-sa-dette",
-   "domain": "latribune.fr",
-   "date": "20261228T111500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Netflix , Amazon , Qatar Airways … Khaby Lame traîné en justice à Dakar pour une affaire de contrats de 2 , 77 milliards de FCFA",
-   "url": "https://www.dakaractu.com/Netflix-Amazon-Qatar-Airways-Khaby-Lame-traine-en-justice-a-Dakar-pour-une-affaire-de-contrats-de-277-milliards-de_a279744.html",
-   "domain": "dakaractu.com",
-   "date": "20261228T110000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Actualité du Sénégal : lessentiel de ce lundi 28 décembre 2026",
-   "url": "https://www.senenews.com/essentiel-du-jour/actualite-senegal-28-decembre-2026_610739.html",
-   "domain": "senenews.com",
-   "date": "20261228T103000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Revue de presse du 28 décembre 2026 : le Code des impôts en plénière , Mimi Touré presse Sonko",
-   "url": "https://www.ndarinfo.com/Revue-de-presse-du-28-decembre-2026-le-Code-des-impots-en-pleniere-Mimi-Toure-presse-Sonko_a47688.html",
-   "domain": "ndarinfo.com",
-   "date": "20261228T074500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Yulia Rachinsky - Spivakov , nouvelle ambassadrice dIsraël au Sénégal , au cœur dune polémique",
-   "url": "https://senego.com/yulia-rachinsky-spivakov-nouvelle-ambassadrice-disrael-au-senegal-au-coeur-dune-polemique_2039430.html",
-   "domain": "senego.com",
-   "date": "20261228T073000Z",
-   "lang": "French"
-  },
-  {
-   "title": "La Matinale Senego : Cheikh Bara charge Diomaye , Cheikh Dieng réclame laudition de Sonko",
-   "url": "https://senego.com/la-matinale-senego-cheikh-bara-charge-diomaye-cheikh-dieng-reclame-laudition-de-sonko_2039423.html",
-   "domain": "senego.com",
-   "date": "20261228T073000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Alain Diouf : la vision Sénégal 2050 reste la même , sa mise en œuvre change",
-   "url": "https://senego.com/alain-diouf-la-vision-senegal-2050-reste-la-meme-sa-mise-en-oeuvre-change_2039358.html",
-   "domain": "senego.com",
-   "date": "20261228T023000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Juan Francisco Siverio :  Un joven senegalés llega en cayuco a Canarias y acaba siendo alcalde de París  ",
-   "url": "https://diariodeavisos.elespanol.com/2026/12/juan-francisco-siverio-joven-senegales-canarias-paris/",
-   "domain": "diariodeavisos.elespanol.com",
-   "date": "20261228T023000Z",
-   "lang": "Spanish"
-  },
-  {
-   "title": "FMI : la croissance du Sénégal tomberait à 2 , 7 % en 2027 avec le recul des hydrocarbures",
-   "url": "https://senego.com/fmi-la-croissance-du-senegal-tomberait-a-27-en-2027-avec-le-recul-des-hydrocarbures_2039374.html",
-   "domain": "senego.com",
-   "date": "20261228T023000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sénégal : le secteur primaire gagne 1 %, le PIB avance de 0 , 1 % ",
-   "url": "https://senego.com/senegal-le-secteur-primaire-gagne-1-le-pib-avance-de-01_2039309.html",
-   "domain": "senego.com",
-   "date": "20261227T214500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Enquête De LOFNAC Sur Ousmane Sonko : Cheikh Dieng Dénonce Un Calendrier Suspect Et Réclame La Transparence",
-   "url": "https://www.rewmi.com/enquete-de-lofnac-sur-ousmane-sonko-cheikh-dieng-denonce-un-calendrier-suspect-et-reclame-la-transparence/",
-   "domain": "rewmi.com",
-   "date": "20261227T190000Z",
-   "lang": "French"
-  },
-  {
-   "title": "2 milliards de dollars à environ 1 , 3 % : Ce que le FMI accorde au Sénégal et à quel prix … ",
-   "url": "https://www.dakaractu.com/2-milliards-de-dollars-a-environ-13-Ce-que-le-FMI-accorde-au-Senegal-et-a-quel-prix_a279722.html",
-   "domain": "dakaractu.com",
-   "date": "20261227T160000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Entretien / Khouraïchi Thiam à fond dans ses ambitions municipales : « Je connais Dakar mieux que quiconque … » ",
-   "url": "https://www.dakaractu.com/Entretien-Khouraichi-Thiam-a-fond-dans-ses-ambitions-municipales-Je-connais-Dakar-mieux-que-quiconque_a279721.html",
-   "domain": "dakaractu.com",
-   "date": "20261227T160000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Politique : Ousmane Noël Dieng alerte Diomaye sur la faiblesse de Kiiraay à Kaolack et appelle à une ouverture politique à Rahma , Bitèye et Mariama Sarr",
-   "url": "https://www.dakaractu.com/Politique-Ousmane-Noel-Dieng-alerte-Diomaye-sur-la-faiblesse-de-Kiiraay-a-Kaolack-et-appelle-a-une-ouverture-politique-a_a279716.html",
-   "domain": "dakaractu.com",
-   "date": "20261227T160000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Senegal vatandaşı Cissé , Gazzede zulme karşı Müslümanlara birlik çağrısı yaptı",
-   "url": "https://www.haberler.com/yerel/senegal-vatandasi-cisse-gazze-de-zulme-karsi-20565346-haberi/",
-   "domain": "haberler.com",
-   "date": "20261227T064500Z",
-   "lang": "Turkish"
-  },
-  {
-   "title": "Parcelles : Fifi Diakhaté charge Sonko , dénonce une « corruption parlementaire » et réclame la majorité pour Diomaye",
-   "url": "http://www.seneweb.com/fr/news/Politique/parcelles-fifi-diakhate-charge-sonko-denonce-une-corruption-parlementaire-et-reclame-la-majorite-pour-diomaye_n_999007505.html",
-   "domain": "seneweb.com",
-   "date": "20261227T024500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Parcelles : Fifi Diakhaté charge Sonko , dénonce une « corruption parlementaire » et réclame la majorité pour Diomaye",
-   "url": "https://www.seneweb.com/fr/news/Politique/parcelles-fifi-diakhate-charge-sonko-denonce-une-corruption-parlementaire-et-reclame-la-majorite-pour-diomaye_n_999007505.html",
-   "domain": "seneweb.com",
-   "date": "20261227T020000Z",
-   "lang": "French"
-  },
-  {
-   "title": " [ LET DIT TÔT DO . N . G ] L  ÉCO DES SAVANES , FMI  IN ZE POCKET ! : LES SÉNÉGALAIS PEUVENT - ILS ENFIN VOIR  LA VIE EN ROSE  SUR TROIS ANS ? ( Par Ousseynou Nar Gueye , Président , NRJ ) ",
-   "url": "https://www.seneweb.com/fr/news/Contribution/let-dit-tot-dong-leco-des-savanes-fmi-in-ze-pocket-les-senegalais-peuvent-ils-enfin-voir-la-vie-en-rose-sur-trois-ans-par-ousseynou-nar-gueye-president-nrj_n_999007502.html",
-   "domain": "seneweb.com",
-   "date": "20261227T020000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Parcelles : Fifi Diakhaté charge Sonko , dénonce une « corruption parlementaire » et réclame la majorité pour Diomaye",
-   "url": "http://seneweb.com/fr/news/Politique/parcelles-fifi-diakhate-charge-sonko-denonce-une-corruption-parlementaire-et-reclame-la-majorite-pour-diomaye_n_999007505.html",
-   "domain": "seneweb.com",
-   "date": "20261227T020000Z",
-   "lang": "French"
-  },
-  {
-   "title": "Le Sénégal termine 2026 avec 44 milliards F CFA dans le marché financier",
-   "url": "https://www.senenews.com/actualites/le-senegal-termine-2026-avec-44-milliards-f-cfa-dans-le-marche-financier_610696.html",
-   "domain": "senenews.com",
-   "date": "20261227T014500Z",
-   "lang": "French"
-  },
-  {
-   "title": " « Corruption parlementaire » : Fifi Diakhaté attaque la majorité de Sonko et vante laccord avec le FMI",
-   "url": "https://www.senenews.com/actualites/corruption-parlementaire-fifi-diakhate-attaque-la-majorite-de-sonko-et-vante-laccord-avec-le-fmi_610700.html",
-   "domain": "senenews.com",
-   "date": "20261227T014500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sénégal : Ousmane Sonko réagit à louverture de lenquête anti - corruption à son encontre",
-   "url": "https://fr.allafrica.com/stories/202612250014.html",
-   "domain": "fr.allafrica.com",
-   "date": "20261225T101500Z",
-   "lang": "French"
-  },
-  {
-   "title": "SENEGAL - FMI : Recalibrage Economique et Clarification Politique",
-   "url": "https://xalimasn.com/2026/12/24/senegal-fmi-recalibrage-economique-et-clarification-politique/",
-   "domain": "xalimasn.com",
-   "date": "20261224T164500Z",
-   "lang": "French"
-  },
-  {
-   "title": "OFNAC : Sonko livre ses informations , renvoie la balle à linstitution et prépare son « Tera meeting » du 2 janvier",
-   "url": "https://xalimasn.com/2026/12/24/ofnac-sonko-livre-ses-informations-renvoie-la-balle-a-linstitution-et-prepare-son-tera-meeting-du-2-janvier/",
-   "domain": "xalimasn.com",
-   "date": "20261224T164500Z",
-   "lang": "French"
-  },
-  {
-   "title": "De la corruption à la diffamation : le risque dune nouvelle bataille judiciaire autour dOusmane Sonko",
-   "url": "https://xalimasn.com/2026/12/24/de-la-corruption-a-la-diffamation-le-risque-dune-nouvelle-bataille-judiciaire-autour-dousmane-sonko/",
-   "domain": "xalimasn.com",
-   "date": "20261224T164500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Soutien à l  énergie et à lagriculture La Bad accorde un prêt de 196 , 7 milliards de FCFA au Sénégal",
-   "url": "https://www.lejecos.com/Soutien-a-l-energie-et-a-l-agriculture-La-Bad-accorde-un-pret-de-1967-milliards-de-FCFA-au-Senegal_a32093.html",
-   "domain": "lejecos.com",
-   "date": "20261224T011500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Accord avec le FMI : Ousmane Sonko prendra la parole ce mardi à 17 heures",
-   "url": "https://xalimasn.com/2026/12/22/accord-avec-le-fmi-ousmane-sonko-prendra-la-parole-ce-mardi-a-17-heures/",
-   "domain": "xalimasn.com",
-   "date": "20261222T181500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Accord avec le FMI : Diomaye revendique la souveraineté du programme et promet de protéger les acquis sociaux",
-   "url": "https://xalimasn.com/2026/12/22/accord-avec-le-fmi-diomaye-revendique-la-souverainete-du-programme-et-promet-de-proteger-les-acquis-sociaux/",
-   "domain": "xalimasn.com",
-   "date": "20261222T181500Z",
-   "lang": "French"
-  },
-  {
-   "title": "Sénégal / Dette interne : Promesse présidentielle autour du calendrier de règlement de la dette de lEtat au titre de lannée 2026 – Le Magazine du Manager",
-   "url": "https://lemagazinedumanager.com/29060-senegal-dette-interne-promesse-presidentielle-autour-du-calendrier-de-reglement-de-la-dette-de-letat-au-titre-de-lannee-2026.html",
-   "domain": "lemagazinedumanager.com",
-   "date": "20261221T231500Z",
    "lang": "French"
   }
  ],

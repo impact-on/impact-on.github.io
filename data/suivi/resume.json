@@ -1,10 +1,10 @@
 {
- "dernier_scan": "2026-12-31",
- "total": 232,
+ "dernier_scan": "2027-01-01",
+ "total": 268,
  "depuis": "2026-10-21",
- "nouveaux": 13,
- "medias": 62,
- "couverture_gdelt_pct": 19,
+ "nouveaux": 36,
+ "medias": 66,
+ "couverture_gdelt_pct": 23,
  "semaines": [
   {
    "semaine": "2026-10-19",
@@ -104,15 +104,16 @@
   },
   {
    "semaine": "2026-12-28",
-   "articles": 61,
+   "articles": 97,
    "themes": {
     "Hydrocarbures et énergie": 5,
-    "FMI et bailleurs": 6,
-    "Investissement et croissance": 4,
-    "Politique et institutions": 16,
-    "Dette et restructuration": 5,
-    "Budget et fiscalité": 6,
-    "Notation et marchés": 4
+    "FMI et bailleurs": 8,
+    "Investissement et croissance": 12,
+    "Politique et institutions": 26,
+    "Dette et restructuration": 7,
+    "Budget et fiscalité": 7,
+    "Notation et marchés": 5,
+    "Social et emploi": 3
    }
   }
  ],
@@ -176,6 +177,11 @@
    "jour": "2026-12-31",
    "trimestre": "2026T4",
    "IRNP": 59.2
+  },
+  {
+   "jour": "2027-01-01",
+   "trimestre": "2027T1",
+   "IRNP": 24.5
   }
  ]
 }
